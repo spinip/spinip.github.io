@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SpinIP — Speed-pin the fastest edge IPs to your /etc/hosts</title>
+<meta name="description" content="SpinIP is a zero-daemon, blazing-fast Zig CLI that benchmarks Anycast and multi-homed endpoints with real TCP, TLS/SNI and HTTP throughput tests, then atomically pins the fastest IPs into /etc/hosts. Free and open source." />
+<meta name="keywords" content="fastest ip, anycast benchmark, cdn edge ip, edit etc hosts, doh lookup, tls sni latency, hosts file optimizer, network latency test, zig cli" />
+<link rel="canonical" href="https://spinip.github.io/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://spinip.github.io/" />
+<meta property="og:title" content="SpinIP — Speed-pin the fastest edge IPs to your /etc/hosts" />
+<meta property="og:description" content="A zero-daemon, blazing-fast Zig CLI that benchmarks Anycast endpoints with real traffic and atomically pins the fastest IPs into /etc/hosts." />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="SpinIP — Speed-pin the fastest edge IPs to your /etc/hosts" />
+<meta name="twitter:description" content="Benchmark Anycast endpoints with real traffic, pin the fastest IPs into /etc/hosts. Free and open source." />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://spinip.github.io/#website",
+      "url": "https://spinip.github.io/",
+      "name": "SpinIP",
+      "inLanguage": "en",
+      "description": "SpinIP — Speed-pin the fastest edge IPs to your /etc/hosts.",
+      "publisher": { "@id": "https://spinip.github.io/#app" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://spinip.github.io/#app",
+      "name": "SpinIP",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Network utilities",
+      "operatingSystem": "macOS, Linux, Windows",
+      "url": "https://spinip.github.io/",
+      "downloadUrl": "https://github.com/spinip/spinip/releases",
+      "softwareVersion": "0.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+      "description": "SpinIP is a free and open source, zero-daemon command line tool written in Zig. It benchmarks Anycast and multi-homed endpoints with a three-stage funnel — TCP connect, real TLS handshake with SNI, and HTTP download throughput — then atomically pins the fastest IPs into /etc/hosts between its own markers.",
+      "featureList": [
+        "Zero daemon: runs once, exits; elevated privileges only for the final /etc/hosts write",
+        "Single 1-2 MB static binary, ~95% Zig standard library",
+        "Three IP sources: public CIDR ranges, global DoH aggregation, static node lists",
+        "Atomic, idempotent hosts editing between spinip markers; one-command clean",
+        "macOS, Linux and Windows, amd64 and arm64"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://spinip.github.io/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is editing /etc/hosts safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SpinIP writes only between its own markers (# >>> spinip start >>> ... # <<< spinip end <<<) and never touches the rest of your hosts file. Running spinip clean removes the block and restores the file exactly as it was."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SpinIP run in the background?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. SpinIP is a zero-daemon tool: it executes once, measures, writes, and exits. There is no service to install and nothing left running afterwards. Elevated privileges are needed only for the final /etc/hosts write."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do the candidate IPs come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three sources behind one interface: official public CIDR ranges of CDNs such as Cloudflare, Fastly and CloudFront; DNS-over-HTTPS aggregation across public resolvers worldwide (1.1.1.1, 8.8.8.8, 9.9.9.9, 223.5.5.5) to collect every IP a domain resolves to globally; and your own static node list in spinip.json."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which platforms does SpinIP support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "macOS, Linux and Windows on both amd64 and arm64. Each target ships as a single static binary of 1-2 MB, cross-compiled from one CI runner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is SpinIP free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. SpinIP is free and open source under the MIT license, with prebuilt binaries published on GitHub Releases."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --ink: #101828;
+    --muted: #475467;
+    --line: #e4e7ec;
+    --accent: #16a34a;
+    --accent-dark: #15803d;
+    --code-bg: #0b1220;
+    --code-ink: #d1fae5;
+    --maxw: 920px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+  }
+  a { color: var(--accent-dark); }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  header.hero {
+    background: linear-gradient(180deg, #0b1220 0%, #10192e 100%);
+    color: #fff;
+    padding: 72px 24px 64px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 40px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.5px; }
+  .hero h1 .accent { color: #4ade80; }
+  .hero p.tagline { font-size: 19px; color: #cbd5e1; max-width: 640px; margin: 0 auto 28px; }
+  .install {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    padding: 12px 18px;
+    color: var(--code-ink);
+    font-size: 15px;
+  }
+  .install .ps1, .install .ps2 { color: #64748b; }
+  .hero .note { color: #94a3b8; font-size: 14px; margin-top: 16px; }
+  .hero .note a { color: #a5b4fc; }
+  main { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: 0; }
+  h2 { font-size: 26px; margin: 0 0 18px; letter-spacing: -0.3px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    border-radius: 10px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  pre .c { color: #64748b; }
+  .compliance {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 16px 20px;
+    color: #14532d;
+    font-size: 15px;
+  }
+  .faq dt { font-weight: 600; margin-top: 18px; }
+  .faq dd { margin: 6px 0 0 0; color: var(--muted); }
+  footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+    padding: 28px 24px 40px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>SpinIP<br /><span class="accent">Speed-pin the fastest edge IPs</span> to your /etc/hosts</h1>
+  <p class="tagline">A zero-daemon, blazing-fast Zig CLI that benchmarks Anycast / multi-homed endpoints with real traffic — TCP, TLS/SNI handshake, HTTP throughput — then atomically pins the winners into <code>/etc/hosts</code>.</p>
+  <div class="install"><span class="ps1">$</span> curl -fsSL https://spinip.github.io/install.sh | sh</div>
+  <p class="note">v0.1.0 in development — until the first release, <a href="https://github.com/spinip/spinip">build from source</a> (Zig 0.17.1)</p>
+</header>
+
+<main>
+
+<section id="why">
+  <h2>Why SpinIP</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Zero daemon</h3>
+      <p>Runs once, exits. No background service, nothing to uninstall. Elevated privileges only at the final <code>/etc/hosts</code> write — and only if needed.</p>
+    </div>
+    <div class="card">
+      <h3>Tiny, dependency-free</h3>
+      <p>~95% Zig standard library (<code>std.net</code>, <code>std.crypto.tls</code>, <code>std.json</code>, <code>std.Thread.Pool</code>) in a single 1–2 MB static binary.</p>
+    </div>
+    <div class="card">
+      <h3>Three sources, one interface</h3>
+      <p>Public CIDR ranges (Cloudflare, Fastly, CloudFront), global DoH aggregation across public resolvers, or your own static node list in <code>spinip.json</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <h2>How it works</h2>
+  <p>Candidates flow through a measurement funnel, so dead nodes never waste time in the expensive stages:</p>
+  <table>
+    <thead>
+      <tr><th>Stage</th><th>What it measures</th><th>Survivors</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>L1 · TCP connect</td><td>reachability, RTT (800 ms socket timeout)</td><td>Top 60</td></tr>
+      <tr><td>L2 · TLS handshake</td><td>real SNI handshake latency against <code>IP:443</code></td><td>Top 15</td></tr>
+      <tr><td>L3 · HTTP download</td><td>throughput (MB/s), TTFB, colo code over a 2 s fetch</td><td>ranked</td></tr>
+    </tbody>
+  </table>
+  <p style="color: var(--muted); font-size: 15px;">Probes run in a bounded thread pool (default concurrency 128 — friendly to home-router NAT tables), each worker on its own arena allocator.</p>
+</section>
+
+<section id="usage">
+  <h2>Usage</h2>
+<pre><span class="c"># Benchmark every IP github.com resolves to worldwide, pin the fastest:</span>
+spinip github.com
+
+<span class="c"># See the ranking without touching /etc/hosts:</span>
+spinip --dry-run github.com
+
+<span class="c"># Benchmark official Cloudflare CIDRs:</span>
+spinip --preset cloudflare
+
+<span class="c"># 0.5 s health check of current pins; rescan only if degraded:</span>
+spinip --check
+
+<span class="c"># Remove the spinip block, restore your hosts file:</span>
+spinip clean</pre>
+  <p style="color: var(--muted); font-size: 15px;">SpinIP only ever edits between its own markers and never touches the rest of your hosts file:</p>
+<pre><span class="c"># >>> spinip start &gt;&gt;&gt;</span>
+140.82.x.x  github.com
+<span class="c"># &lt;&lt;&lt; spinip end &lt;&lt;&lt;</span></pre>
+</section>
+
+<section id="compliance">
+  <h2>Intended use</h2>
+  <div class="compliance">
+    SpinIP is intended <strong>for lawful network connectivity testing, operations monitoring, and evaluation of self-hosted multi-node links only</strong>.
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <h2>FAQ</h2>
+  <dl>
+    <dt>Is editing /etc/hosts safe?</dt>
+    <dd>SpinIP writes only between its own markers (<code># &gt;&gt;&gt; spinip start &gt;&gt;&gt;</code> … <code># &lt;&lt;&lt; spinip end &lt;&lt;&lt;</code>) and never touches the rest of your hosts file. Running <code>spinip clean</code> removes the block and restores the file exactly as it was.</dd>
+    <dt>Does SpinIP run in the background?</dt>
+    <dd>No. SpinIP is a zero-daemon tool: it executes once, measures, writes, and exits. There is no service to install and nothing left running afterwards.</dd>
+    <dt>Where do the candidate IPs come from?</dt>
+    <dd>Three sources behind one interface: official public CIDR ranges of CDNs (Cloudflare, Fastly, CloudFront); DNS-over-HTTPS aggregation across public resolvers worldwide to collect every IP a domain resolves to globally; and your own static node list in <code>spinip.json</code>.</dd>
+    <dt>Which platforms does SpinIP support?</dt>
+    <dd>macOS, Linux and Windows, on both amd64 and arm64. Each target ships as a single static binary of 1–2 MB, cross-compiled from one CI runner.</dd>
+    <dt>Is SpinIP free?</dt>
+    <dd>Yes. SpinIP is free and open source under the MIT license, with prebuilt binaries published on GitHub Releases.</dd>
+  </dl>
+</section>
+
+</main>
+
+<footer>
+  <p><a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors</p>
+</footer>
+
+</body>
+</html>

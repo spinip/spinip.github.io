@@ -1,0 +1,23 @@
+# SpinIP
+
+> Speed-pin the fastest edge IPs to your /etc/hosts.
+> A zero-daemon, blazing-fast Zig CLI to benchmark Anycast / multi-homed endpoints and atomically update /etc/hosts.
+
+SpinIP benchmarks candidate IPs with real traffic (TCP connect, TLS handshake with SNI, HTTP download throughput) and pins the fastest ones into /etc/hosts between its own markers. It runs once and exits; elevated privileges are needed only for the final hosts-file write.
+
+Intended for lawful network connectivity testing, operations monitoring, and evaluation of self-hosted multi-node links only.
+
+## Links
+
+- [Landing page](https://spinip.github.io/): this site
+- [Source code](https://github.com/spinip/spinip): Zig CLI, MIT licensed
+- [Releases](https://github.com/spinip/spinip/releases): static binaries for macOS / Linux / Windows on amd64 / arm64
+- [Install script](https://spinip.github.io/install.sh): `curl -fsSL https://spinip.github.io/install.sh | sh`
+
+## Key facts
+
+- Zero daemon; no background service; `spinip clean` removes all changes
+- ~95% Zig standard library; single 1-2 MB static binary per platform
+- IP sources: public CDN CIDR ranges, global DoH aggregation, static lists in `spinip.json`
+- Measurement funnel: L1 TCP (top 60) -> L2 TLS/SNI (top 15) -> L3 HTTP throughput (ranked)
+- Bounded concurrency (default 128) to stay friendly to home-router NAT tables
