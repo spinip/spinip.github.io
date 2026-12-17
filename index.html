@@ -86,7 +86,23 @@
           "name": "Where do the candidate IPs come from?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Three sources behind one interface: official public CIDR ranges of CDNs such as Cloudflare, Fastly and CloudFront; DNS-over-HTTPS aggregation across public resolvers worldwide (1.1.1.1, 8.8.8.8, 9.9.9.9, 223.5.5.5) to collect every IP a domain resolves to globally; and your own static node list in spinip.json."
+            "text": "Three sources behind one interface: official public ranges of CDNs such as Cloudflare, Fastly, CloudFront and Bunny; DNS-over-HTTPS aggregation across public resolvers worldwide (1.1.1.1, 8.8.8.8, 9.9.9.9, 223.5.5.5) to collect every IP a domain resolves to globally; and your own static node list in spinip.json."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What actually changes once the fastest edge IPs are pinned?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every new connection to a site behind that provider lands on an edge measured from your network instead of whatever DNS hands you — the fast-vs-slow handshake tax is paid on every new connection, and throughput differences can be several-fold. Connections already kept alive keep their old path, and apps with their own built-in DNS never see the pin. Hosts writing ships with Milestone 2; until then SpinIP prints rankings only."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does pinning affect any domain behind the same CDN — say, any Cloudflare site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and that is the point. CDN edges route by SNI/Host, not by IP: every edge machine serves all of that provider's customer domains, so pointing a Cloudflare-fronted domain at a benchmarked Cloudflare edge IP changes only which edge you reach — TLS, certificates and content stay exactly the same. The boundary: a domain blocked at the SNI level stays blocked regardless of IP."
           }
         },
         {
@@ -216,7 +232,7 @@
     </div>
     <div class="card">
       <h3>Three sources, one interface</h3>
-      <p>Public CIDR ranges (Cloudflare, Fastly, CloudFront), global DoH aggregation across public resolvers, or your own static node list in <code>spinip.json</code>.</p>
+      <p>Public ranges (Cloudflare, Fastly, CloudFront, Bunny), global DoH aggregation across public resolvers, or your own static node list in <code>spinip.json</code>.</p>
     </div>
   </div>
 </section>
@@ -274,7 +290,11 @@ spinip clean</pre>
     <dt>Does SpinIP run in the background?</dt>
     <dd>No. SpinIP is a zero-daemon tool: it executes once, measures, writes, and exits. There is no service to install and nothing left running afterwards.</dd>
     <dt>Where do the candidate IPs come from?</dt>
-    <dd>Three sources behind one interface: official public CIDR ranges of CDNs (Cloudflare, Fastly, CloudFront); DNS-over-HTTPS aggregation across public resolvers worldwide to collect every IP a domain resolves to globally; and your own static node list in <code>spinip.json</code>.</dd>
+    <dd>Three sources behind one interface: official public ranges of CDNs (Cloudflare, Fastly, CloudFront, Bunny); DNS-over-HTTPS aggregation across public resolvers worldwide to collect every IP a domain resolves to globally; and your own static node list in <code>spinip.json</code>.</dd>
+    <dt>What actually changes once the fastest edge IPs are pinned?</dt>
+    <dd>Every new connection to a site behind that provider lands on an edge measured from your network instead of whatever DNS hands you — the fast-vs-slow handshake tax is paid on every new connection, and throughput differences can be several-fold. Connections already kept alive keep their old path, and apps with their own built-in DNS never see the pin. (Hosts writing ships with Milestone 2; until then SpinIP prints rankings only.)</dd>
+    <dt>Does pinning affect any domain behind the same CDN — say, any Cloudflare site?</dt>
+    <dd>Yes, and that is the point. CDN edges route by SNI/Host, not by IP: every edge machine serves all of that provider's customer domains, so pointing a Cloudflare-fronted domain at a benchmarked Cloudflare edge IP changes only which edge you reach — TLS, certificates and content stay exactly the same. The boundary: a domain blocked at the SNI level stays blocked regardless of IP.</dd>
     <dt>Which platforms does SpinIP support?</dt>
     <dd>macOS, Linux and Windows, on both amd64 and arm64. Each target ships as a single static binary of 1–2 MB, cross-compiled from one CI runner.</dd>
     <dt>Is SpinIP free?</dt>
