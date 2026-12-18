@@ -94,7 +94,7 @@
           "name": "What actually changes once the fastest edge IPs are pinned?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every new connection to a site behind that provider lands on an edge measured from your network instead of whatever DNS hands you — the fast-vs-slow handshake tax is paid on every new connection, and throughput differences can be several-fold. Connections already kept alive keep their old path, and apps with their own built-in DNS never see the pin. Hosts writing ships with Milestone 2; until then SpinIP prints rankings only."
+            "text": "Every new connection to a site behind that provider lands on an edge measured from your network instead of whatever DNS hands you — the fast-vs-slow handshake tax is paid on every new connection, and throughput differences can be several-fold. Connections already kept alive keep their old path, and apps with their own built-in DNS never see the pin."
           }
         },
         {
@@ -255,23 +255,23 @@
 
 <section id="usage">
   <h2>Usage</h2>
-<pre><span class="c"># Benchmark every IP github.com resolves to worldwide, pin the fastest:</span>
-spinip github.com
+<pre><span class="c"># Verify every preset and show the winners — reads only, never escalates:</span>
+spinip
 
-<span class="c"># See the ranking without touching /etc/hosts:</span>
-spinip --dry-run github.com
+<span class="c"># Pin the winners into /etc/hosts (the only sudo step):</span>
+spinip run
 
-<span class="c"># Benchmark official Cloudflare CIDRs:</span>
-spinip --preset cloudflare
+<span class="c"># Machine-readable output — a pipe already gets extended TSV:</span>
+spinip --json | jq '.[0].rows[0]'
 
-<span class="c"># 0.5 s health check of current pins; rescan only if degraded:</span>
-spinip --check
+<span class="c"># Re-verify every 6 h without a terminal (launchd/systemd/schtasks):</span>
+spinip service start
 
 <span class="c"># Remove the spinip block, restore your hosts file:</span>
 spinip clean</pre>
   <p style="color: var(--muted); font-size: 15px;">SpinIP only ever edits between its own markers and never touches the rest of your hosts file:</p>
 <pre><span class="c"># >>> spinip start &gt;&gt;&gt;</span>
-140.82.x.x  github.com
+104.18.42.189   speed.cloudflare.com   <span class="c"># spinip:cloudflare tls 223ms 10.8MB/s SIN</span>
 <span class="c"># &lt;&lt;&lt; spinip end &lt;&lt;&lt;</span></pre>
 </section>
 
@@ -288,11 +288,11 @@ spinip clean</pre>
     <dt>Is editing /etc/hosts safe?</dt>
     <dd>SpinIP writes only between its own markers (<code># &gt;&gt;&gt; spinip start &gt;&gt;&gt;</code> … <code># &lt;&lt;&lt; spinip end &lt;&lt;&lt;</code>) and never touches the rest of your hosts file. Running <code>spinip clean</code> removes the block and restores the file exactly as it was.</dd>
     <dt>Does SpinIP run in the background?</dt>
-    <dd>No. SpinIP is a zero-daemon tool: it executes once, measures, writes, and exits. There is no service to install and nothing left running afterwards.</dd>
+    <dd>Not by itself. SpinIP executes once, measures, writes, and exits — a bare <code>spinip</code> never even asks for privilege. The optional <code>spinip service start</code> registers a 6-hourly re-verification with your OS's own service manager (launchd, systemd, schtasks); spinip itself still just runs and exits, and <code>spinip service stop</code> removes the schedule.</dd>
     <dt>Where do the candidate IPs come from?</dt>
     <dd>Three sources behind one interface: official public ranges of CDNs (Cloudflare, Fastly, CloudFront, Bunny); DNS-over-HTTPS aggregation across public resolvers worldwide to collect every IP a domain resolves to globally; and your own static node list in <code>spinip.json</code>.</dd>
     <dt>What actually changes once the fastest edge IPs are pinned?</dt>
-    <dd>Every new connection to a site behind that provider lands on an edge measured from your network instead of whatever DNS hands you — the fast-vs-slow handshake tax is paid on every new connection, and throughput differences can be several-fold. Connections already kept alive keep their old path, and apps with their own built-in DNS never see the pin. (Hosts writing ships with Milestone 2; until then SpinIP prints rankings only.)</dd>
+    <dd>Every new connection to a site behind that provider lands on an edge measured from your network instead of whatever DNS hands you — the fast-vs-slow handshake tax is paid on every new connection, and throughput differences can be several-fold. Connections already kept alive keep their old path, and apps with their own built-in DNS never see the pin.</dd>
     <dt>Does pinning affect any domain behind the same CDN — say, any Cloudflare site?</dt>
     <dd>Yes, and that is the point. CDN edges route by SNI/Host, not by IP: every edge machine serves all of that provider's customer domains, so pointing a Cloudflare-fronted domain at a benchmarked Cloudflare edge IP changes only which edge you reach — TLS, certificates and content stay exactly the same. The boundary: a domain blocked at the SNI level stays blocked regardless of IP.</dd>
     <dt>Which platforms does SpinIP support?</dt>
