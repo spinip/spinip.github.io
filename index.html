@@ -105,7 +105,15 @@
           "name": "Does pinning affect any domain behind the same CDN — say, any Cloudflare site?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, and that is the point. CDN edges route by SNI/Host, not by IP: every edge machine serves all of that provider's customer domains, so pointing a Cloudflare-fronted domain at a benchmarked Cloudflare edge IP changes only which edge you reach — TLS, certificates and content stay exactly the same. The boundary: a domain blocked at the SNI level stays blocked regardless of IP."
+            "text": "Yes, and that is the point. CDN edges route by SNI/Host, not by IP, so pointing a Cloudflare-fronted domain at a benchmarked Cloudflare edge IP changes only which edge you reach — TLS, certificates and content stay exactly the same. This holds fully for Cloudflare, Fastly and CloudFront, where every edge carries every customer zone. For Bunny, Gcore, Imperva and Azure Front Door configuration is per-customer, so SpinIP only ever pins the host it measured — reusing a ranked IP for another domain there is yours to verify first. A domain blocked at the SNI level stays blocked regardless of IP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can pinning make a site unreachable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not through anything SpinIP writes: it pins exactly the hostname it benchmarked with, so the pinned IP answered that SNI at scan time, and revalidation re-checks it afterwards. Not pinning at all is the safest state — a CDN's DNS only ever answers with edges configured for the domain — and a pin consciously trades that guarantee for measured speed. Hand-pointing a per-customer provider's IP at a domain it lacks config for can break that one site until you clean up or pick another ranked IP."
           }
         },
         {
@@ -337,7 +345,9 @@ spinip clean</pre>
     <dt>What actually changes once the fastest edge IPs are pinned?</dt>
     <dd>Every new connection to a site behind that provider lands on an edge measured from your network instead of whatever DNS hands you — the fast-vs-slow handshake tax is paid on every new connection, and throughput differences can be several-fold. Connections already kept alive keep their old path, and apps with their own built-in DNS never see the pin.</dd>
     <dt>Does pinning affect any domain behind the same CDN — say, any Cloudflare site?</dt>
-    <dd>Yes, and that is the point. CDN edges route by SNI/Host, not by IP: every edge machine serves all of that provider's customer domains, so pointing a Cloudflare-fronted domain at a benchmarked Cloudflare edge IP changes only which edge you reach — TLS, certificates and content stay exactly the same. The boundary: a domain blocked at the SNI level stays blocked regardless of IP.</dd>
+    <dd>Yes, and that is the point. CDN edges route by SNI/Host, not by IP, so pointing a Cloudflare-fronted domain at a benchmarked Cloudflare edge IP changes only which edge you reach — TLS, certificates and content stay exactly the same. This holds fully for Cloudflare, Fastly and CloudFront, where every edge carries every customer zone. For Bunny, Gcore, Imperva and Azure Front Door configuration is per-customer, so SpinIP only ever pins the host it measured — reusing a ranked IP for another domain there is yours to verify first. A domain blocked at the SNI level stays blocked regardless of IP.</dd>
+    <dt>Can pinning make a site unreachable?</dt>
+    <dd>Not through anything SpinIP writes: it pins exactly the hostname it benchmarked with, so the pinned IP answered that SNI at scan time, and revalidation re-checks it afterwards. Not pinning at all is the safest state — a CDN's DNS only ever answers with edges configured for the domain — and a pin consciously trades that guarantee for measured speed. Hand-pointing a per-customer provider's IP at a domain it lacks config for can break that one site until you clean up or pick another ranked IP.</dd>
     <dt>Which platforms does SpinIP support?</dt>
     <dd>macOS, Linux and Windows, on both amd64 and arm64. Each target ships as a single static binary of 1–2 MB, cross-compiled from one CI runner.</dd>
     <dt>Is SpinIP free?</dt>

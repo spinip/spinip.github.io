@@ -33,6 +33,22 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/" xmlns:xhtml="http://www.w3.org/1999/xhtml" />
   </url>
   <url>
+    <loc>https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/" xmlns:xhtml="http://www.w3.org/1999/xhtml" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/2026-12-20-pin-what-you-measured/" xmlns:xhtml="http://www.w3.org/1999/xhtml" />
+  </url>
+  <url>
+    <loc>https://spinip.github.io/zh/blog/2026-12-20-pin-what-you-measured/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/" xmlns:xhtml="http://www.w3.org/1999/xhtml" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/2026-12-20-pin-what-you-measured/" xmlns:xhtml="http://www.w3.org/1999/xhtml" />
+  </url>
+  <url>
     <loc>https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>

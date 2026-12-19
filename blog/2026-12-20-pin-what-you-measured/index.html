@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pin what you measured — SpinIP Blog</title>
+<meta name="description" content="Why an /etc/hosts pin cannot break what DNS keeps safe, the one place it could, and the rules SpinIP follows so it never happens: measure with the same SNI you pin, three-state verdicts, revalidation, apply guard." />
+<link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/" />
+<meta property="og:title" content="Pin what you measured — SpinIP Blog" />
+<meta property="og:description" content="Why an /etc/hosts pin cannot break what DNS keeps safe — and the one place it could." />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+<meta property="article:published_time" content="2026-12-20T00:00:00+00:00" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Pin what you measured — SpinIP Blog" />
+<meta name="twitter:description" content="Why an /etc/hosts pin cannot break what DNS keeps safe — and the one place it could." />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/" />
+<link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/2026-12-20-pin-what-you-measured/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/#post",
+      "headline": "Pin what you measured",
+      "description": "Why an /etc/hosts pin cannot break what DNS keeps safe, the one place it could, and the rules SpinIP follows so it never happens.",
+      "datePublished": "2026-12-20",
+      "inLanguage": "en",
+      "url": "https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/",
+      "publisher": { "@id": "https://spinip.github.io/#app" },
+      "mainEntityOfPage": { "@id": "https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/#post" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SpinIP", "item": "https://spinip.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://spinip.github.io/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Pin what you measured" }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --ink: #101828;
+    --muted: #475467;
+    --line: #e4e7ec;
+    --accent: #16a34a;
+    --accent-dark: #15803d;
+    --code-bg: #0b1220;
+    --code-ink: #d1fae5;
+    --maxw: 760px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.75 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+  }
+  a { color: var(--accent-dark); }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .top {
+    background: #0b1220;
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .top a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+  .top a:hover { color: #fff; }
+  .top .brand { color: #fff; font-weight: 600; font-size: 15px; }
+  .top .switch {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    padding: 4px 12px;
+  }
+  .top .switch:hover { border-color: rgba(255, 255, 255, 0.4); }
+  main { max-width: var(--maxw); margin: 0 auto; padding: 48px 24px 24px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+  h1 { font-size: 32px; line-height: 1.25; letter-spacing: -0.4px; margin: 0 0 12px; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 8px; }
+  article h2 { font-size: 23px; margin: 40px 0 14px; letter-spacing: -0.3px; }
+  article h3 { font-size: 18px; margin: 30px 0 10px; }
+  article p { margin: 0 0 16px; }
+  article li { margin: 0 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 20px; }
+  th, td { text-align: left; padding: 10px 12px; vertical-align: top; }
+  tbody tr:nth-child(odd) { background: #f8fafc; }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    border-radius: 10px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  pre .c { color: #64748b; }
+  .faq dt { font-weight: 600; margin-top: 18px; }
+  .faq dd { margin: 6px 0 0 0; color: var(--muted); }
+  .note { color: var(--muted); font-size: 15px; }
+  .more { margin: 40px 0 0; }
+  .more a {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+  .more a:hover { background: var(--accent-dark); }
+  footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+    padding: 28px 24px 40px;
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="brand" href="https://spinip.github.io/">SpinIP</a>
+  <a class="switch" href="/zh/blog/2026-12-20-pin-what-you-measured/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</div>
+
+<main>
+<article>
+  <h1>Pin what you measured</h1>
+  <p class="lede">Why an <code>/etc/hosts</code> pin cannot break what DNS keeps safe — and the one place it could.</p>
+  <p class="meta">2026-12-20 · 8 min read</p>
+
+  <p>First, what SpinIP does: it benchmarks CDN edge IPs with real traffic — TCP, TLS with SNI, an HTTP download — and writes the winners into <code>/etc/hosts</code> between its own markers. This post is about the safety model around that write: when pinning cannot go wrong, when it can, and the rules that keep SpinIP on the safe side.</p>
+
+  <h2>The question that started this</h2>
+  <p>A user asked two questions in a row. First: the IP ranges you scan — could a range belong to the provider's <em>other</em> domains, some other service of the same company? Second, sharper: if we pin, could a site become unreachable because of a configuration we never knew about — and if we <em>don't</em> pin, is correctness guaranteed because the system goes and asks?</p>
+  <p>The second question contains its own answer, and it is the key to the whole model.</p>
+
+  <h2>Where the guarantee normally lives</h2>
+  <p>When you don't touch anything, the OS asks DNS, and a CDN's authoritative DNS only ever answers with edges that are configured to serve the domain you asked about. That is not a courtesy — it is the product. A CDN that handed out edges missing a customer's configuration would be broken for everyone, pin or no pin.</p>
+  <p>So the guarantee on accessibility comes from <strong>not configuring anything</strong>. Every normal user, pinning nothing, is protected by construction. The cost of that guarantee is performance: the edge DNS picks for you can be the slow one from your network — which is the entire reason SpinIP exists.</p>
+
+  <h2>What a pin trades</h2>
+  <p>A line in <code>/etc/hosts</code> stops the question from being asked. Your traffic goes to the edge <em>you</em> chose, not the edge the CDN chose. Everything you bought: measured speed. Everything you spent: the guarantee above. That is the honest exchange. A pinning tool that hides this trade is lying to you; the rest of this post is about how SpinIP keeps the spend at (nearly) zero.</p>
+
+  <h2>SpinIP's construction rule: pin exactly what you measured</h2>
+  <p>Every preset benchmarks with one specific hostname — its probe host — and the pin writes that same hostname. Measured SNI == pinned hostname, for every provider, no exceptions. An IP only ranks after it completed a handshake and a real answer <em>with that exact SNI</em>, so the pin's target was verified to serve the pinned name at scan time. Zero guessing in between.</p>
+  <p>This is what <code>spinip host</code> — the table of what is actually pinned — looks like on a real machine:</p>
+<pre>owner       ip               host
+cloudflare  108.162.193.133  speed.cloudflare.com
+fastly      151.101.127.171  www.fastly.com
+cloudfront  108.158.5.173    aws.amazon.com
+bunny       23.251.127.66    bunny.net</pre>
+  <p class="note">Each row is the hostname that was benchmarked. Not a similar domain, not a guess — the one the TLS handshakes carried.</p>
+  <p>Config drift after the scan is caught the same way: revalidation re-handshakes the cached best with the same SNI; the day it stops answering, the next ranked IP is promoted.</p>
+
+  <h2>The tiers only matter if you reuse the IP by hand</h2>
+  <p>"But some providers are per-customer!" — true, and it changes nothing about the rows above. It only matters for a move SpinIP never makes: taking a ranked IP and pointing a <em>different</em> domain at it by hand.</p>
+  <table>
+    <thead><tr><th>Tier</th><th>Providers</th><th>Reusing a ranked IP for another domain</th></tr></thead>
+    <tbody>
+      <tr><td>SNI-universal</td><td>Cloudflare, Fastly, CloudFront</td><td>Safe in normal operation — every edge carries every customer zone, certificate included.</td></tr>
+      <tr><td>Per-customer</td><td>Bunny, Gcore, Imperva, Azure Front Door</td><td>Not promised — a given edge may not carry a given customer's config.</td></tr>
+    </tbody>
+  </table>
+  <p>The per-customer case is not hypothetical. This week, on one Azure Front Door edge (<code>150.171.110.103</code>), a handshake with SNI <code>cdnportal.azurefd.net</code> was refused while <code>dinitelemetry.azurefd.net</code> answered on the same IP — and when retested later, both answered. Same edge, same company, same product, different per-customer configuration, propagating over time. If you point a domain at an edge that lacks its config, that one site fails handshakes until you clean up or pick another ranked IP. Nothing else breaks.</p>
+  <p>Which answers the first question too — could the ranges belong to some other service of the company? Admission blocks it at the gate (official feed; the probe host's DNS must land inside the ranges; its certificate must answer on those edges — CacheFly's <code>www</code> resolving off-net is the caught example), and the funnel is the backstop: an IP that does not answer the SNI never ranks, so it can never be pinned.</p>
+
+  <h2>When SpinIP pins your own domain — the design, on the record</h2>
+  <p>Pin-your-own-domain is on the roadmap, and the rules are already fixed:</p>
+  <ol>
+    <li><strong>Eligibility comes from measuring with the domain's own SNI.</strong> Pin who you measured — same construction guarantee as presets. <code>spinip test your.domain</code> already works exactly this way.</li>
+    <li><strong>Handshakes lie, so bytes are not enough.</strong> Some CDNs answer unknown domains with their own error page — Fastly's unknown-domain page, Cloudflare's 530 (we once watched an edge holding a valid <code>baidu.com</code> certificate return 530 for <code>baidu.com</code>). A handshake plus transferred bytes is not "serving". Eligibility requires the three-state verdict: the certificate covers the domain <em>and</em> the answer is not the CDN's own error page.</li>
+    <li><strong>Drift is caught by re-measuring.</strong> The same-SNI revalidation that guards presets guards domain pins; the day the config goes away, the pin is retired.</li>
+    <li><strong>Apply guard.</strong> If the measured winner loses to the dns default, SpinIP would rather not pin at all — retreating to the DNS guarantee is the safer state. The yellow verdict line already tells you when that is the case.</li>
+  </ol>
+
+  <section class="faq">
+  <h2>FAQ</h2>
+  <dl>
+    <dt>Is not pinning safer?</dt>
+    <dd>Yes — accessibility is guaranteed by DNS when you configure nothing. A pin trades that guarantee for measured speed. SpinIP exists because the DNS-chosen edge is often the slow one from your network, but the trade should be conscious, and reversible with <code>spinip clean</code>.</dd>
+    <dt>Can pinning make a site unreachable?</dt>
+    <dd>Not through anything SpinIP writes: it pins the hostname it benchmarked with, so the pinned IP answered that exact SNI at scan time, and revalidation re-checks it afterwards. Manually pointing a per-customer provider's IP (Bunny, Gcore, Imperva, Front Door) at a domain it is not configured for can: that one site fails handshakes until you clean up or pick another ranked IP.</dd>
+    <dt>Could the published ranges belong to the provider's other services?</dt>
+    <dd>Admission gates block it: the feed must be official, the probe host's DNS must land inside the ranges, and its certificate must answer on those edges. The measurement funnel is the backstop — an IP that does not answer the probe SNI never ranks, so it never gets pinned.</dd>
+    <dt>What if the configuration changes after measuring?</dt>
+    <dd>Revalidation re-handshakes with the same SNI. If the cached best stops answering within its deadline, the next ranked IP is promoted; only if every known-good IP fails does a full rescan run.</dd>
+    <dt>So how should I use the per-customer providers?</dt>
+    <dd>Trust what SpinIP pins (always the host it measured), read the ranking as information about the provider's edges, and if you insist on hand-pinning one of your own domains to a ranked IP, run <code>spinip test your.domain</code> first and only use edges that answered — knowing DNS would have guaranteed it without you.</dd>
+  </dl>
+  </section>
+
+  <div class="more">
+    <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
+  </div>
+</article>
+</main>
+
+<footer>
+  <p><a href="https://spinip.github.io/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="/zh/blog/2026-12-20-pin-what-you-measured/" hreflang="zh" lang="zh">中文</a></p>
+</footer>
+
+</body>
+</html>
