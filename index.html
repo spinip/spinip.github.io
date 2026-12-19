@@ -291,7 +291,7 @@ spinip apply
 <span class="c"># Show the host table — what spinip has pinned in /etc/hosts:</span>
 spinip host
 
-<span class="c"># Machine-readable output — a pipe already gets extended TSV:</span>
+<span class="c"># Machine-readable output — a pipe already gets the wide TSV:</span>
 spinip --json | jq '.[0].rows[0]'
 
 <span class="c"># Re-verify every 6 h without a terminal (launchd/systemd/schtasks):</span>

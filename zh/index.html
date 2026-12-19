@@ -291,7 +291,7 @@ spinip apply
 <span class="c"># 看 host 表 —— spinip 在 /etc/hosts 里钉了什么：</span>
 spinip host
 
-<span class="c"># 机器可读输出 —— 管道下自动就是扩展 TSV：</span>
+<span class="c"># 机器可读输出 —— 管道下自动就是宽表 TSV：</span>
 spinip --json | jq '.[0].rows[0]'
 
 <span class="c"># 每 6 小时自动重验，无需终端（launchd/systemd/schtasks）：</span>
