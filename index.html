@@ -89,7 +89,7 @@
           "name": "Where do the candidate IPs come from?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Three sources behind one interface: official public ranges of CDNs such as Cloudflare, Fastly, CloudFront, Bunny and Gcore; DNS-over-HTTPS aggregation across public resolvers worldwide (1.1.1.1, 8.8.8.8, 223.5.5.5) to collect every IP a domain resolves to globally; and your own static node list in spinip.json. When a tested domain sits on Cloudflare, Fastly or CloudFront, spinip also sweeps that CDN's official ranges with the domain's own SNI, so the ranking covers the whole pool — not just the IPs DNS handed out this round."
+            "text": "Three sources behind one interface: official public ranges of CDNs such as Cloudflare, Fastly, CloudFront, Bunny and Gcore; DNS-over-HTTPS aggregation across public resolvers worldwide (1.1.1.1, 8.8.8.8, 223.5.5.5) to collect every IP a domain resolves to globally; and your own static node list in spinip.json. For a tested domain, spinip also probes each CDN's known-good edges with the domain's own SNI and reports which CDNs serve it — the membership answer unions across runs, so multi-CDN domains converge on the full set even though DNS hands out one pool per round."
           }
         },
         {
@@ -279,7 +279,7 @@ spinip
 <span class="c"># Run the verification and show the winners — reads only, never writes:</span>
 spinip check
 
-<span class="c"># Speedtest any site — DoH-resolve it, name its CDN, sweep its ranges:</span>
+<span class="c"># Speedtest any site — DoH-resolve it, find which CDNs serve it, rank the edges:</span>
 spinip test github.com huggingface.co
 
 <span class="c"># A preset name as a plain argument — same as --preset (cf = cloudflare):</span>
@@ -320,7 +320,7 @@ spinip clean</pre>
     <dt>Does SpinIP run in the background?</dt>
     <dd>Not by itself. SpinIP executes once, measures, writes, and exits — a bare <code>spinip</code> never even asks for privilege. The optional <code>spinip service start</code> registers a 6-hourly re-verification with your OS's own service manager (launchd, systemd, schtasks); spinip itself still just runs and exits, and <code>spinip service stop</code> removes the schedule.</dd>
     <dt>Where do the candidate IPs come from?</dt>
-    <dd>Three sources behind one interface: official public ranges of CDNs (Cloudflare, Fastly, CloudFront, Bunny, Gcore); DNS-over-HTTPS aggregation across public resolvers worldwide to collect every IP a domain resolves to globally; and your own static node list in <code>spinip.json</code>. When a tested domain sits on Cloudflare, Fastly or CloudFront, spinip also sweeps that CDN's official ranges with the domain's own SNI, so the ranking covers the whole pool — not just the IPs DNS handed out this round.</dd>
+    <dd>Three sources behind one interface: official public ranges of CDNs (Cloudflare, Fastly, CloudFront, Bunny, Gcore); DNS-over-HTTPS aggregation across public resolvers worldwide to collect every IP a domain resolves to globally; and your own static node list in <code>spinip.json</code>. For a tested domain, spinip also probes each CDN's known-good edges with the domain's own SNI and reports which CDNs serve it (<code>on cloudflare + fastly</code>) — the membership answer unions across runs, so multi-CDN domains converge on the full set even though DNS hands out one pool per round.</dd>
     <dt>What actually changes once the fastest edge IPs are pinned?</dt>
     <dd>Every new connection to a site behind that provider lands on an edge measured from your network instead of whatever DNS hands you — the fast-vs-slow handshake tax is paid on every new connection, and throughput differences can be several-fold. Connections already kept alive keep their old path, and apps with their own built-in DNS never see the pin.</dd>
     <dt>Does pinning affect any domain behind the same CDN — say, any Cloudflare site?</dt>
