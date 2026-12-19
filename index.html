@@ -25,6 +25,9 @@
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
 <link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/" />
+<link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/" />
 
 <script type="application/ld+json">
 {
@@ -152,7 +155,20 @@
     color: #fff;
     padding: 72px 24px 64px;
     text-align: center;
+    position: relative;
   }
+  .hero .lang {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    color: #94a3b8;
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    padding: 4px 12px;
+  }
+  .hero .lang:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
   .hero h1 { font-size: 40px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.5px; }
   .hero h1 .accent { color: #4ade80; }
   .hero p.tagline { font-size: 19px; color: #cbd5e1; max-width: 640px; margin: 0 auto 28px; }
@@ -211,6 +227,7 @@
 <body>
 
 <header class="hero">
+  <a class="lang" href="/zh/" hreflang="zh" lang="zh">中文</a>
   <h1>SpinIP<br /><span class="accent">Speed-pin the fastest edge IPs</span> to your /etc/hosts</h1>
   <p class="tagline">A zero-daemon, blazing-fast Zig CLI that benchmarks Anycast / multi-homed endpoints with real traffic — TCP, TLS/SNI handshake, HTTP throughput — then atomically pins the winners into <code>/etc/hosts</code>.</p>
   <div class="install"><span class="ps1">$</span> curl -fsSL https://spinip.github.io/install.sh | sh</div>
@@ -317,7 +334,7 @@ spinip clean</pre>
 </main>
 
 <footer>
-  <p><a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors</p>
+  <p><a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="/zh/" hreflang="zh" lang="zh">中文</a></p>
 </footer>
 
 </body>
