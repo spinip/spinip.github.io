@@ -261,6 +261,12 @@ spinip
 <span class="c"># Run the verification and show the winners — reads only, never writes:</span>
 spinip check
 
+<span class="c"># Speedtest any site — resolve over DoH, rank its edge IPs:</span>
+spinip test github.com huggingface.co
+
+<span class="c"># A preset name as a plain argument — same as --preset:</span>
+spinip cloudflare
+
 <span class="c"># Pin the winners into /etc/hosts (the only sudo step):</span>
 spinip apply
 
