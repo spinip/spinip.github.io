@@ -261,8 +261,11 @@ spinip
 <span class="c"># Pin the winners into /etc/hosts (the only sudo step):</span>
 spinip apply
 
-<span class="c"># List what is currently pinned, straight from /etc/hosts:</span>
+<span class="c"># Show the current data — cached rankings per preset, instantly:</span>
 spinip info
+
+<span class="c"># Show the host table — what spinip has pinned in /etc/hosts:</span>
+spinip host
 
 <span class="c"># Machine-readable output — a pipe already gets extended TSV:</span>
 spinip --json | jq '.[0].rows[0]'
