@@ -89,7 +89,7 @@
           "name": "Where do the candidate IPs come from?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Three sources behind one interface: official public ranges of CDNs such as Cloudflare, Fastly, CloudFront and Bunny; DNS-over-HTTPS aggregation across public resolvers worldwide (1.1.1.1, 8.8.8.8, 9.9.9.9, 223.5.5.5) to collect every IP a domain resolves to globally; and your own static node list in spinip.json."
+            "text": "Three sources behind one interface: official public ranges of CDNs such as Cloudflare, Fastly, CloudFront, Bunny and Gcore; DNS-over-HTTPS aggregation across public resolvers worldwide (1.1.1.1, 8.8.8.8, 223.5.5.5) to collect every IP a domain resolves to globally; and your own static node list in spinip.json."
           }
         },
         {
@@ -249,7 +249,7 @@
     </div>
     <div class="card">
       <h3>Three sources, one interface</h3>
-      <p>Public ranges (Cloudflare, Fastly, CloudFront, Bunny), global DoH aggregation across public resolvers, or your own static node list in <code>spinip.json</code>.</p>
+      <p>Public ranges (Cloudflare, Fastly, CloudFront, Bunny, Gcore), global DoH aggregation across public resolvers, or your own static node list in <code>spinip.json</code>.</p>
     </div>
   </div>
 </section>
@@ -268,6 +268,7 @@
     </tbody>
   </table>
   <p style="color: var(--muted); font-size: 15px;">Probes run in a bounded thread pool (default concurrency 128 — friendly to home-router NAT tables), each worker on its own arena allocator.</p>
+  <p style="color: var(--muted); font-size: 15px;">Every ranking also carries a <code>dns</code> baseline row — the first answer public DoH resolvers return, measured with the same funnel — so the pinned winner reads directly against the default you would have gotten.</p>
 </section>
 
 <section id="usage">
@@ -319,7 +320,7 @@ spinip clean</pre>
     <dt>Does SpinIP run in the background?</dt>
     <dd>Not by itself. SpinIP executes once, measures, writes, and exits — a bare <code>spinip</code> never even asks for privilege. The optional <code>spinip service start</code> registers a 6-hourly re-verification with your OS's own service manager (launchd, systemd, schtasks); spinip itself still just runs and exits, and <code>spinip service stop</code> removes the schedule.</dd>
     <dt>Where do the candidate IPs come from?</dt>
-    <dd>Three sources behind one interface: official public ranges of CDNs (Cloudflare, Fastly, CloudFront, Bunny); DNS-over-HTTPS aggregation across public resolvers worldwide to collect every IP a domain resolves to globally; and your own static node list in <code>spinip.json</code>.</dd>
+    <dd>Three sources behind one interface: official public ranges of CDNs (Cloudflare, Fastly, CloudFront, Bunny, Gcore); DNS-over-HTTPS aggregation across public resolvers worldwide to collect every IP a domain resolves to globally; and your own static node list in <code>spinip.json</code>.</dd>
     <dt>What actually changes once the fastest edge IPs are pinned?</dt>
     <dd>Every new connection to a site behind that provider lands on an edge measured from your network instead of whatever DNS hands you — the fast-vs-slow handshake tax is paid on every new connection, and throughput differences can be several-fold. Connections already kept alive keep their old path, and apps with their own built-in DNS never see the pin.</dd>
     <dt>Does pinning affect any domain behind the same CDN — say, any Cloudflare site?</dt>

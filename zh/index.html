@@ -89,7 +89,7 @@
           "name": "候选 IP 从哪里来？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "一个接口后面是三种来源：Cloudflare、Fastly、CloudFront、Bunny 等 CDN 的官方公开段；跨全球公共解析器（1.1.1.1、8.8.8.8、9.9.9.9、223.5.5.5）的 DNS-over-HTTPS 聚合，收集一个域名在全球解析出的全部 IP；以及你在 spinip.json 里的自有静态节点表。"
+            "text": "一个接口后面是三种来源：Cloudflare、Fastly、CloudFront、Bunny、Gcore 等 CDN 的官方公开段；跨全球公共解析器（1.1.1.1、8.8.8.8、223.5.5.5）的 DNS-over-HTTPS 聚合，收集一个域名在全球解析出的全部 IP；以及你在 spinip.json 里的自有静态节点表。"
           }
         },
         {
@@ -249,7 +249,7 @@
     </div>
     <div class="card">
       <h3>三种来源，一个接口</h3>
-      <p>公开段（Cloudflare、Fastly、CloudFront、Bunny）、跨公共解析器的全球 DoH 聚合，或你在 <code>spinip.json</code> 里的自有静态节点表。</p>
+      <p>公开段（Cloudflare、Fastly、CloudFront、Bunny、Gcore）、跨公共解析器的全球 DoH 聚合，或你在 <code>spinip.json</code> 里的自有静态节点表。</p>
     </div>
   </div>
 </section>
@@ -268,6 +268,7 @@
     </tbody>
   </table>
   <p style="color: var(--muted); font-size: 15px;">探测跑在有界线程池里（默认并发 128 —— 对家用路由器的 NAT 表友好），每个 worker 用自己的 arena 分配器。</p>
+  <p style="color: var(--muted); font-size: 15px;">每份排名还带一行 <code>dns</code> 基线 —— 公共 DoH 解析器返回的第一个答案，用同一条漏斗实测 —— 钉住的最优与「不钉会拿到什么」直接对读。</p>
 </section>
 
 <section id="usage">
@@ -319,7 +320,7 @@ spinip clean</pre>
     <dt>SpinIP 会在后台运行吗？</dt>
     <dd>本身不会。SpinIP 执行一次、测量、写入、退出 —— 裸的 <code>spinip</code> 连提权都不会请求。可选的 <code>spinip service start</code> 只是向操作系统自己的服务管理器（launchd、systemd、schtasks）注册一个每 6 小时的重验任务；spinip 本身仍然是跑完就退出，<code>spinip service stop</code> 会移除这个计划。</dd>
     <dt>候选 IP 从哪里来？</dt>
-    <dd>一个接口后面是三种来源：CDN 的官方公开段（Cloudflare、Fastly、CloudFront、Bunny）；跨全球公共解析器的 DNS-over-HTTPS 聚合，收集一个域名在全球解析出的全部 IP；以及你在 <code>spinip.json</code> 里的自有静态节点表。</dd>
+    <dd>一个接口后面是三种来源：CDN 的官方公开段（Cloudflare、Fastly、CloudFront、Bunny、Gcore）；跨全球公共解析器的 DNS-over-HTTPS 聚合，收集一个域名在全球解析出的全部 IP；以及你在 <code>spinip.json</code> 里的自有静态节点表。</dd>
     <dt>钉住最快的边缘 IP 之后，实际会变什么？</dt>
     <dd>对该服务商背后的每个站点，你的每条新连接都会落在从你网络实测过的边缘上，而不是 DNS 随手给的那个 —— 快慢边缘的握手税在每条新连接上都要付，吞吐差距可达数倍。已经保活的长连接保持旧路径，自带内置 DNS 的应用看不到这个钉住。</dd>
     <dt>钉住会影响同一 CDN 背后的所有域名吗？比如任何 Cloudflare 站点？</dt>
