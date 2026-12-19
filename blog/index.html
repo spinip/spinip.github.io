@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blog — SpinIP</title>
+<meta name="description" content="Field notes from benchmarking CDN edges with SpinIP — the feeds, the probes, and the failures worth recording." />
+<link rel="canonical" href="https://spinip.github.io/blog/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://spinip.github.io/blog/" />
+<meta property="og:title" content="Blog — SpinIP" />
+<meta property="og:description" content="Field notes from benchmarking CDN edges — the feeds, the probes, and the failures worth recording." />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Blog — SpinIP" />
+<meta name="twitter:description" content="Field notes from benchmarking CDN edges — the feeds, the probes, and the failures worth recording." />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/" />
+<link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "@id": "https://spinip.github.io/blog/#blog",
+      "url": "https://spinip.github.io/blog/",
+      "name": "SpinIP Blog",
+      "inLanguage": "en",
+      "description": "Field notes from benchmarking CDN edges — the feeds, the probes, and the failures worth recording.",
+      "publisher": { "@id": "https://spinip.github.io/#app" },
+      "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Eight CDNs, one admission bar",
+          "description": "How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and an honest ledger of everyone who failed them.",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --ink: #101828;
+    --muted: #475467;
+    --line: #e4e7ec;
+    --accent: #16a34a;
+    --accent-dark: #15803d;
+    --maxw: 760px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.75 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+  }
+  a { color: var(--accent-dark); }
+  .top {
+    background: #0b1220;
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .top a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+  .top a:hover { color: #fff; }
+  .top .brand { color: #fff; font-weight: 600; font-size: 15px; }
+  .top .switch {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    padding: 4px 12px;
+  }
+  .top .switch:hover { border-color: rgba(255, 255, 255, 0.4); }
+  main { max-width: var(--maxw); margin: 0 auto; padding: 56px 24px 24px; }
+  h1 { font-size: 34px; line-height: 1.25; letter-spacing: -0.4px; margin: 0 0 12px; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 36px; }
+  .post { padding: 22px 20px; border-radius: 10px; background: #f8fafc; margin: 0 0 14px; }
+  .post h2 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.2px; }
+  .post h2 a { text-decoration: none; }
+  .post h2 a:hover { text-decoration: underline; }
+  .post p { margin: 0; color: var(--muted); font-size: 15px; }
+  .post .date { color: var(--muted); font-size: 14px; }
+  footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+    padding: 28px 24px 40px;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="brand" href="https://spinip.github.io/">SpinIP</a>
+  <a class="switch" href="/zh/blog/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</div>
+
+<main>
+  <h1>Blog</h1>
+  <p class="lede">Field notes from benchmarking CDN edges — the feeds, the probes, and the failures worth recording.</p>
+
+  <div class="post">
+    <h2><a href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar</a></h2>
+    <p class="date">2026-12-20</p>
+    <p>How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and an honest ledger of everyone who failed them — including the www trap at CacheFly and the probe-host hunt across Azure Front Door.</p>
+  </div>
+</main>
+
+<footer>
+  <p><a href="https://spinip.github.io/">SpinIP</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="/zh/blog/" hreflang="zh" lang="zh">中文</a></p>
+</footer>
+
+</body>
+</html>

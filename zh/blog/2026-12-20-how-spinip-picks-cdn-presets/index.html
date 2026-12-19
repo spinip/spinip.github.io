@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>八家过线，一道门槛 —— SpinIP 博客</title>
+<meta name="description" content="SpinIP 怎么挑要测的厂商：只认官方 feed、四道硬检查、以及一份诚实的不合格账本 —— 包括 Akamai、Google 与 EdgeOne 为什么没进表。" />
+<link rel="canonical" href="https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:url" content="https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/" />
+<meta property="og:title" content="八家过线，一道门槛 —— SpinIP 博客" />
+<meta property="og:description" content="SpinIP 怎么挑要测的厂商：只认官方 feed、四道硬检查、以及一份诚实的不合格账本。" />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+<meta property="article:published_time" content="2026-12-20T00:00:00+00:00" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="八家过线，一道门槛 —— SpinIP 博客" />
+<meta name="twitter:description" content="SpinIP 怎么挑要测的厂商：只认官方 feed、四道硬检查、以及一份诚实的不合格账本。" />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/" />
+<link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/#post",
+      "headline": "八家过线，一道门槛",
+      "description": "SpinIP 怎么挑要测的厂商：只认官方 feed、四道硬检查、以及一份诚实的不合格账本。",
+      "datePublished": "2026-12-20",
+      "inLanguage": "zh",
+      "url": "https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/",
+      "publisher": { "@id": "https://spinip.github.io/#app" },
+      "mainEntityOfPage": { "@id": "https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/#post" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SpinIP", "item": "https://spinip.github.io/zh/" },
+        { "@type": "ListItem", "position": 2, "name": "博客", "item": "https://spinip.github.io/zh/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "八家过线，一道门槛" }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --ink: #101828;
+    --muted: #475467;
+    --line: #e4e7ec;
+    --accent: #16a34a;
+    --accent-dark: #15803d;
+    --code-bg: #0b1220;
+    --code-ink: #d1fae5;
+    --maxw: 760px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.85 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background: #fff;
+  }
+  a { color: var(--accent-dark); }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .top {
+    background: #0b1220;
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .top a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+  .top a:hover { color: #fff; }
+  .top .brand { color: #fff; font-weight: 600; font-size: 15px; }
+  .top .switch {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    padding: 4px 12px;
+  }
+  .top .switch:hover { border-color: rgba(255, 255, 255, 0.4); }
+  main { max-width: var(--maxw); margin: 0 auto; padding: 48px 24px 24px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+  h1 { font-size: 32px; line-height: 1.3; letter-spacing: -0.4px; margin: 0 0 12px; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 8px; }
+  article h2 { font-size: 23px; margin: 40px 0 14px; letter-spacing: -0.3px; }
+  article h3 { font-size: 18px; margin: 30px 0 10px; }
+  article p { margin: 0 0 16px; }
+  article li { margin: 0 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 20px; }
+  th, td { text-align: left; padding: 10px 12px; vertical-align: top; }
+  tbody tr:nth-child(odd) { background: #f8fafc; }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    border-radius: 10px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  pre .c { color: #64748b; }
+  .note { color: var(--muted); font-size: 15px; }
+  .more { margin: 40px 0 0; }
+  .more a {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+  .more a:hover { background: var(--accent-dark); }
+  footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+    padding: 28px 24px 40px;
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="brand" href="https://spinip.github.io/zh/">SpinIP</a>
+  <a class="switch" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+</div>
+
+<main>
+<article>
+  <h1>八家过线，一道门槛</h1>
+  <p class="lede">SpinIP 怎么挑要测的厂商：只认官方 feed、四道硬检查、以及一份诚实的不合格账本。</p>
+  <p class="meta">2026-12-20 · 约 8 分钟</p>
+
+  <h2>为什么只认官方 feed</h2>
+  <p>SpinIP 会把赢家写进 <code>/etc/hosts</code>。它扫的池子，就是你把真实流量改道过去的地方 —— 所以候选清单必须来自厂商自己，绝不来自第三方聚合仓。聚合仓会漂移：段信息过期、更正滞后几周、没人担责。厂商自己发布的 feed，是唯一背后有维护承诺的来源。</p>
+  <p>这一下就把世界缩小了很多。多数 CDN 根本不公布自己的边缘段；公布的里面，也不是每个 feed 都能用。</p>
+
+  <h2>门槛</h2>
+  <p>一家厂商要成为 preset，它的 feed 要过四道检查：</p>
+  <ol>
+    <li><strong>官方。</strong>发布在厂商自己的域名下，是厂商自己的产物。</li>
+    <li><strong>免鉴权。</strong>不要登录、不要 API key。一个每六小时无人值守重验的工具，持有不了凭据。</li>
+    <li><strong>机读。</strong>JSON 或纯文本 CIDR 行 —— 解析器直接吃，不 scrape HTML。</li>
+    <li><strong>对过现实。</strong>清单要和 network 实际服务的段做过 diff，而且必须有一个<em>探测 host</em>：DNS 应答落在公布段内、TLS 证书在这些边缘上应答。基准测试需要一个 SNI 去握手；没有验证过的 host，数字就是虚构。</li>
+  </ol>
+
+  <h2>过线的八家</h2>
+  <table>
+    <thead><tr><th>preset</th><th>feed</th><th>形态</th></tr></thead>
+    <tbody>
+      <tr><td>cloudflare</td><td><code>www.cloudflare.com/ips-v4</code></td><td>15 段</td></tr>
+      <tr><td>fastly</td><td><code>api.fastly.com/public-ip-list</code></td><td>21 段</td></tr>
+      <tr><td>cloudfront</td><td><code>ip-ranges.amazonaws.com/ip-ranges.json</code>（CLOUDFRONT 节）</td><td>300+ 前缀</td></tr>
+      <tr><td>bunny</td><td><code>bunnycdn.com/api/system/edgeserverlist</code></td><td>约 600 个单 IP</td></tr>
+      <tr><td>gcore</td><td><code>api.gcore.com/cdn/public-ip-list</code></td><td>约 1000 个单 IP</td></tr>
+      <tr><td>imperva</td><td><code>my.imperva.com/api/integration/v1/ips</code></td><td>11 段</td></tr>
+      <tr><td>cachefly</td><td><code>cachefly.cachefly.net/ips/cdn.txt</code></td><td>10 段</td></tr>
+      <tr><td>frontdoor</td><td>AzureFrontDoor.Frontend 服务标签（ServiceTags_Public JSON）</td><td>126 前缀，周更</td></tr>
+    </tbody>
+  </table>
+  <p class="note">前五家早前入表；后三家是这周进的，每家的入表故事都值得讲。</p>
+
+  <h3>Imperva —— 一个也是 anycast 池的 WAF</h3>
+  <p>Imperva 不是经典 CDN，它是挡在客户源站前面的 WAF 代理。对准入要紧的是：他们的 integration API 免登录公布段表，还是干净的 JSON —— 而且池子是共享的。边缘机器对任何 Imperva 客户的 SNI 都终结 TLS；拒绝发生在逐客户的配置上，不在边缘上。从基准测试的角度看，握手延迟和吞吐都是真的。它进 per-customer 承诺层，和 Bunny、Gcore 一样：对 A 客户健康的边缘，仍可能拒绝 B 客户。</p>
+
+  <h3>CacheFly —— www 陷阱</h3>
+  <p>CacheFly 公布 <code>cachefly.cachefly.net/ips/cdn.txt</code> —— 十行干净的 CIDR，三家里最好吃的 feed。陷阱在探测 host。最顺手的候选 <code>www.cachefly.com</code> 解析到 <code>199.59.148.147</code> —— 落在公布段<em>之外</em>。feed 自己的域 <code>cachefly.cachefly.net</code> 反而落段内。这条教训可以推广：探测 host 的 DNS 必须真的落进你刚解析的段里。「显然是对的」的域名，恰恰是唯一能漏过这道检查的那类。</p>
+
+  <h3>Azure Front Door —— 那个不叫 IP 清单的 feed</h3>
+  <p>微软的 CDN「IP 段」页面是搬过家的链接迷宫；我们最早试的 JSON 链接就是 404。稳定的渠道完全是另一样东西：<strong>服务标签</strong>。ServiceTags_Public JSON 里有 <code>AzureFrontDoor.Frontend</code> 标签 —— 126 个 IPv4 前缀、每周刷新，和 Azure 防火墙工具链吃的是同一份文件。官方、免鉴权、机读：轻松过线。</p>
+  <p>难的是探测 host。十个微软候选域名全部解析在段外；<code>cdnportal.azurefd.net</code> 落段内但 TLS 握手直接拒。三关全过的只有 <code>dinitelemetry.azurefd.net</code>：DNS 落段内（<code>150.171.110.103</code>）、<code>*.azurefd.net</code> 泛卡证书在每个边缘都应答、HTTP 给出真实应答 —— 虽然 404，但带 266 KB 的 body。漏斗量的是字节不是状态码，带 body 的 404 就是完全合格的下载。</p>
+
+  <h2>没过线的，以及确切理由</h2>
+  <p>失败记录也是产品的一部分。preset 表里少了哪家，理由在这里，白纸黑字：</p>
+  <table>
+    <thead><tr><th>厂商</th><th>为什么没进</th></tr></thead>
+    <tbody>
+      <tr><td>Akamai</td><td>根本没有公开边缘表。他们最接近的产物 Site Shield 是客户侧的 allowlist 商品 —— 描述的是你的站点，不是他们的机队。</td></tr>
+      <tr><td>CDN77</td><td>没有专用公开 feed。</td></tr>
+      <tr><td>Sucuri</td><td>有 IP 清单，但不以免鉴权、机读的形式发布。</td></tr>
+      <tr><td>Google Cloud CDN</td><td><code>goog.json</code> 是公开的，但覆盖整个 Google —— 搜索前端、GFE、全部 —— 没有 Cloud-CDN 专属子集；而且从我们的验证网络对那些段发 TLS 探测就是全部超时。天天报错的 preset 帮不了任何人。</td></tr>
+      <tr><td>腾讯 EdgeOne / ESA</td><td>没有免鉴权机读 feed。</td></tr>
+      <tr><td>QUIC.cloud</td><td>有清单，但格式脏 —— 脆弱、接近 scrape —— 机队也小。价值边际，解析风险是真的。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>长期规矩，以及关于盘点的一条教训</h2>
+  <p>12 月 19 日的盘点结论是：全网有官方公开 IP 表的恰好五家。12 月 20 日，又三家过线。盘点不懒 —— 是找错了地方。Azure 的 feed 不在任何「IP 段」页面上；它是个防火墙产物。</p>
+  <p>所以长期规矩不变，外加一条修正：只有官方 feed 过全四道检查才入表 —— 绝不抄第三方聚合仓。但当盘点得出「再没有别人有了」的结论时，给结论标上日期。总有谁的防火墙 JSON 里，藏着另一家的边缘清单。</p>
+
+  <div class="more">
+    <a href="https://spinip.github.io/zh/">试试 SpinIP —— 把最快的边缘 IP 钉进 /etc/hosts</a>
+  </div>
+</article>
+</main>
+
+<footer>
+  <p><a href="https://spinip.github.io/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="/blog/2026-12-20-how-spinip-picks-cdn-presets/" hreflang="en" lang="en">English</a></p>
+</footer>
+
+</body>
+</html>
