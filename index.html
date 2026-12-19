@@ -259,7 +259,10 @@
 spinip
 
 <span class="c"># Pin the winners into /etc/hosts (the only sudo step):</span>
-spinip run
+spinip apply
+
+<span class="c"># List what is currently pinned, straight from /etc/hosts:</span>
+spinip info
 
 <span class="c"># Machine-readable output — a pipe already gets extended TSV:</span>
 spinip --json | jq '.[0].rows[0]'
