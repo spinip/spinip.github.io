@@ -1,26 +1,20 @@
 ---
-title: "Your speed is one path, not an average"
-desc: "A CDN scheduler optimizes the average over millions of users; your machine sits on one path. See the domain's full candidate pool from your own chair, measure it, and pin the winner."
+title: "Your CDN is fast for everyone but you — pin the edge that's fast for your machine"
+desc: "The edge your resolver handed you is one of many. See the whole candidate pool from your own chair, measure it with real traffic, and pin the winner. About a minute, no daemon."
 date: 2026-12-20
 group: guides
 order: 1
 ---
 
-A CDN scheduler has a big job: keep content fast for millions of users at once, across thousands of networks, and move traffic away from trouble before most of it notices. It does that job with health probes on well-connected backbone nodes, decisions rolled up across whole regions, and the patience of DNS TTLs. For the fleet of all users, that machinery is the right design.
+Some pages load in a blink for your friends and crawl for you. Same site, same CDN, same day. Nothing is broken — you were simply handed one edge out of many, and yours happens to be the slow one from your network.
 
-Your machine is not the fleet. It sits on exactly one path: one ISP, one last mile, one BGP table. When that path is the interesting one, the number that matters to you is not published anywhere — but it is measurable, from your own chair, in about a minute. This guide shows how.
+You already know why you don't fix it: you can't see the other edges, you can't prove which one is faster, and you can't change what DNS gives you without breaking something.
 
-## Two answers, both correct
+SpinIP removes all of it.
 
-Take `cdn.jsdelivr.net`, a genuinely multi-CDN domain. Ask the local default resolver and you get one family of addresses — say the Fastly pool. Ask again over DoH with EDNS-client-subnet hints from different regions, and both families appear: Cloudflare and Fastly, each winning in some places.
+## See the whole pool your domain actually has
 
-Neither answer is wrong. The local resolver answers *which branch of the steering tree serves this subscriber*; the full DoH view answers *which providers serve this domain at all*. The catch is practical: an ordinary client only ever sees the first view. If your path to the family you were handed is the slow one today, retrying the same address just confirms it — while the alternative edges sit one query away, already deployed, already serving.
-
-Steering also weighs things other than speed. Sponsored quotas, contractual tiers, capacity pricing — traffic moves to wherever the commercial terms point. That is legitimate operations answering *where is capacity well-priced*. It is a different question from *where are you fastest* — and that one, you can answer yourself.
-
-## The measurement
-
-SpinIP asks the domain's question the way the domain's own clients would: resolve over DoH with ECS hints, union the answers across rounds, then measure every candidate with a three-layer funnel — TCP connect (free), TLS handshake with the domain's own SNI (a few KB), and an HTTP download to rank throughput. Your DNS default is measured alongside, under the identical mode, as the baseline to beat.
+A multi-CDN domain answers with different edges depending on who asks. Your resolver shows you one family. Ask over DoH with client-subnet hints from several regions and both families show up — Cloudflare and Fastly, each winning somewhere. Both answers are correct; they answer different questions. The one you never get to see is the one that could have been fast for you.
 
 ```bash
 spinip test cdn.jsdelivr.net --yml
@@ -34,43 +28,39 @@ probed: 6
 resolved: 6
 on: ["cloudflare", "fastly"]
 baseline: { ip: "151.101.1.69", tls_ms: 43.11, ttfb_ms: 47.02, mbps: 0.61, colo: "SIN", http: 301 }
-cdn: [{ name: "cloudflare", count: 2 }, { name: "fastly", count: 4 }]
 rows:
   - { rank: 1, ip: "104.16.86.19", tls_ms: 38.20, ttfb_ms: 41.35, mbps: 0.94, colo: "SIN", http: 301, cdn: "cloudflare" }
   - { rank: 2, ip: "151.101.1.69", tls_ms: 43.11, ttfb_ms: 47.02, mbps: 0.61, colo: "SIN", http: 301, cdn: "fastly" }
-  # ... four more rows, every candidate the domain actually has
 ```
 
-How to read it:
+`baseline` is what DNS gave you, measured the same way as everything else. The rows are what else was on offer. The gap between them is what you have been paying for nothing.
 
-- `on` is the membership answer, computed over the full pool: which CDNs serve this domain. It never depends on any preference you set — facts about the domain stay whole.
-- `baseline` is your DNS default, measured the same way as everything else. The comparison is like-for-like.
-- Every row carries its `http` status. Here `301` on every row is the domain saying "the root path redirects" — visible, not mysterious, and the ranking falls back to handshake latency, which is exactly what it should do under a redirect.
-- Candidates that answer nothing are listed with the layer where they stopped — see [field guide 4](/blog/2026-12-20-attribute-by-layer/).
-
-## Choosing a family: `--prefer`
-
-When you want one family — say your volume is free on Cloudflare — `--prefer` filters the race before it starts:
+## Keep the family you want, still let measurement decide
 
 ```bash
 spinip test cdn.jsdelivr.net --prefer cloudflare
 # note: prefer cloudflare: kept 2/6 candidates
-# on: ["cloudflare", "fastly"]   <- still the full pool
+# on: ["cloudflare", "fastly"]   <- the membership answer stays whole
 ```
 
-Preference decides who enters the race; measurement still decides who wins it. If the preferred family has no candidates in today's answers, the run ranks everyone and says so in the note — the resolver only gave what it gave. And if the preference loses to your baseline, the verdict line says that too: you keep the measurement, not the wish.
+Preference decides who enters the race; measurement still decides who wins it. If the preferred family has no candidates today, the run ranks everyone and says so. If it loses to your default, the verdict says that too — you get the measurement, not the wish.
 
-## What you get
+## Pin the winner, and keep a way back
 
-- The domain's whole candidate pool, measured from your machine, in about a minute.
-- A like-for-like verdict against your DNS default.
-- An action: `sudo spinip apply` pins the winner into `/etc/hosts` between SpinIP's own markers; `spinip clean` returns you to DNS whenever you want. [What a pin does and does not change](/blog/2026-12-20-pin-what-you-measured/) has the details.
+```bash
+sudo spinip apply    # write the winner between SpinIP's own markers
+spinip clean         # hand everything back to DNS, any time
+```
 
-## Keep reading
+One line in `/etc/hosts`. No daemon, nothing resident, nothing to uninstall. [What a pin does and does not change](/blog/2026-12-20-pin-what-you-measured/) has the safety model in full.
 
-- [Traffic follows billing, not geography](/blog/2026-12-20-traffic-follows-billing/) — when the interesting part is the route, not the edge.
-- [Metered links](/blog/2026-12-20-metered-links-few-mb/) — the same ranking for a constant few MB.
-- [Designing for one machine](/blog/2026-12-20-designing-for-one-machine/) — the design notes behind this workflow.
+## What you walk away with
+
+- The edge that is fastest **from your machine**, measured with real traffic — TCP, a TLS handshake with the domain's own SNI, an HTTP download.
+- A number you can re-check whenever the network changes.
+- A one-command way back to the way things were.
+
+Next: [your traffic may be crossing an ocean for no reason](/blog/2026-12-20-traffic-follows-billing/).
 
 <div class="more">
   <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>

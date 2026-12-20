@@ -69,4 +69,4 @@ The edge DNS picks for you can be the slow one from your network. A pin trades t
 
 ### Where do I read the field guides?
 
-The left sidebar carries every article: five field guides (multi-CDN steering seen from one machine, settlement detours, metered links, failure attribution by layer, faster launcher and model downloads) plus the design and ship notes behind them.
+The left sidebar carries every article: six field guides — multi-CDN steering seen from one machine, settlement detours, metered links, failure attribution by layer, faster game downloads, faster model downloads — plus the design and ship notes behind them.

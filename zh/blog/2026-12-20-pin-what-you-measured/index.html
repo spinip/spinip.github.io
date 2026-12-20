@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>钉住你测过的东西 — SpinIP</title>
-<meta name="description" content="可访问性的保证从哪里来，钉住又花掉了什么，以及让这笔交易站得住的构造规则：测过的 SNI 就是钉住的 hostname。" />
+<title>钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则 — SpinIP</title>
+<meta name="description" content="钉住要写 /etc/hosts，所以它值得一个 straight answer。可访问性的保证从哪里来，钉住花掉了什么，以及让这笔花费接近于零的构造规则。" />
 <link rel="canonical" href="https://spinip.github.io/zh/blog/2026-12-20-pin-what-you-measured/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
@@ -14,14 +14,14 @@
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:locale:alternate" content="en_US" />
 <meta property="og:url" content="https://spinip.github.io/zh/blog/2026-12-20-pin-what-you-measured/" />
-<meta property="og:title" content="钉住你测过的东西 — SpinIP" />
-<meta property="og:description" content="可访问性的保证从哪里来，钉住又花掉了什么，以及让这笔交易站得住的构造规则：测过的 SNI 就是钉住的 hostname。" />
+<meta property="og:title" content="钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则 — SpinIP" />
+<meta property="og:description" content="钉住要写 /etc/hosts，所以它值得一个 straight answer。可访问性的保证从哪里来，钉住花掉了什么，以及让这笔花费接近于零的构造规则。" />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
 <meta property="og:image:alt" content="SpinIP" />
 
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="钉住你测过的东西 — SpinIP" />
-<meta name="twitter:description" content="可访问性的保证从哪里来，钉住又花掉了什么，以及让这笔交易站得住的构造规则：测过的 SNI 就是钉住的 hostname。" />
+<meta name="twitter:title" content="钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则 — SpinIP" />
+<meta name="twitter:description" content="钉住要写 /etc/hosts，所以它值得一个 straight answer。可访问性的保证从哪里来，钉住花掉了什么，以及让这笔花费接近于零的构造规则。" />
 
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
@@ -43,8 +43,8 @@
     {
       "@type": "BlogPosting",
       "@id": "https://spinip.github.io/zh/blog/2026-12-20-pin-what-you-measured/#post",
-      "headline": "钉住你测过的东西",
-      "description": "可访问性的保证从哪里来，钉住又花掉了什么，以及让这笔交易站得住的构造规则：测过的 SNI 就是钉住的 hostname。",
+      "headline": "钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则",
+      "description": "钉住要写 /etc/hosts，所以它值得一个 straight answer。可访问性的保证从哪里来，钉住花掉了什么，以及让这笔花费接近于零的构造规则。",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
       "inLanguage": "zh",
@@ -90,7 +90,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "钉住你测过的东西",
+          "name": "钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则",
           "item": "https://spinip.github.io/zh/blog/2026-12-20-pin-what-you-measured/"
         }
       ]
@@ -138,16 +138,17 @@
     <a class="item lvl1" href="/zh/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>首页</a>
     <a class="item lvl1 current" href="/zh/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>博客</a>
     <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>场景指南</span></button>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完整个候选池</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-your-path-not-the-average/">CDN 对别人快，对你不一定 —— 把最快的那台钉给你自己</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-traffic-follows-billing/">你的流量在绕远路 —— 换一段地址，让它走本地</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-metered-links-few-mb/">按流量计费的网络：花几张照片的流量，排完所有候选</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-attribute-by-layer/">十秒判断：慢的是你，还是他们</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏更新，跑出你带宽该有的速度</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-faster-model-downloads/">模型下载跑满带宽 —— 字节其实就在你旁边</a>
     <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>设计与结算</span></button>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计（设计笔记）</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么（结算笔记）</a>
-    <a class="item lvl2 current" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-designing-for-one-machine/">为什么做了计量模式、厂商过滤和分层归因</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-what-the-meters-said/">交付那天，计量表说了什么</a>
+    <a class="item lvl2 current" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线 —— 为什么只有这八家</a>
     <div class="sep"></div>
     <p class="grouplabel">项目</p>
     <a class="item lvl1 ext" href="https://github.com/spinip/spinip">GitHub</a>
@@ -165,19 +166,16 @@
 
 <main id="main" tabindex="-1">
 <article class="prose">
-  <p class="crumbs"><a href="/zh/">SpinIP</a> › <a href="/zh/blog/">博客</a> › 钉住你测过的东西</p>
-  <h1>钉住你测过的东西</h1>
+  <p class="crumbs"><a href="/zh/">SpinIP</a> › <a href="/zh/blog/">博客</a> › 钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则</p>
+  <h1>钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则</h1>
   <p class="meta">2026-12-20</p>
-<p>先说 SpinIP 做什么：它用真实流量给 CDN 边缘 IP 排名——TCP、带 SNI 的 TLS、一次 HTTP 下载——把赢家写进 <code>/etc/hosts</code>，写在它自己的标记块之间。这篇讲的是这个写入动作周围的安全模型：保证从哪里来，钉住花掉了什么，以及哪些规则让这笔花费接近于零。</p>
-<h2 id="起点是这个问题" tabindex="-1">起点是这个问题</h2>
-<p>有用户连着问了两句。第一句：你扫的那些 IP 段，会不会是厂商<em>其他</em>域名的、同一家的别的服务？第二句更锋利：如果我们钉了，会不会因为某份我们不知道的配置，让某个站点变得不可达——而如果<em>不</em>钉，正确性是不是就由&quot;系统去问&quot;保证了？</p>
-<p>第二个问题自带答案，它是整个模型的关键。</p>
-<h2 id="保证通常在哪里" tabindex="-1">保证通常在哪里</h2>
-<p>当你什么都不配置时，操作系统去问 DNS，而 CDN 的权威 DNS 只会给出&quot;配置好要服务你问的那个域名&quot;的边缘。这不是人情，是产品本身。一家 CDN 如果给出缺少客户配置的边缘，对所有人都不好使，钉不钉都一样。</p>
-<p>所以可访问性的保证来自<strong>不配置任何东西</strong>。每个不钉东西的普通用户，天生被构造方式保护着。这份保证的代价是性能：DNS 替你挑的那个边缘，可能正好是你这条网络上的慢的那个——而这正是 SpinIP 存在的理由。</p>
-<h2 id="钉住交易掉的是什么" tabindex="-1">钉住交易掉的是什么</h2>
-<p><code>/etc/hosts</code> 里的一行，会让那个问题不再被提出。你的流量去你选的边缘，不是 CDN 选的边缘。你买到的是：实测的速度。你花掉的是：上面那份保证。这是一笔诚实的交易。藏起这笔交易的钉子工具，是少报了价；这篇剩下的部分讲的是 SpinIP 怎么让花费接近于零。</p>
-<h2 id="spinip-的构造规则钉的就是你测过的" tabindex="-1">SpinIP 的构造规则：钉的就是你测过的</h2>
+<p>一个会写 <code>/etc/hosts</code> 的工具，在聊别的之前只配回答一个问题：*它会不会让我上不了某个网站？*这里是不绕弯的答案，和让它变得无聊的那条规则。</p>
+<h2 id="保证来自什么都不配置" tabindex="-1">保证来自&quot;什么都不配置&quot;</h2>
+<p>你什么都不配置时，操作系统去问 DNS，而 CDN 的权威 DNS 只会给出&quot;配置好要服务你问的那个域名&quot;的边缘。这不是人情，是产品本身。所以每个不钉东西的普通用户，天生被构造方式保护着。</p>
+<p>这份保证的代价是性能：DNS 替你挑的边缘，可能正好是你这条网络上的慢的那个——而这正是 SpinIP 存在的理由。</p>
+<h2 id="钉住是拿这份保证换实测速度" tabindex="-1">钉住是拿这份保证换实测速度</h2>
+<p><code>/etc/hosts</code> 里的一行，会让那个问题不再被提出。你买到的是实测的速度，你花掉的是上面那份保证。藏起这笔交易的钉子工具，是少报了价。这篇剩下的部分讲 SpinIP 怎么让花费接近于零。</p>
+<h2 id="构造规则钉的就是你测过的" tabindex="-1">构造规则：钉的就是你测过的</h2>
 <p>每个预设都用一个确定的 hostname——它的探针主机——来测，钉住时写的也是同一个 hostname。测过的 SNI == 钉住的 hostname，每个厂商都一样，没有例外。一个 IP 只有在用<em>那个确切的 SNI</em>完成握手并拿到真实应答之后才会进入排名，所以被钉的目标在扫描时已被验证过能服务这个被钉的名字。中间没有任何猜测。</p>
 <p>这是 <code>spinip host</code>——实际钉住了什么的表——在真实机器上的样子，TSV 模式（表头是 <code>owner</code>、<code>ip</code>、<code>host</code>）：</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>owner       ip               host</span></span>
@@ -186,10 +184,9 @@
 <span class="line"><span>cloudfront  108.158.5.173    aws.amazon.com</span></span>
 <span class="line"><span>bunny       23.251.127.66    bunny.net</span></span>
 <span class="line"><span></span></span></code></pre>
-<p>每一行都是被测量的那个 hostname。不是相近的域名，不是猜的——就是 TLS 握手里带的那一个。</p>
-<p>扫描之后的配置漂移，用同样的办法兜住：revalidate 会用同样的 SNI 重新握手缓存里的最佳项；它哪天不应答了，下一个排名的 IP 就被提上来。</p>
-<h2 id="只有你手动复用-ip-时分层才重要" tabindex="-1">只有你手动复用 IP 时，分层才重要</h2>
-<p>&quot;有些厂商是按客户的！&quot;——确实，而且它不改变上表任何一行。它只对 SpinIP 从不做的一个动作有意义：把排名里的 IP 手动指向<em>另一个</em>域名。</p>
+<p>每一行都是被测量的那个 hostname。不是相近的域名，不是猜的——就是 TLS 握手里带的那一个。扫描之后的配置漂移，用同样的办法兜住：revalidate 会用同样的 SNI 重新握手缓存里的最佳项；它哪天不应答了，下一个排名的 IP 就被提上来。</p>
+<h2 id="唯一可能出事的地方而那不是-spinip-会做的动作" tabindex="-1">唯一可能出事的地方，而那不是 SpinIP 会做的动作</h2>
+<p>有些厂商是按客户的：某个客户健康的边缘，可能对另一个客户不应答。这只在你手动把排名里的 IP 指向<em>另一个</em>域名时才有意义。</p>
 <div class="tablewrap"><table><thead>
 <tr>
 <th>分层</th>
@@ -209,36 +206,30 @@
 <td>不承诺——某个边缘可能不带某个客户的配置</td>
 </tr>
 </tbody>
-</table></div><p>按客户这一层不是假设。就在一个 Azure Front Door 边缘（<code>150.171.110.103</code>）上，带 SNI <code>cdnportal.azurefd.net</code> 的握手被拒，而 <code>dinitelemetry.azurefd.net</code> 在同一个 IP 上应答；过一阵再测，两个都应答。同一个边缘、同一家公司、同一个产品，不同的按客户配置，随时间传播。把域名指向缺它配置的边缘，意味着那一个站点要等握手，直到你清理掉或换另一个排名的 IP。别的都不受影响。</p>
-<p>这也回答了第一个问题：那些网段会不会属于公司别的服务？准入在门口挡住了（官方源；探针主机的 DNS 必须落在这些网段里；它的证书必须在这些边缘上应答——CacheFly 的 <code>www</code> 解析到网外就是被抓到的那个例子），而漏斗是最后一道防线：不应答 SNI 的 IP 永远进不了排名，也就永远不会被钉。</p>
-<h2 id="当-spinip-钉你自己的域名写在案上的设计" tabindex="-1">当 SpinIP 钉你自己的域名——写在案上的设计</h2>
-<p>&quot;钉自己的域名&quot;在路线图上，规则已经定好：</p>
+</table></div><p>这不是假设。就在一个 Azure Front Door 边缘（<code>150.171.110.103</code>）上，带 SNI <code>cdnportal.azurefd.net</code> 的握手被拒，而 <code>dinitelemetry.azurefd.net</code> 在同一个 IP 上应答；过一阵再测，两个都应答。同一个边缘、同一家公司、同一个产品，不同的按客户配置，随时间传播。把域名指向缺它配置的边缘，意味着那一个站点要等握手，直到你清理掉或换另一个排名的 IP。别的都不受影响。</p>
+<h2 id="钉你自己的域名规则已经定好" tabindex="-1">钉你自己的域名：规则已经定好</h2>
+<p>&quot;钉自己的域名&quot;在路线图上，规则写在案上：</p>
 <ol>
-<li><strong>资格来自用域名自己的 SNI 去测量。</strong> 钉你测过的那个——和预设同一个构造保证。<code>spinip test your.domain</code> 现在就是这么工作的。</li>
-<li><strong>只有握手不够，只有字节也不够。</strong> 有些 CDN 用自己的错误页回答未知域名——Fastly 的未知域名页、Cloudflare 的 530（我们见过一个边缘带着有效的 <code>baidu.com</code> 证书，对 <code>baidu.com</code> 返回 530）。握手加上传输到字节不等于&quot;在服务&quot;。资格要求三态结论：证书覆盖该域名<em>并且</em>应答不是 CDN 自己的错误页。</li>
-<li><strong>漂移靠重新测量兜住。</strong> 守护预设的那套同 SNI revalidate 同样守护域名钉住；配置哪天消失，钉住就退休。</li>
-<li><strong>apply 护栏。</strong> 如果测出来的赢家输给了 DNS 默认答案，SpinIP 宁可不钉——退回 DNS 的保证是更稳的状态。黄色的结论行已经在告诉你这是哪种情况。</li>
+<li><strong>资格来自用域名自己的 SNI 去测量。</strong> 钉你测过的那个——<code>spinip test your.domain</code> 现在就是这么工作的。</li>
+<li><strong>握手加上字节不等于&quot;在服务&quot;。</strong> 有些 CDN 用自己的错误页回答未知域名——Fastly 的未知域名页、Cloudflare 的 530。资格要求三态结论：证书覆盖该域名<em>并且</em>应答不是 CDN 自己的错误页。</li>
+<li><strong>漂移靠重新测量兜住。</strong> 守护预设的那套 revalidate 同样守护域名钉住；配置哪天消失，钉住就退休。</li>
+<li><strong>apply 护栏。</strong> 如果测出来的赢家输给了 DNS 默认答案，SpinIP 宁可不钉——退回 DNS 的保证是更稳的状态，结论行会照实说。</li>
 </ol>
 <h2 id="faq" tabindex="-1">FAQ</h2>
-<h3 id="不钉是不是更安全" tabindex="-1">不钉是不是更安全？</h3>
-<p>是——不配置任何东西时，可访问性由 DNS 保证。钉住是拿这份保证换实测速度。SpinIP 存在，是因为 DNS 挑的边缘常常是你网络上的慢的那个，但这笔交易应当是有意识的，而且用 <code>spinip clean</code> 就能撤销。</p>
-<h3 id="钉住会让某个站点不可达吗" tabindex="-1">钉住会让某个站点不可达吗？</h3>
-<p>SpinIP 写下的东西不会：它钉的是它测过的 hostname，所以被钉的 IP 在扫描时确实应答过那个确切的 SNI，之后 revalidate 还会再检查一次。手动把按客户的域名指向某个排名的 IP 时，按客户那条保留意见就适用了——用被测量的那个 hostname。</p>
-<h3 id="这个工具会钉它没测过的东西吗" tabindex="-1">这个工具会钉它没测过的东西吗？</h3>
-<p>不会。钉住列表从排名表写出，而每一个排名的 IP 都应答过写在它旁边的那个 hostname 的 SNI。</p>
-<h2 id="接着读" tabindex="-1">接着读</h2>
-<ul>
-<li><a href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量</a>——一个停住的候选是怎么被标层的。</li>
-<li><a href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值</a>——候选池从哪来。</li>
-</ul>
+<p><strong>不钉是不是更安全？</strong>
+是——不配置任何东西时，可访问性由 DNS 保证。钉住是拿这份保证换实测速度，这笔交易应当是有意识的，而且 <code>spinip clean</code> 就能撤销。</p>
+<p><strong>钉住会让某个站点不可达吗？</strong>
+SpinIP 写下的东西不会。手动把按客户的域名指向某个排名的 IP 时，按客户那条保留意见就适用了——用被测量的那个 hostname。</p>
+<p><strong>这个工具会钉它没测过的东西吗？</strong>
+不会。钉住列表从排名表写出，而每一个排名的 IP 都应答过写在它旁边的那个 hostname 的 SNI。</p>
 <div class="more">
   <a href="https://spinip.github.io/zh/">试试 SpinIP —— 把最快的边缘 IP 钉进 /etc/hosts</a>
 </div>
 
   <nav class="postnav" aria-label="继续读">
   <a class="back" href="/zh/blog/">← 返回博客</a>
-  <a href="/zh/blog/2026-12-20-what-the-meters-said/"><span class="k">上一篇</span>计量表说了什么（结算笔记）</a>
-  <a href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/"><span class="k">下一篇</span>八家 CDN，一道准入线</a>
+  <a href="/zh/blog/2026-12-20-what-the-meters-said/"><span class="k">上一篇</span>交付那天，计量表说了什么</a>
+  <a href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/"><span class="k">下一篇</span>八家 CDN，一道准入线 —— 为什么只有这八家</a>
   </nav>
 </article>
 </main>
@@ -246,17 +237,12 @@
 <aside class="outline-col" aria-label="本页">
   <div class="outline-panel">
     <p class="panelhead">本页</p>
-      <a class="item anchor" href="#起点是这个问题">起点是这个问题</a>
-      <a class="item anchor" href="#保证通常在哪里">保证通常在哪里</a>
-      <a class="item anchor" href="#钉住交易掉的是什么">钉住交易掉的是什么</a>
-      <a class="item anchor" href="#spinip-的构造规则钉的就是你测过的">SpinIP 的构造规则：钉的就是你测过的</a>
-      <a class="item anchor" href="#只有你手动复用-ip-时分层才重要">只有你手动复用 IP 时，分层才重要</a>
-      <a class="item anchor" href="#当-spinip-钉你自己的域名写在案上的设计">当 SpinIP 钉你自己的域名——写在案上的设计</a>
+      <a class="item anchor" href="#保证来自什么都不配置">保证来自&amp;quot;什么都不配置&amp;quot;</a>
+      <a class="item anchor" href="#钉住是拿这份保证换实测速度">钉住是拿这份保证换实测速度</a>
+      <a class="item anchor" href="#构造规则钉的就是你测过的">构造规则：钉的就是你测过的</a>
+      <a class="item anchor" href="#唯一可能出事的地方而那不是-spinip-会做的动作">唯一可能出事的地方，而那不是 SpinIP 会做的动作</a>
+      <a class="item anchor" href="#钉你自己的域名规则已经定好">钉你自己的域名：规则已经定好</a>
       <a class="item anchor" href="#faq">FAQ</a>
-      <a class="item anchor sub" href="#不钉是不是更安全">不钉是不是更安全？</a>
-      <a class="item anchor sub" href="#钉住会让某个站点不可达吗">钉住会让某个站点不可达吗？</a>
-      <a class="item anchor sub" href="#这个工具会钉它没测过的东西吗">这个工具会钉它没测过的东西吗？</a>
-      <a class="item anchor" href="#接着读">接着读</a>
   </div>
 </aside>
 </div>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Pull models at full speed — the bytes are already near you — SpinIP</title>
+<meta name="description" content="Model hubs serve their weights from CDN edges, and the CLI never says which one you got. Find the host, race its edges with its own SNI, pin the winner — one measurement fixes your whole download queue." />
+<link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-faster-model-downloads/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:url" content="https://spinip.github.io/blog/2026-12-20-faster-model-downloads/" />
+<meta property="og:title" content="Pull models at full speed — the bytes are already near you — SpinIP" />
+<meta property="og:description" content="Model hubs serve their weights from CDN edges, and the CLI never says which one you got. Find the host, race its edges with its own SNI, pin the winner — one measurement fixes your whole download queue." />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+<meta property="og:image:alt" content="SpinIP" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Pull models at full speed — the bytes are already near you — SpinIP" />
+<meta name="twitter:description" content="Model hubs serve their weights from CDN edges, and the CLI never says which one you got. Find the host, race its edges with its own SNI, pin the winner — one measurement fixes your whole download queue." />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-faster-model-downloads/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-20-faster-model-downloads/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-faster-model-downloads/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://spinip.github.io/#app",
+      "name": "SpinIP",
+      "url": "https://spinip.github.io/"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/blog/2026-12-20-faster-model-downloads/#post",
+      "headline": "Pull models at full speed — the bytes are already near you",
+      "description": "Model hubs serve their weights from CDN edges, and the CLI never says which one you got. Find the host, race its edges with its own SNI, pin the winner — one measurement fixes your whole download queue.",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "inLanguage": "en",
+      "url": "https://spinip.github.io/blog/2026-12-20-faster-model-downloads/",
+      "author": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "isPartOf": {
+        "@id": "https://spinip.github.io/blog/#blog"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/blog/2026-12-20-faster-model-downloads/#post"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://spinip.github.io/blog/#blog",
+      "url": "https://spinip.github.io/blog/",
+      "name": "SpinIP Blog",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://spinip.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pull models at full speed — the bytes are already near you",
+          "item": "https://spinip.github.io/blog/2026-12-20-faster-model-downloads/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <button class="iconbtn" id="navtoggle" aria-expanded="true" aria-controls="sidebar" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="#fb9b3d" />
+      <path d="M12 4.5 6.5 14h4l-1 5.5L17 10h-4.2z" fill="#17151d" />
+    </svg>
+    <span>SpinIP</span>
+    <span class="slash">/</span>
+    <span class="product">Edge Pinner</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/blog/" aria-current="page">Blog</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub — SpinIP repository" rel="noopener">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/zh/blog/2026-12-20-faster-model-downloads/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Sidebar">
+  <nav class="side-nav" aria-label="Sidebar">
+    <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
+    <a class="item lvl1 current" href="/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>Blog</a>
+    <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Field guides</span></button>
+    <a class="item lvl2" href="/blog/2026-12-20-your-path-not-the-average/">Your CDN is fast for everyone but you — pin the edge that's fast for your machine</a>
+    <a class="item lvl2" href="/blog/2026-12-20-traffic-follows-billing/">Your packets cross an ocean for no reason — pick the range that stays local</a>
+    <a class="item lvl2" href="/blog/2026-12-20-metered-links-few-mb/">On a metered link, rank every edge for the price of a few photos</a>
+    <a class="item lvl2" href="/blog/2026-12-20-attribute-by-layer/">Know in ten seconds whether the slow part is you or them</a>
+    <a class="item lvl2" href="/blog/2026-12-20-faster-game-downloads/">Game updates at the speed your line can actually do</a>
+    <a class="item lvl2 current" href="/blog/2026-12-20-faster-model-downloads/">Pull models at full speed — the bytes are already near you</a>
+    <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Design &amp; ship notes</span></button>
+    <a class="item lvl2" href="/blog/2026-12-20-designing-for-one-machine/">Why we built a metered mode, a provider filter and layer attribution</a>
+    <a class="item lvl2" href="/blog/2026-12-20-what-the-meters-said/">What the meters said when we shipped it</a>
+    <a class="item lvl2" href="/blog/2026-12-20-pin-what-you-measured/">What a pin can and cannot break — and the rule that keeps it safe</a>
+    <a class="item lvl2" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar — why only these eight</a>
+    <div class="sep"></div>
+    <p class="grouplabel">Project</p>
+    <a class="item lvl1 ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item lvl1 ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item lvl1 ext" href="/install.sh">Install script</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" tabindex="0"
+       aria-label="Resize the sidebar (arrow keys work too)" aria-valuemin="200" aria-valuemax="480" aria-valuenow="272"></div>
+</aside>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+  <p class="crumbs"><a href="/">SpinIP</a> › <a href="/blog/">Blog</a> › Pull models at full speed — the bytes are already near you</p>
+  <h1>Pull models at full speed — the bytes are already near you</h1>
+  <p class="meta">2026-12-20</p>
+<p>A 30 GB checkpoint should land in minutes on a datacentre link. Instead it crawls, you kill it, you retry, and it crawls again — same edge, same path, same result.</p>
+<p>You already know why you don't fix it: the hub's CLI picks a host and never tells you which one, and a retry asks the same resolver the same question.</p>
+<p>The weights are already sitting at another edge of the same domain. One measurement fixes it — and because every model on that hub rides the same domain, it fixes your whole queue.</p>
+<h2 id="find-the-host-the-pull-is-actually-using" tabindex="-1">Find the host the pull is actually using</h2>
+<p>Start the download, then look at the connections it opened:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># macOS / Linux, while the pull runs</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> lsof</span><span style="color:#79B8FF"> -i</span><span style="color:#79B8FF"> -nP</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#9ECBFF"> ESTAB</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span># Windows</span></span>
+<span class="line"><span>Get-NetTCPConnection -State Established | Select-Object RemoteAddress, OwningProcess</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>Hub CLIs (<code>hf download</code>, <code>git lfs</code>, <code>ollama pull</code>, container pulls) usually separate metadata from bytes. Pick the host carrying the volume.</p>
+<h2 id="confirm-it-is-cdn-backed-and-see-who-serves-it" tabindex="-1">Confirm it is CDN-backed, and see who serves it</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -sI</span><span style="color:#9ECBFF"> https://</span><span style="color:#F97583">&#x3C;</span><span style="color:#9ECBFF">download-hos</span><span style="color:#E1E4E8">t</span><span style="color:#F97583">></span><span style="color:#9ECBFF">/</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> head</span><span style="color:#79B8FF"> -20</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">download-hos</span><span style="color:#E1E4E8">t</span><span style="color:#F97583">></span><span style="color:#79B8FF"> --yml</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#79B8FF">on</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"cloudflare"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"fastly"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span></code></pre>
+<p>That <code>on</code> line answers over the full pool — which providers serve this domain at all — not over the one family your resolver handed you.</p>
+<h2 id="race-the-domains-own-edges-once" tabindex="-1">Race the domain's own edges, once</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">download-hos</span><span style="color:#E1E4E8">t</span><span style="color:#F97583">></span></span>
+<span class="line"></span></code></pre>
+<p>Every candidate is measured with the domain's own SNI. That detail decides the whole measurement: a host that answers fast for some other hostname says nothing about this one, because a certificate that does not cover the SNI gets refused at the handshake.</p>
+<h2 id="pin-the-winner-then-pull" tabindex="-1">Pin the winner, then pull</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span></span>
+<span class="line"></span></code></pre>
+<p>Every subsequent pull from that domain starts from the edge your machine measured fastest. The pin lives between SpinIP's markers in <code>/etc/hosts</code>, and <code>spinip clean</code> returns everything to DNS in one command.</p>
+<h2 id="why-this-pays-off-more-here-than-anywhere-else" tabindex="-1">Why this pays off more here than anywhere else</h2>
+<ul>
+<li><strong>Pulls are long and resumable.</strong> A slow edge costs you hours, not seconds — and a resume usually lands on the same edge again.</li>
+<li><strong>One domain serves your whole queue.</strong> Measure once, and every checkpoint behind that host benefits.</li>
+<li><strong>Re-check after a move.</strong> Hubs change CDN branches and ranges; <code>spinip check</code> is one handshake per host while pins stay healthy.</li>
+</ul>
+<h2 id="what-you-walk-away-with" tabindex="-1">What you walk away with</h2>
+<ul>
+<li>Weights arriving at the speed your line can actually do.</li>
+<li>A diagnosis that names the cause — a branch change, a range that started routing across an ocean, an edge family that changed hands — instead of &quot;the hub is slow today&quot;.</li>
+<li>A one-command way back.</li>
+</ul>
+<p>Related: <a href="/blog/2026-12-20-faster-game-downloads/">game launchers have the same problem, with a different workflow</a>.</p>
+<div class="more">
+  <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
+</div>
+
+  <nav class="postnav" aria-label="Keep reading">
+  <a class="back" href="/blog/">← Back to the blog</a>
+  <a href="/blog/2026-12-20-faster-game-downloads/"><span class="k">Previous</span>Game updates at the speed your line can actually do</a>
+  <a href="/blog/2026-12-20-designing-for-one-machine/"><span class="k">Next</span>Why we built a metered mode, a provider filter and layer attribution</a>
+  </nav>
+</article>
+</main>
+
+<aside class="outline-col" aria-label="On this page">
+  <div class="outline-panel">
+    <p class="panelhead">On this page</p>
+      <a class="item anchor" href="#find-the-host-the-pull-is-actually-using">Find the host the pull is actually using</a>
+      <a class="item anchor" href="#confirm-it-is-cdn-backed-and-see-who-serves-it">Confirm it is CDN-backed, and see who serves it</a>
+      <a class="item anchor" href="#race-the-domains-own-edges-once">Race the domain's own edges, once</a>
+      <a class="item anchor" href="#pin-the-winner-then-pull">Pin the winner, then pull</a>
+      <a class="item anchor" href="#why-this-pays-off-more-here-than-anywhere-else">Why this pays off more here than anywhere else</a>
+      <a class="item anchor" href="#what-you-walk-away-with">What you walk away with</a>
+  </div>
+</aside>
+</div>
+
+<footer>
+  <p><a href="/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip" rel="noopener">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/zh/blog/2026-12-20-faster-model-downloads/" hreflang="zh" lang="zh">中文</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+  var MIN_W = 200, MAX_W = 480, NARROW = '(max-width: 920px)';
+
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+  var toggle = document.getElementById('navtoggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var handle = document.getElementById('navresize');
+  var isNarrow = function () { return window.matchMedia(NARROW).matches; };
+
+  function currentWidth() {
+    var w = parseInt(get(WIDTH_KEY) || '', 10);
+    if (w >= MIN_W && w <= MAX_W) root.style.setProperty('--navw', w + 'px');
+    var applied = parseInt(root.style.getPropertyValue('--navw') || '', 10);
+    return applied || 272;
+  }
+
+  function syncToggle() {
+    var open = isNarrow()
+      ? body.classList.contains('nav-open')
+      : !body.classList.contains('nav-off');
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function setWidth(w) {
+    w = Math.min(MAX_W, Math.max(MIN_W, w));
+    root.style.setProperty('--navw', w + 'px');
+    set(WIDTH_KEY, String(w));
+    handle.setAttribute('aria-valuenow', String(w));
+  }
+
+  currentWidth();
+  if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
+  syncToggle();
+
+  // collapsible groups in the sidebar (mod-style): a chevron row per category
+  var GROUP_KEY = 'spinip-groups';
+  var groupRows = [].slice.call(sidebar.querySelectorAll('button.group'));
+  function setGroup(btn, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    var el = btn.nextElementSibling;
+    while (el && !el.classList.contains('group') && !el.classList.contains('sep') && !el.classList.contains('grouplabel')) {
+      el.hidden = !open;
+      el = el.nextElementSibling;
+    }
+  }
+  var groupState = {};
+  try { groupState = JSON.parse(localStorage.getItem(GROUP_KEY) || '{}') || {}; } catch (e) {}
+  groupRows.forEach(function (btn) {
+    var id = btn.getAttribute('data-group');
+    var open = groupState[id] !== false;
+    // the group that holds the current article stays open
+    if (btn.nextElementSibling && btn.nextElementSibling.classList.contains('current')) open = true;
+    setGroup(btn, open);
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('aria-expanded') !== 'true';
+      setGroup(btn, next);
+      groupState[id] = next;
+      try { localStorage.setItem(GROUP_KEY, JSON.stringify(groupState)); } catch (e) {}
+    });
+  });
+
+  toggle.addEventListener('click', function () {
+    if (isNarrow()) {
+      var open = body.classList.toggle('nav-open');
+      body.classList.remove('nav-off');
+      overlay.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      syncToggle();
+      if (open) {
+        var first = sidebar.querySelector('a');
+        if (first) first.focus();
+      } else {
+        toggle.focus();
+      }
+      return;
+    }
+    var off = body.classList.toggle('nav-off');
+    set(OFF_KEY, off ? '1' : '0');
+    syncToggle();
+  });
+
+  overlay.addEventListener('click', function () {
+    body.classList.remove('nav-open');
+    overlay.hidden = true;
+    document.documentElement.style.overflow = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+      body.classList.remove('nav-open');
+      overlay.hidden = true;
+      document.documentElement.style.overflow = '';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+
+  // drag to resize (pointer events: mouse, pen and touch)
+  var dragging = false;
+  handle.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    body.classList.add('resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  handle.addEventListener('pointermove', function (e) {
+    if (dragging) setWidth(e.clientX);
+  });
+  handle.addEventListener('pointerup', function (e) {
+    if (!dragging) return;
+    dragging = false;
+    body.classList.remove('resizing');
+    try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+  });
+  handle.addEventListener('pointercancel', function () {
+    dragging = false;
+    body.classList.remove('resizing');
+  });
+
+  // keyboard resize
+  handle.addEventListener('keydown', function (e) {
+    var w = currentWidth(), step = e.shiftKey ? 40 : 12;
+    if (e.key === 'ArrowLeft') { setWidth(w - step); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setWidth(w + step); e.preventDefault(); }
+  });
+
+  // keep other tabs in sync
+  window.addEventListener('storage', function (e) {
+    if (e.key === WIDTH_KEY && e.newValue) {
+      var w = parseInt(e.newValue, 10);
+      if (w >= MIN_W && w <= MAX_W) {
+        root.style.setProperty('--navw', w + 'px');
+        handle.setAttribute('aria-valuenow', String(w));
+      }
+    }
+    if (e.key === OFF_KEY && !isNarrow()) {
+      body.classList.toggle('nav-off', e.newValue === '1');
+      syncToggle();
+    }
+  });
+
+  // copy buttons: the install one-liner
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy');
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var old = btn.textContent;
+    btn.textContent = btn.getAttribute('data-copied') || 'Copied';
+    setTimeout(function () { btn.textContent = old; }, 1600);
+  });
+
+  // anchor targets: focus them so keyboard and screen readers follow
+  function focusHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) el.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', focusHash);
+  focusHash();
+
+  var sideNav = sidebar.querySelector('.side-nav');
+
+  // keep the reader's place in the sidebar across pages (the tree shape is
+  // constant, so the same scrollTop puts every entry at the same y)
+  var SCROLL_KEY = 'spinip-nav-scroll';
+  if (sideNav) {
+    try {
+      var savedScroll = parseInt(sessionStorage.getItem(SCROLL_KEY) || '0', 10);
+      if (savedScroll > 0) sideNav.scrollTop = savedScroll;
+    } catch (e) {}
+    var scrollTimer = null;
+    sideNav.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        try { sessionStorage.setItem(SCROLL_KEY, String(sideNav.scrollTop)); } catch (e) {}
+      }, 120);
+    });
+  }
+
+  // scroll spy: highlight the section you are reading
+  var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
+  if (anchors.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible[en.target.id] = en.isIntersecting;
+        if (en.isIntersecting) {
+          anchors.forEach(function (a) { a.classList.remove('current'); });
+          var a = byId[en.target.id];
+          if (a) a.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+    [].slice.call(document.querySelectorAll('main h2[id], main h3[id]')).forEach(function (h) { io.observe(h); });
+  }
+})();
+</script>
+
+</body>
+</html>

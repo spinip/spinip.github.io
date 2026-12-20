@@ -1,33 +1,20 @@
 ---
-title: "Traffic follows billing, not geography"
-desc: "The CDN has a datacenter in your city and your packets still cross an ocean. Routes follow pricing; scanning the provider's whole published space finds the locally-peered sibling range."
+title: "Your packets cross an ocean for no reason — pick the range that stays local"
+desc: "The CDN has a datacenter in your city and your traffic still arrives from another continent. Scan the provider's whole published space with real handshakes and pin the range that is peered next to you."
 date: 2026-12-20
 group: guides
 order: 2
 ---
 
-On a map, your packets should take the short way. On the internet, routes follow pricing. The handful of Tier-1 networks hand traffic to each other for free; everyone else pays for transit. In regions where local cross-border capacity is expensive, a smaller ISP's economical move is a dedicated haul to a far exchange — Miami for parts of South America, Frankfurt or Singapore for parts of Asia and the Middle East — where everything international meets a cheap Tier-1 at once.
+You pay for a fast connection and get a slow one. The provider's datacenter is in your city; the responses still arrive from Miami, Frankfurt or Singapore. Nothing is broken — the route your ISP bought for that address is simply a long one, and you have no say in it.
 
-None of that is a story about your CDN. It is a story about the path your CDN's address takes to reach you.
+You already know why you don't fix it: DNS only picks *which edge*, never *which route*, and nobody publishes a list of "the ranges that stay local".
 
-## What it looks like from your desk
+SpinIP finds them for you, by asking every address the provider announces.
 
-The provider has a datacenter in your city. Its traffic still arrives from another continent. You can see where you actually landed: response headers carry a colo or site code, and SpinIP prints one per candidate — `colo: "MIA"`, `colo: "FRA"`, `colo: "SIN"`.
+## Ask every announced address, from your chair
 
-Two decisions are in play, and neither of them consults a map:
-
-- **DNS** decides which edge address you get.
-- **BGP** decides which route carries your packets to it.
-
-So "the CDN is in my city" was never a statement about your packets — it is a statement about where capacity exists. The packets are wherever the routing table puts them.
-
-## The opening
-
-Anycast means a provider announces the same address space from many datacenters, and BGP announcements are a steering knob it can turn per range. Different ranges of the same provider can therefore land differently: the range your resolver hands out may ride the long haul, while a sibling range is peered at your local exchange.
-
-Scanning the provider's whole published space with real handshakes surfaces those ranges by construction. You are not guessing which subnet is local — you are asking every announced address, from your own chair.
-
-## The measurement
+Anycast means a provider announces the same address space from many datacenters, and those announcements are a knob it can turn per range. So two ranges of the same provider can land differently: the one your resolver hands you may ride the long haul while a sibling range is peered at your local exchange.
 
 ```bash
 spinip check cloudflare --yml
@@ -42,38 +29,27 @@ baseline: { ip: "104.17.9.19", tls_ms: 244.10, ttfb_ms: 249.87, mbps: 1.02, colo
 rows:
   - { rank: 1, ip: "104.16.86.19", tls_ms: 12.55, ttfb_ms: 15.30, mbps: 6.11, colo: "SIN", http: 200 }
   - { rank: 2, ip: "104.16.85.19", tls_ms: 13.10, ttfb_ms: 16.02, mbps: 5.87, colo: "SIN", http: 200 }
-  # ... the same provider, a different range, a different continent
 ```
 
-Read the `colo` column across the rows. The same provider, the same city, the same client — and two continents in the table. The difference is a routing decision made far from you, and it is worth tens of megabytes per second.
+Read the `colo` column across the rows: the same provider, the same city, two continents. The difference is a routing decision made far from you — and it is worth tens of megabytes per second.
 
-Then act on the measurement:
+## Pin the ones that answered from your side
 
 ```bash
-sudo spinip apply    # pin the winners that answered from your side
-spinip check         # verify with one handshake per host
-spinip clean         # hand the traffic back to DNS whenever you want
+sudo spinip apply    # pin the winners
+spinip check         # one handshake per host to verify
+spinip clean         # back to DNS whenever you want
 ```
 
-## What a scan cannot change
+## What you walk away with
 
-Honest limits, so you know what you are buying:
+- The locally-peered range your default answer was never handing you.
+- The same benefit for every domain that rides that range.
+- A check cheap enough to re-run when routes change — because routes do change.
 
-- This works where the provider spreads service across many anycast ranges — Cloudflare is the canonical case.
-- A provider concentrated on a few ranges offers few alternates; when those all ride the same physical haul, a different address in the range buys you little.
-- When that is the case, the scan says so. A ranking that reports the shape of the provider's space is still the fact you needed — and often the answer is "switch provider", which no amount of pinning substitutes for.
+**Honest limits.** This works where the provider spreads service across many ranges; Cloudflare is the canonical case. A provider concentrated on a few ranges offers few alternates, and if they all ride the same physical haul, a different address buys you little. The scan reports what it found either way — and when the answer is "switch provider", that is still the fact you needed.
 
-## What you get
-
-- The locally-peered range the default answer was not handing you.
-- A verdict per range, not per domain: whichever of your domains rides that range gets the same benefit.
-- A repeatable check — routes change, and the check is cheap.
-
-## Keep reading
-
-- [Your speed is one path, not an average](/blog/2026-12-20-your-path-not-the-average/) — the multi-CDN view behind any single ranking.
-- [Metered links](/blog/2026-12-20-metered-links-few-mb/) — running this scan on a per-GB connection.
-- [Designing for one machine](/blog/2026-12-20-designing-for-one-machine/) — the design notes behind this workflow.
+Next: [the same scan on a metered link costs a few photos' worth of data](/blog/2026-12-20-metered-links-few-mb/).
 
 <div class="more">
   <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>

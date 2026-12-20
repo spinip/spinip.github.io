@@ -94,16 +94,17 @@
     <a class="item lvl1 current" href="/zh/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>首页</a>
     <a class="item lvl1" href="/zh/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>博客</a>
     <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>场景指南</span></button>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完整个候选池</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-your-path-not-the-average/">CDN 对别人快，对你不一定 —— 把最快的那台钉给你自己</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-traffic-follows-billing/">你的流量在绕远路 —— 换一段地址，让它走本地</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-metered-links-few-mb/">按流量计费的网络：花几张照片的流量，排完所有候选</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-attribute-by-layer/">十秒判断：慢的是你，还是他们</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏更新，跑出你带宽该有的速度</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-faster-model-downloads/">模型下载跑满带宽 —— 字节其实就在你旁边</a>
     <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>设计与结算</span></button>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计（设计笔记）</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么（结算笔记）</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-designing-for-one-machine/">为什么做了计量模式、厂商过滤和分层归因</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-what-the-meters-said/">交付那天，计量表说了什么</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线 —— 为什么只有这八家</a>
     <div class="sep"></div>
     <p class="grouplabel">项目</p>
     <a class="item lvl1 ext" href="https://github.com/spinip/spinip">GitHub</a>
@@ -169,7 +170,7 @@
 <h3 id="钉住改变了什么" tabindex="-1">钉住改变了什么？</h3>
 <p>DNS 替你挑的边缘，可能正好是你网络上的慢的那个。钉住是拿这份 DNS 保证换实测速度——而 <code>spinip clean</code> 随时把保证还回来。</p>
 <h3 id="场景指南在哪读" tabindex="-1">场景指南在哪读？</h3>
-<p>左边栏就是全部文章：五篇场景指南（多 CDN 调度、结算绕路、计量网络、按层归因、游戏与模型下载提速），以及背后的设计与结算笔记。</p>
+<p>左边栏就是全部文章：六篇场景指南——多 CDN 调度、结算绕路、计量网络、按层归因、游戏下载提速、模型下载提速——以及背后的设计与结算笔记。</p>
 
 </article>
 </main>

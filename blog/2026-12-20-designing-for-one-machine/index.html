@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Designing for one machine — SpinIP</title>
-<meta name="description" content="Design notes, on the record before the code: a metered measurement mode, a provider preference that never bends facts, and failure attribution by layer." />
+<title>Why we built a metered mode, a provider filter and layer attribution — SpinIP</title>
+<meta name="description" content="Three features, three real networks that needed them. The reasoning is on record before the code, so you can check the implementation against it — and see what we deliberately left out." />
 <link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
@@ -14,14 +14,14 @@
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta property="og:url" content="https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/" />
-<meta property="og:title" content="Designing for one machine — SpinIP" />
-<meta property="og:description" content="Design notes, on the record before the code: a metered measurement mode, a provider preference that never bends facts, and failure attribution by layer." />
+<meta property="og:title" content="Why we built a metered mode, a provider filter and layer attribution — SpinIP" />
+<meta property="og:description" content="Three features, three real networks that needed them. The reasoning is on record before the code, so you can check the implementation against it — and see what we deliberately left out." />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
 <meta property="og:image:alt" content="SpinIP" />
 
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Designing for one machine — SpinIP" />
-<meta name="twitter:description" content="Design notes, on the record before the code: a metered measurement mode, a provider preference that never bends facts, and failure attribution by layer." />
+<meta name="twitter:title" content="Why we built a metered mode, a provider filter and layer attribution — SpinIP" />
+<meta name="twitter:description" content="Three features, three real networks that needed them. The reasoning is on record before the code, so you can check the implementation against it — and see what we deliberately left out." />
 
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
@@ -43,8 +43,8 @@
     {
       "@type": "BlogPosting",
       "@id": "https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/#post",
-      "headline": "Designing for one machine",
-      "description": "Design notes, on the record before the code: a metered measurement mode, a provider preference that never bends facts, and failure attribution by layer.",
+      "headline": "Why we built a metered mode, a provider filter and layer attribution",
+      "description": "Three features, three real networks that needed them. The reasoning is on record before the code, so you can check the implementation against it — and see what we deliberately left out.",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
       "inLanguage": "en",
@@ -90,7 +90,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Designing for one machine",
+          "name": "Why we built a metered mode, a provider filter and layer attribution",
           "item": "https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/"
         }
       ]
@@ -138,16 +138,17 @@
     <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
     <a class="item lvl1 current" href="/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>Blog</a>
     <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Field guides</span></button>
-    <a class="item lvl2" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a>
-    <a class="item lvl2" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography</a>
-    <a class="item lvl2" href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB</a>
-    <a class="item lvl2" href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic</a>
-    <a class="item lvl2" href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads</a>
+    <a class="item lvl2" href="/blog/2026-12-20-your-path-not-the-average/">Your CDN is fast for everyone but you — pin the edge that's fast for your machine</a>
+    <a class="item lvl2" href="/blog/2026-12-20-traffic-follows-billing/">Your packets cross an ocean for no reason — pick the range that stays local</a>
+    <a class="item lvl2" href="/blog/2026-12-20-metered-links-few-mb/">On a metered link, rank every edge for the price of a few photos</a>
+    <a class="item lvl2" href="/blog/2026-12-20-attribute-by-layer/">Know in ten seconds whether the slow part is you or them</a>
+    <a class="item lvl2" href="/blog/2026-12-20-faster-game-downloads/">Game updates at the speed your line can actually do</a>
+    <a class="item lvl2" href="/blog/2026-12-20-faster-model-downloads/">Pull models at full speed — the bytes are already near you</a>
     <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Design &amp; ship notes</span></button>
-    <a class="item lvl2 current" href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine</a>
-    <a class="item lvl2" href="/blog/2026-12-20-what-the-meters-said/">What the meters said</a>
-    <a class="item lvl2" href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured</a>
-    <a class="item lvl2" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar</a>
+    <a class="item lvl2 current" href="/blog/2026-12-20-designing-for-one-machine/">Why we built a metered mode, a provider filter and layer attribution</a>
+    <a class="item lvl2" href="/blog/2026-12-20-what-the-meters-said/">What the meters said when we shipped it</a>
+    <a class="item lvl2" href="/blog/2026-12-20-pin-what-you-measured/">What a pin can and cannot break — and the rule that keeps it safe</a>
+    <a class="item lvl2" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar — why only these eight</a>
     <div class="sep"></div>
     <p class="grouplabel">Project</p>
     <a class="item lvl1 ext" href="https://github.com/spinip/spinip">GitHub</a>
@@ -165,61 +166,51 @@
 
 <main id="main" tabindex="-1">
 <article class="prose">
-  <p class="crumbs"><a href="/">SpinIP</a> › <a href="/blog/">Blog</a> › Designing for one machine</p>
-  <h1>Designing for one machine</h1>
+  <p class="crumbs"><a href="/">SpinIP</a> › <a href="/blog/">Blog</a> › Why we built a metered mode, a provider filter and layer attribution</p>
+  <h1>Why we built a metered mode, a provider filter and layer attribution</h1>
   <p class="meta">2026-12-20</p>
-<p>Every CDN scheduler — GSLB, smart DNS, traffic steering, whatever the vendor calls it — optimizes an <em>average</em>. Health probes sit on backbone nodes; decisions roll up thousands of users; demotion waits out DNS TTLs. A single machine does not experience the average. It experiences one path: one ISP, one last mile, one BGP table.</p>
-<p>Four common networks sit in the gap between the two, and this batch was designed for them. The scenarios have their own field guides, where the stories and the measurements live:</p>
+<p>Every CDN scheduler optimizes an average. A single machine lives on one path. The gap between those two facts is where the interesting failures live, and this batch was designed for four of them:</p>
 <ol>
-<li><a href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a> — multi-CDN steering, seen from one chair.</li>
-<li><a href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography</a> — the settlement detour, and the locally-peered sibling range.</li>
-<li><a href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB</a> — Starlink, hotspots, and a constant ceiling.</li>
-<li><a href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic</a> — one degraded point of presence and a triage in seconds.</li>
+<li><a href="/blog/2026-12-20-your-path-not-the-average/">Your CDN is fast for everyone but you</a> — multi-CDN steering seen from one chair.</li>
+<li><a href="/blog/2026-12-20-traffic-follows-billing/">Your packets cross an ocean for no reason</a> — settlement detours and the locally-peered sibling range.</li>
+<li><a href="/blog/2026-12-20-metered-links-few-mb/">Metered links</a> — a full ranking for a constant few MB.</li>
+<li><a href="/blog/2026-12-20-attribute-by-layer/">Attribution by layer</a> — one degraded point of presence, triaged in seconds.</li>
 </ol>
 <p>What follows is the ledger: the reasoning committed before the code, so the implementation can be checked against it. <a href="/blog/2026-12-20-what-the-meters-said/">What the meters said</a> settles the difference.</p>
-<h2 id="the-design-decisions-on-the-record" tabindex="-1">The design decisions, on the record</h2>
-<ol>
-<li>
-<p><strong><code>--lite</code> is a mode of measurement, not a flag on behavior.</strong> Same funnel, same ranking keys, same verbs; only the download window changes. One code path stays honest about what it measured, instead of two products that disagree.</p>
-</li>
-<li>
-<p><strong><code>--prefer &lt;provider&gt;</code> filters candidates <em>before</em> the funnel, not results after it.</strong> Preference decides who enters the race; measurement still decides who wins it. If the preferred provider has no candidates in today's DNS answers, SpinIP falls back to ranking everyone and says so in the note — the resolver only gave what it gave. And the &quot;who serves this domain&quot; answer (<code>on:</code>) is still computed over the full pool: facts about the domain must not bend to your preference. <code>--prefer</code> applies to domain tests; with named presets it is rejected at parse time (a preset already <em>is</em> a provider).</p>
-</li>
-<li>
-<p><strong>Attribution reports layers, never guesses.</strong> Each failure is labeled with the layer that observed it and the reason that layer can defend — TCP unreachable, TLS refused, certificate mismatch, HTTP answer without a first byte. Nothing downstream is invented from upstream silence.</p>
-</li>
-<li>
-<p><strong>Units follow the bill.</strong> A promise about traffic is written in online bytes — the unit a metered user pays for — not in payload arithmetic. The help text says &quot;a few MB on the wire&quot; because that is what the interface counters measured.</p>
-</li>
-<li>
-<p><strong>Statuses ride on every row.</strong> The status line is already parsed while reading headers; it now gets printed, so a throughput column that reads low carries its own explanation.</p>
-</li>
-<li>
-<p><strong>What is deliberately not in this batch</strong>, each staged with its reason: BGP-prefix-uniform sampling (research, measurable but not rushed); OS metered-connection auto-detection (needs per-OS plumbing; a flag is honest enough for now); rescans triggered by egress-IP change (service-mode work); curated download-domain presets (every domain must be individually verified for CDN ownership and switchability first — an unverified preset would be a promise without evidence).</p>
-</li>
-</ol>
-<h2 id="faq" tabindex="-1">FAQ</h2>
-<h3 id="does---lite-change-who-wins" tabindex="-1">Does <code>--lite</code> change who wins?</h3>
-<p>It can, slightly, in throughput ordering — a 64 KB burst rate is noisier than a two-second window. Handshake and TTFB ordering is unaffected, and drift-class problems (the reason the mode exists) are decided by exactly those columns. Lite and full measurements never share a cache entry, so a mode switch never silently rewrites history.</p>
-<h3 id="can---prefer-pin-me-to-a-slower-provider" tabindex="-1">Can <code>--prefer</code> pin me to a slower provider?</h3>
-<p>It can restrict the race to a provider that loses — that is what a preference means. It cannot hide that fact: the dns-default baseline is still measured, the verdict line still compares, and if the preferred provider has zero candidates the run falls back to the full pool and says why.</p>
-<h3 id="why-report-failure-layers-instead-of-retrying-harder" tabindex="-1">Why report failure layers instead of retrying harder?</h3>
-<p>Because the failure is information. A TCP-dead candidate and an SNI-refused edge imply opposite next actions — one is a routing problem, the other a configuration boundary. Retrying blurs them; attribution hands the decision to the person who can make it.</p>
-<h3 id="when-is-the-full-two-second-window-worth-the-bytes" tabindex="-1">When is the full two-second window worth the bytes?</h3>
-<p>When you are pinning and throughput is the point — an unmetered link preparing an <code>apply</code>, or a one-off deep measurement. Daily drift checks on a metered link are exactly what <code>--lite</code> is for.</p>
-<h2 id="keep-reading" tabindex="-1">Keep reading</h2>
+<h2 id="a-mode-of-measurement-not-a-lesser-version" tabindex="-1">A mode of measurement, not a lesser version</h2>
+<p><code>--lite</code> keeps the same funnel, the same ranking keys and the same verbs; only the download window changes. One code path stays honest about what it measured, instead of two products that disagree.</p>
+<h2 id="preference-decides-who-races-never-who-wins" tabindex="-1">Preference decides who races, never who wins</h2>
+<p><code>--prefer &lt;provider&gt;</code> filters candidates <em>before</em> the funnel, not results after it. If the preferred provider has no candidates in today's answers, the run ranks everyone and says so. And the &quot;who serves this domain&quot; answer (<code>on:</code>) is still computed over the full pool — facts about the domain must not bend to your preference. With a named preset it is rejected at parse time: a preset already <em>is</em> one provider.</p>
+<h2 id="layers-never-guesses" tabindex="-1">Layers, never guesses</h2>
+<p>Each failure is labelled with the layer that observed it and a reason that layer can defend — TCP unreachable, TLS refused, certificate mismatch, HTTP answer without a first byte. Nothing downstream is invented from upstream silence.</p>
+<h2 id="the-promise-is-written-in-the-unit-your-bill-uses" tabindex="-1">The promise is written in the unit your bill uses</h2>
+<p>A promise about traffic is written in online bytes — what a metered user pays for — not in payload arithmetic. The help text says &quot;a few MB on the wire&quot; because that is what the interface counters measured.</p>
+<h2 id="statuses-ride-on-every-row" tabindex="-1">Statuses ride on every row</h2>
+<p>The status line was already parsed while reading headers; it now gets printed, so a throughput column that reads low carries its own explanation.</p>
+<h2 id="what-we-deliberately-left-out" tabindex="-1">What we deliberately left out</h2>
 <ul>
-<li><a href="/blog/2026-12-20-what-the-meters-said/">What the meters said</a> — the same decisions, settled against real counters.</li>
-<li><a href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured</a> — the safety model around the write.</li>
+<li><strong>BGP-prefix-uniform sampling</strong> — research, measurable but not rushed.</li>
+<li><strong>OS metered-connection auto-detection</strong> — needs per-OS plumbing; a flag is honest enough for now.</li>
+<li><strong>Rescans triggered by egress-IP change</strong> — service-mode work.</li>
+<li><strong>Curated download-domain presets</strong> — every domain must be individually verified for CDN ownership and switchability first. An unverified preset would be a promise without evidence.</li>
 </ul>
+<h2 id="faq" tabindex="-1">FAQ</h2>
+<p><strong>Does <code>--lite</code> change who wins?</strong>
+Slightly, in throughput ordering — a 64 KiB burst rate is noisier than a two-second window. Handshake and TTFB ordering is unaffected, and drift-class problems are decided by exactly those columns. Lite and full measurements never share a cache entry.</p>
+<p><strong>Can <code>--prefer</code> pin me to a slower provider?</strong>
+It can restrict the race to a provider that loses — that is what a preference means. It cannot hide it: the baseline is still measured, the verdict still compares, and an empty preference falls back to the full pool with a note.</p>
+<p><strong>Why report failure layers instead of retrying harder?</strong>
+Because the failure is information. A TCP-dead candidate and an SNI-refused edge imply opposite next actions. Retrying blurs them; attribution hands the decision to the person who can make it.</p>
+<p><strong>When is the full two-second window worth the bytes?</strong>
+When you are pinning and throughput is the point. Daily drift checks on a metered link are exactly what <code>--lite</code> is for.</p>
 <div class="more">
   <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
 </div>
 
   <nav class="postnav" aria-label="Keep reading">
   <a class="back" href="/blog/">← Back to the blog</a>
-  <a href="/blog/2026-12-20-faster-game-downloads/"><span class="k">Previous</span>Faster game and model downloads</a>
-  <a href="/blog/2026-12-20-what-the-meters-said/"><span class="k">Next</span>What the meters said</a>
+  <a href="/blog/2026-12-20-faster-model-downloads/"><span class="k">Previous</span>Pull models at full speed — the bytes are already near you</a>
+  <a href="/blog/2026-12-20-what-the-meters-said/"><span class="k">Next</span>What the meters said when we shipped it</a>
   </nav>
 </article>
 </main>
@@ -227,13 +218,13 @@
 <aside class="outline-col" aria-label="On this page">
   <div class="outline-panel">
     <p class="panelhead">On this page</p>
-      <a class="item anchor" href="#the-design-decisions-on-the-record">The design decisions, on the record</a>
+      <a class="item anchor" href="#a-mode-of-measurement-not-a-lesser-version">A mode of measurement, not a lesser version</a>
+      <a class="item anchor" href="#preference-decides-who-races-never-who-wins">Preference decides who races, never who wins</a>
+      <a class="item anchor" href="#layers-never-guesses">Layers, never guesses</a>
+      <a class="item anchor" href="#the-promise-is-written-in-the-unit-your-bill-uses">The promise is written in the unit your bill uses</a>
+      <a class="item anchor" href="#statuses-ride-on-every-row">Statuses ride on every row</a>
+      <a class="item anchor" href="#what-we-deliberately-left-out">What we deliberately left out</a>
       <a class="item anchor" href="#faq">FAQ</a>
-      <a class="item anchor sub" href="#does---lite-change-who-wins">Does --lite change who wins?</a>
-      <a class="item anchor sub" href="#can---prefer-pin-me-to-a-slower-provider">Can --prefer pin me to a slower provider?</a>
-      <a class="item anchor sub" href="#why-report-failure-layers-instead-of-retrying-harder">Why report failure layers instead of retrying harder?</a>
-      <a class="item anchor sub" href="#when-is-the-full-two-second-window-worth-the-bytes">When is the full two-second window worth the bytes?</a>
-      <a class="item anchor" href="#keep-reading">Keep reading</a>
   </div>
 </aside>
 </div>

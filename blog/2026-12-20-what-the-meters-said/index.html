@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>What the meters said — SpinIP</title>
-<meta name="description" content="Ship notes after the code: --lite against real interface counters, --prefer against real DNS answers, statuses made visible — settled against the design post line by line." />
+<title>What the meters said when we shipped it — SpinIP</title>
+<meta name="description" content="The design promised a few MB and a filtered race. Here is what the interface counters, the DNS answers and the status codes actually said — including the one thing we had to change after measuring." />
 <link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
@@ -14,14 +14,14 @@
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta property="og:url" content="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" />
-<meta property="og:title" content="What the meters said — SpinIP" />
-<meta property="og:description" content="Ship notes after the code: --lite against real interface counters, --prefer against real DNS answers, statuses made visible — settled against the design post line by line." />
+<meta property="og:title" content="What the meters said when we shipped it — SpinIP" />
+<meta property="og:description" content="The design promised a few MB and a filtered race. Here is what the interface counters, the DNS answers and the status codes actually said — including the one thing we had to change after measuring." />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
 <meta property="og:image:alt" content="SpinIP" />
 
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="What the meters said — SpinIP" />
-<meta name="twitter:description" content="Ship notes after the code: --lite against real interface counters, --prefer against real DNS answers, statuses made visible — settled against the design post line by line." />
+<meta name="twitter:title" content="What the meters said when we shipped it — SpinIP" />
+<meta name="twitter:description" content="The design promised a few MB and a filtered race. Here is what the interface counters, the DNS answers and the status codes actually said — including the one thing we had to change after measuring." />
 
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
@@ -43,8 +43,8 @@
     {
       "@type": "BlogPosting",
       "@id": "https://spinip.github.io/blog/2026-12-20-what-the-meters-said/#post",
-      "headline": "What the meters said",
-      "description": "Ship notes after the code: --lite against real interface counters, --prefer against real DNS answers, statuses made visible — settled against the design post line by line.",
+      "headline": "What the meters said when we shipped it",
+      "description": "The design promised a few MB and a filtered race. Here is what the interface counters, the DNS answers and the status codes actually said — including the one thing we had to change after measuring.",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
       "inLanguage": "en",
@@ -90,7 +90,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "What the meters said",
+          "name": "What the meters said when we shipped it",
           "item": "https://spinip.github.io/blog/2026-12-20-what-the-meters-said/"
         }
       ]
@@ -138,16 +138,17 @@
     <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
     <a class="item lvl1 current" href="/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>Blog</a>
     <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Field guides</span></button>
-    <a class="item lvl2" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a>
-    <a class="item lvl2" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography</a>
-    <a class="item lvl2" href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB</a>
-    <a class="item lvl2" href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic</a>
-    <a class="item lvl2" href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads</a>
+    <a class="item lvl2" href="/blog/2026-12-20-your-path-not-the-average/">Your CDN is fast for everyone but you — pin the edge that's fast for your machine</a>
+    <a class="item lvl2" href="/blog/2026-12-20-traffic-follows-billing/">Your packets cross an ocean for no reason — pick the range that stays local</a>
+    <a class="item lvl2" href="/blog/2026-12-20-metered-links-few-mb/">On a metered link, rank every edge for the price of a few photos</a>
+    <a class="item lvl2" href="/blog/2026-12-20-attribute-by-layer/">Know in ten seconds whether the slow part is you or them</a>
+    <a class="item lvl2" href="/blog/2026-12-20-faster-game-downloads/">Game updates at the speed your line can actually do</a>
+    <a class="item lvl2" href="/blog/2026-12-20-faster-model-downloads/">Pull models at full speed — the bytes are already near you</a>
     <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Design &amp; ship notes</span></button>
-    <a class="item lvl2" href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine</a>
-    <a class="item lvl2 current" href="/blog/2026-12-20-what-the-meters-said/">What the meters said</a>
-    <a class="item lvl2" href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured</a>
-    <a class="item lvl2" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar</a>
+    <a class="item lvl2" href="/blog/2026-12-20-designing-for-one-machine/">Why we built a metered mode, a provider filter and layer attribution</a>
+    <a class="item lvl2 current" href="/blog/2026-12-20-what-the-meters-said/">What the meters said when we shipped it</a>
+    <a class="item lvl2" href="/blog/2026-12-20-pin-what-you-measured/">What a pin can and cannot break — and the rule that keeps it safe</a>
+    <a class="item lvl2" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar — why only these eight</a>
     <div class="sep"></div>
     <p class="grouplabel">Project</p>
     <a class="item lvl1 ext" href="https://github.com/spinip/spinip">GitHub</a>
@@ -165,61 +166,48 @@
 
 <main id="main" tabindex="-1">
 <article class="prose">
-  <p class="crumbs"><a href="/">SpinIP</a> › <a href="/blog/">Blog</a> › What the meters said</p>
-  <h1>What the meters said</h1>
+  <p class="crumbs"><a href="/">SpinIP</a> › <a href="/blog/">Blog</a> › What the meters said when we shipped it</p>
+  <h1>What the meters said when we shipped it</h1>
   <p class="meta">2026-12-20</p>
-<p><a href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine</a> put four networks on record and committed to a design before writing the code. This is the other half of that contract: what landed, what the measurements actually said, where the shipped thing deviates from the designed thing, and the improvement the new testing shook out of old code. The series keeps a ledger precisely so these two posts can be read against each other.</p>
-<h2 id="what-shipped" tabindex="-1">What shipped</h2>
-<ul>
-<li><strong><code>--lite</code></strong> caps every L3 download at the first 64 KiB via a real <code>Range: bytes=0-65535</code> header; the dns baseline is measured under the identical cap, and lite results keep their own <code>@lite</code> cache namespace so burst-rate and two-second-window measurements never overwrite each other.</li>
-<li><strong><code>--prefer &lt;provider&gt;</code></strong> filters a domain test's candidate pool to one provider's CIDRs <em>before</em> the funnel, says so in a note (<code>prefer cloudflare: kept 2/6 candidates</code>), falls back to the full pool when the preference matches nothing — and still answers <code>on</code>/<code>cdn</code> over the full pool.</li>
-<li><strong>Every ranking row carries its HTTP status</strong>, and candidates that stopped answering in a domain test are attributed by layer: <code>tcp</code> (no answer in the L1 window), <code>tls</code> (handshake refused or timed out — a certificate that does not cover the SNI is named as such), <code>http</code> (handshake fine, no first byte).</li>
-<li>A <a href="https://github.com/spinip/spinip#cicd-pre-step">CI/CD pre-step</a> recipe in the README: pin a build runner's edges before the heavy pulls.</li>
-</ul>
-<h2 id="the-traffic-meter" tabindex="-1">The traffic meter</h2>
-<p>The design post said a lite scan should land &quot;well under 2 MB&quot;. Payload arithmetic agrees: ~60 TLS handshakes at 3–5 KiB of certificate chain each, plus 15 downloads capped at 64 KB, is roughly 1.3 MB of application bytes. But meters do not count payloads — they count wire. Snapshotting the interface counters before and after a real <code>spinip check cloudflare --lite --force</code> measured <strong>2.8 MB down + 0.7 MB up</strong>: TCP/IP framing, TLS record overhead, ACKs and retransmits all ride along.</p>
-<p>Two conclusions. First: the help text now promises &quot;a few MB on the wire&quot; — a metered user budgets wire bytes, and the docs should speak their unit. Second: the full scan on the same link, same minute, moved 3.5 MB down + 1.1 MB up — barely more — because the local edges were modest that hour. That is exactly the wrong conclusion to draw locally: the full scan's cost is <em>unbounded</em> (a couple of 20 MB/s finalists push it to 100–300 MB), while lite's is a <em>ceiling that does not move with link speed</em>. A meter on a quiet evening understates the mode's whole point: not &quot;somewhat less traffic&quot; but &quot;a constant budget, whatever the pipe&quot;.</p>
-<h2 id="the-dns-meter" tabindex="-1">The DNS meter</h2>
-<p><code>spinip test cdn.jsdelivr.net</code> resolves over DoH with EDNS-client-subnet hints, and this round saw six candidates across two families — two Cloudflare, four Fastly — while the local resolver's default answer sat in the Fastly pool. <code>--prefer cloudflare</code> kept 2/6 and raced exactly those. The output stays honest about what happened: <code>probed: 2, resolved: 6</code>, the note names the filter, and <code>on: [&quot;cloudflare&quot;, &quot;fastly&quot;]</code> is unchanged from the unfiltered run — the membership question still answers over every candidate the domain actually has, because facts about the domain do not bend to a preference.</p>
-<h2 id="the-status-meter" tabindex="-1">The status meter</h2>
-<p>Every jsDelivr row came back <code>http: 301</code> — the root path redirects. Before this batch that fact was invisible: rows showed <code>mbps: 0.00</code> and the ranking fell back to handshake latency, which is correct behaviour that simply had no way to say so. Now the status says &quot;they redirect <code>/</code>&quot; out loud, and the throughput column can be read for what it is under a redirect: a burst rate of a tiny body, displayed rounded, with ties broken by TLS latency. This is the on-call half of the batch doing its job — deciding nothing for you, just keeping the status line it had already parsed.</p>
-<p>Failure attribution had a quieter debut: a round where every candidate answers simply omits the failures block, and that absence is itself the answer. The block earns its keep on the bad day — dns default at 1800 ms or absent, siblings at 15 ms, and every candidate that stopped labeled with the layer that observed it.</p>
-<h2 id="the-improvement-the-testing-surfaced" tabindex="-1">The improvement the testing surfaced</h2>
-<p>Stress-testing <code>--prefer</code> ended in a panic roughly once per ten runs — on jsDelivr, never on github.com. The trace ended in the DoH resolver's HTTP client reading a response body through a socket that had already been closed: <code>httpsGet</code> closed the stream after the headers and then read the body, which only touches that file descriptor when the response outgrows the TLS client's buffer. Big jsDelivr answers (long CNAME chains, ECS-expanded) crossed that line; tidy github.com answers never did.</p>
-<p>On macOS, handing a closed descriptor back to the reader returns <code>EBADF</code> out of the read syscall, which Zig's threaded IO backend treats as a programmer error — a hard panic in debug builds, and in release builds something subtler: silently wrong data. The fix is the same read-then-close order every other probe function already used. Two lessons for the ledger: <em>a file-descriptor lifecycle is a correctness issue even inside a single thread</em>, and <em>a flaky crash that correlates with payload size is rarely flaky</em> — it is a buffer boundary with a mask on.</p>
-<h2 id="deviations-from-the-design-on-the-record" tabindex="-1">Deviations from the design, on the record</h2>
+<p><a href="/blog/2026-12-20-designing-for-one-machine/">Why we built these three features</a> put four networks on record and committed to a design before writing the code. This is the other half of that contract: what landed, what the measurements actually said, where the shipped thing deviates from the designed thing, and the fix the new testing shook out of old code. The ledger exists so these two posts can be read against each other.</p>
+<h2 id="the-traffic-meter-changed-the-promise" tabindex="-1">The traffic meter changed the promise</h2>
+<p>The design said a lite scan should land &quot;well under 2 MB&quot;. Payload arithmetic agrees: ~60 TLS handshakes at 3–5 KiB of certificate chain each, plus 15 downloads capped at 64 KiB, is roughly 1.3 MB of application bytes. Meters do not count payloads — they count wire. Snapshotting the interface counters around a real <code>spinip check cloudflare --lite --force</code> measured <strong>2.8 MB down + 0.7 MB up</strong>.</p>
+<p>Two conclusions. The help text now promises &quot;a few MB on the wire&quot; — a metered user budgets wire bytes, and the docs should speak their unit. And the full scan on the same link, same minute, moved 3.5 MB down — barely more, <em>because the local edges were modest that hour</em>. That is exactly the wrong conclusion to draw locally: the full scan's cost is unbounded, while lite's is a ceiling that does not move with link speed. A meter on a quiet evening understates the mode's whole point — not &quot;somewhat less traffic&quot; but &quot;a constant budget, whatever the pipe&quot;.</p>
+<h2 id="the-dns-meter-confirmed-the-filter" tabindex="-1">The DNS meter confirmed the filter</h2>
+<p><code>spinip test cdn.jsdelivr.net</code> saw six candidates across two families — two Cloudflare, four Fastly — while the local resolver's default sat in the Fastly pool. <code>--prefer cloudflare</code> kept 2/6 and raced exactly those. The output stays honest about what happened: <code>probed: 2, resolved: 6</code>, the note names the filter, and <code>on: [&quot;cloudflare&quot;, &quot;fastly&quot;]</code> is unchanged from the unfiltered run — the membership question still answers over every candidate the domain actually has.</p>
+<h2 id="the-status-meter-explained-a-mystery" tabindex="-1">The status meter explained a mystery</h2>
+<p>Every jsDelivr row came back <code>http: 301</code> — the root path redirects. Before this batch that fact was invisible: rows showed <code>mbps: 0.00</code> and the ranking fell back to handshake latency, which is correct behaviour that simply had no way to say so. Now the status says &quot;they redirect <code>/</code>&quot; out loud, and the throughput column can be read for what it is under a redirect.</p>
+<p>Failure attribution had a quieter debut: a round where every candidate answers simply omits the failures block, and that absence is itself the answer. The block earns its keep on the bad day — dns default at 1800 ms or absent, siblings at 15 ms, every candidate that stopped labelled with the layer that observed it.</p>
+<h2 id="the-fix-the-testing-surfaced" tabindex="-1">The fix the testing surfaced</h2>
+<p>Stress-testing <code>--prefer</code> ended in a panic roughly once per ten runs — on jsDelivr, never on github.com. The trace ended in the DoH resolver's HTTP client reading a response body through a socket that had already been closed: <code>httpsGet</code> closed the stream after the headers and then read the body, which only touches that descriptor when the response outgrows the TLS client's buffer. Big jsDelivr answers crossed that line; tidy github.com answers never did.</p>
+<p>On macOS, handing a closed descriptor back to the reader returns <code>EBADF</code>, which Zig's threaded IO backend treats as a programmer error — a hard panic in debug builds, and in release builds something subtler: silently wrong data. The fix is the read-then-close order every other probe function already used. Two lessons for the ledger: <em>a file-descriptor lifecycle is a correctness issue even inside a single thread</em>, and <em>a flaky crash that correlates with payload size is rarely flaky</em> — it is a buffer boundary with a mask on.</p>
+<h2 id="where-the-shipped-thing-deviates" tabindex="-1">Where the shipped thing deviates</h2>
 <ol>
-<li><strong>The traffic promise changed units.</strong> &quot;Well under 2 MB&quot; (payload math) became &quot;a few MB on the wire&quot; (metered). Same physical scan; the docs now count what your bill counts.</li>
-<li><strong>Nothing else was cut.</strong> Filter-before-funnel, full-pool membership answers, parse-time rejection of <code>--prefer</code> next to presets, identical-cap baselines, <code>@lite</code> namespacing — all shipped as designed. The staged items (BGP-uniform sampling, OS metered auto-detect, egress-triggered rescans, curated download presets) remain staged, each for the reason the design post gave.</li>
-<li><strong>One unplanned entry:</strong> the read-after-close fix above, which the batch's own verification surfaced — the argument for writing the stress tests before calling anything done.</li>
+<li><strong>The traffic promise changed units.</strong> &quot;Well under 2 MB&quot; became &quot;a few MB on the wire&quot;. Same physical scan; the docs now count what your bill counts.</li>
+<li><strong>Nothing else was cut.</strong> Filter-before-funnel, full-pool membership answers, parse-time rejection of <code>--prefer</code> next to presets, identical-cap baselines, <code>@lite</code> namespacing — all shipped as designed.</li>
+<li><strong>One unplanned entry:</strong> the read-after-close fix, which the batch's own verification surfaced — the argument for writing the stress tests before calling anything done.</li>
 </ol>
-<h2 id="the-pre-step-as-a-recipe" tabindex="-1">The pre-step, as a recipe</h2>
-<p>The CI runner whose dependency flapped while the vendor's DNS TTL caught up gets a two-line answer. Before the heavy pulls:</p>
-<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># .github/workflows/ci.yml — pin edges before the big downloads</span></span>
+<h2 id="the-ci-recipe-as-shipped" tabindex="-1">The CI recipe, as shipped</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># before the heavy pulls in a workflow</span></span>
 <span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">curl -fsSL https://spinip.github.io/install.sh | sh</span></span>
 <span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span><span style="color:#6A737D">   # before npm install / docker pull</span></span>
 <span class="line"></span></code></pre>
-<p><code>apply</code> is idempotent and incremental: a runner whose pins still verify costs one handshake per provider and no hosts write, so the sudo step is a no-op until something actually changes. When the vendor's steering catches up, the next run re-measures and re-pins — or the TTL lag stops being your problem, because your table never followed that answer in the first place.</p>
+<p><code>apply</code> is idempotent and incremental: a runner whose pins still verify costs one handshake per provider and no hosts write, so the privileged step is a no-op until something actually changes.</p>
 <h2 id="faq" tabindex="-1">FAQ</h2>
-<h3 id="is-a-lite-ranking-trustworthy-enough-to-apply-from" tabindex="-1">Is a lite ranking trustworthy enough to <code>apply</code> from?</h3>
-<p>For drift-class problems — the cross-ocean detours the mode exists for — handshake and TTFB decide, and they are unaffected by the cap. Throughput under lite is a labeled burst rate; if you are pinning specifically to maximize sustained download speed on an unmetered link, run the full window for that decision.</p>
-<h3 id="why-does---prefer-refuse-to-run-next-to-a-preset" tabindex="-1">Why does <code>--prefer</code> refuse to run next to a preset?</h3>
-<p>A named preset already <em>is</em> one provider — filtering a one-provider race by provider is a no-op with a flag on it. Parse-time rejection beats a silent no-op.</p>
-<h3 id="are-the-old-caches-still-valid" tabindex="-1">Are the old caches still valid?</h3>
-<p>Yes. The new <code>http</code> field defaults to 0 and old entries parse as &quot;no status seen&quot;; lite writes to its own cache key (<code>preset:cloudflare@lite</code>, on disk <code>preset_cloudflare_lite.json</code>), which simply did not exist before. Nothing migrates, nothing breaks.</p>
-<h2 id="keep-reading" tabindex="-1">Keep reading</h2>
-<ul>
-<li><a href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine</a> — the decisions this post settles.</li>
-<li><a href="/blog/2026-12-20-metered-links-few-mb/">Metered links</a> — the mode these meters were measuring.</li>
-</ul>
+<p><strong>Is a lite ranking trustworthy enough to <code>apply</code> from?</strong>
+For drift-class problems — the cross-ocean detours the mode exists for — handshake and TTFB decide, and they are unaffected by the cap. If you are pinning to maximise sustained download speed on an unmetered link, run the full window for that decision.</p>
+<p><strong>Why does <code>--prefer</code> refuse to run next to a preset?</strong>
+A named preset already <em>is</em> one provider. Parse-time rejection beats a silent no-op.</p>
+<p><strong>Are the old caches still valid?</strong>
+Yes. The new <code>http</code> field defaults to 0 and old entries parse as &quot;no status seen&quot;; lite writes to its own cache key (<code>preset:cloudflare@lite</code>, on disk <code>preset_cloudflare_lite.json</code>), which simply did not exist before.</p>
 <div class="more">
   <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
 </div>
 
   <nav class="postnav" aria-label="Keep reading">
   <a class="back" href="/blog/">← Back to the blog</a>
-  <a href="/blog/2026-12-20-designing-for-one-machine/"><span class="k">Previous</span>Designing for one machine</a>
-  <a href="/blog/2026-12-20-pin-what-you-measured/"><span class="k">Next</span>Pin what you measured</a>
+  <a href="/blog/2026-12-20-designing-for-one-machine/"><span class="k">Previous</span>Why we built a metered mode, a provider filter and layer attribution</a>
+  <a href="/blog/2026-12-20-pin-what-you-measured/"><span class="k">Next</span>What a pin can and cannot break — and the rule that keeps it safe</a>
   </nav>
 </article>
 </main>
@@ -227,18 +215,13 @@
 <aside class="outline-col" aria-label="On this page">
   <div class="outline-panel">
     <p class="panelhead">On this page</p>
-      <a class="item anchor" href="#what-shipped">What shipped</a>
-      <a class="item anchor" href="#the-traffic-meter">The traffic meter</a>
-      <a class="item anchor" href="#the-dns-meter">The DNS meter</a>
-      <a class="item anchor" href="#the-status-meter">The status meter</a>
-      <a class="item anchor" href="#the-improvement-the-testing-surfaced">The improvement the testing surfaced</a>
-      <a class="item anchor" href="#deviations-from-the-design-on-the-record">Deviations from the design, on the record</a>
-      <a class="item anchor" href="#the-pre-step-as-a-recipe">The pre-step, as a recipe</a>
+      <a class="item anchor" href="#the-traffic-meter-changed-the-promise">The traffic meter changed the promise</a>
+      <a class="item anchor" href="#the-dns-meter-confirmed-the-filter">The DNS meter confirmed the filter</a>
+      <a class="item anchor" href="#the-status-meter-explained-a-mystery">The status meter explained a mystery</a>
+      <a class="item anchor" href="#the-fix-the-testing-surfaced">The fix the testing surfaced</a>
+      <a class="item anchor" href="#where-the-shipped-thing-deviates">Where the shipped thing deviates</a>
+      <a class="item anchor" href="#the-ci-recipe-as-shipped">The CI recipe, as shipped</a>
       <a class="item anchor" href="#faq">FAQ</a>
-      <a class="item anchor sub" href="#is-a-lite-ranking-trustworthy-enough-to-apply-from">Is a lite ranking trustworthy enough to apply from?</a>
-      <a class="item anchor sub" href="#why-does---prefer-refuse-to-run-next-to-a-preset">Why does --prefer refuse to run next to a preset?</a>
-      <a class="item anchor sub" href="#are-the-old-caches-still-valid">Are the old caches still valid?</a>
-      <a class="item anchor" href="#keep-reading">Keep reading</a>
   </div>
 </aside>
 </div>
