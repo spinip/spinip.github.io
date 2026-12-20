@@ -147,13 +147,25 @@ function homeUrl(lang) {
   return `${SITE}${LANGS[lang].dir}/`;
 }
 
-function sidebarHtml(lang, currentStem, outline, outlineLabel) {
+const ICONS = {
+  home: '<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>',
+  list: '<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>',
+};
+
+function sidebarHtml(lang, currentStem, outline, outlineLabel, currentPath) {
   const out = [];
   if (outline && outline.length) {
     out.push(`    <h3>${esc(outlineLabel || (lang === 'zh' ? '本页' : 'On this page'))}</h3>`);
     for (const h of outline) {
       out.push(`    <a class="item anchor" href="#${h.id}">${esc(h.text)}</a>`);
     }
+  }
+  const pg = site.pages[lang];
+  out.push(`    <h3>${esc(pg.label)}</h3>`);
+  for (const it of pg.items) {
+    const cur = it.href === currentPath ? ' current' : '';
+    const ic = it.icon ? ICONS[it.icon] || '' : '';
+    out.push(`    <a class="item${cur}" href="${it.href}">${ic}${esc(it.label)}</a>`);
   }
   for (const g of site.groups) {
     out.push(`    <h3>${esc(g[lang])}</h3>`);
@@ -182,7 +194,7 @@ function fill(tpl, vars) {
   return tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : ''));
 }
 
-function page({ lang, stem, title, desc, body, jsonld, ogType, outline, outlineLabel, canonical, altCanonical, currentHref, navw }) {
+function page({ lang, stem, title, desc, body, jsonld, ogType, outline, outlineLabel, canonical, altCanonical, currentHref, currentPath, navw }) {
   const L = LANGS[lang];
   const altUrl = altCanonical || urlFor(L.alt, stem);
   const sw = site.switch[lang];
@@ -199,7 +211,7 @@ function page({ lang, stem, title, desc, body, jsonld, ogType, outline, outlineL
     ogLocaleAlt: LANGS[L.alt].ogLocale,
     jsonld,
     body,
-    sidebar: sidebarHtml(lang, stem, outline, outlineLabel),
+    sidebar: sidebarHtml(lang, stem, outline, outlineLabel, currentPath),
     product: site.product[lang],
     nav: navHtml(lang, currentHref),
     site: SITE,
@@ -331,6 +343,7 @@ ${nav.join('\n')}
     ogType: 'article',
     outline: p.outline,
     currentHref: L.dir ? '/zh/blog/' : '/blog/',
+    currentPath: L.dir ? '/zh/blog/' : '/blog/',
   });
 }
 
@@ -384,6 +397,7 @@ ${postListHtml(lang, null)}
     canonical: blogUrl(lang),
     altCanonical: blogUrl(L.alt),
     currentHref: L.dir ? '/zh/blog/' : '/blog/',
+    currentPath: L.dir ? '/zh/blog/' : '/blog/',
   });
 }
 
@@ -433,6 +447,7 @@ ${p.html}
     canonical: url,
     altCanonical: homeUrl(L.alt),
     currentHref: L.dir ? '/zh/' : '/',
+    currentPath: L.dir ? '/zh/' : '/',
   });
 }
 

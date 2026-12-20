@@ -89,5 +89,37 @@
   "product": {
     "en": "Edge Pinner",
     "zh": "边缘钉子"
+  },
+  "pages": {
+    "en": {
+      "label": "Pages",
+      "items": [
+        {
+          "label": "Home",
+          "href": "/",
+          "icon": "home"
+        },
+        {
+          "label": "Blog",
+          "href": "/blog/",
+          "icon": "list"
+        }
+      ]
+    },
+    "zh": {
+      "label": "页面",
+      "items": [
+        {
+          "label": "首页",
+          "href": "/zh/",
+          "icon": "home"
+        },
+        {
+          "label": "博客",
+          "href": "/zh/blog/",
+          "icon": "list"
+        }
+      ]
+    }
   }
 }
