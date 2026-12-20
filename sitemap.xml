@@ -33,6 +33,22 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/" xmlns:xhtml="http://www.w3.org/1999/xhtml" />
   </url>
   <url>
+    <loc>https://spinip.github.io/blog/2026-12-20-what-the-meters-said/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" xmlns:xhtml="http://www.w3.org/1999/xhtml" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/" xmlns:xhtml="http://www.w3.org/1999/xhtml" />
+  </url>
+  <url>
+    <loc>https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" xmlns:xhtml="http://www.w3.org/1999/xhtml" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/" xmlns:xhtml="http://www.w3.org/1999/xhtml" />
+  </url>
+  <url>
     <loc>https://spinip.github.io/blog/2026-12-20-where-schedulers-go-blind/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>

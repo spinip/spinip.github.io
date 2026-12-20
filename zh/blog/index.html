@@ -43,6 +43,20 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "headline": "计量表说了什么",
+          "description": "盲区批次的落地结算：--lite 对账真实网卡计数、--prefer 对账真实 DNS 应答，以及被测试逼出来的 read-after-close bug。",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "调度器看不见的地方",
+          "description": "四种网络里 multi-CDN 调度会给同一台机器派错边缘，以及代码落地之前先立字据的设计：--lite、--prefer、失败归因。",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-where-schedulers-go-blind/"
+        },
+        {
+          "@type": "BlogPosting",
           "headline": "只钉你测过的",
           "description": "为什么 /etc/hosts 钉住弄不坏 DNS 本来保证的事、哪里真的可能出问题，以及 spinip 靠什么规则不出错。",
           "datePublished": "2026-12-20",
@@ -125,6 +139,12 @@
 <main>
   <h1>博客</h1>
   <p class="lede">给 CDN 边缘做基准测试的田野笔记 —— feed、探测、以及值得记下的失败。</p>
+
+  <div class="post">
+    <h2><a href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么</a></h2>
+    <p class="date">2026-12-20</p>
+    <p>盲区批次落地结算：<code>--lite</code> 用网卡计数对账（不随链路速度移动的恒定天花板）、<code>--prefer</code> 用真实 DNS 应答对账、301 不再隐身 —— 以及压测摇出来的 read-after-close bug。</p>
+  </div>
 
   <div class="post">
     <h2><a href="/zh/blog/2026-12-20-where-schedulers-go-blind/">调度器看不见的地方</a></h2>

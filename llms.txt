@@ -11,7 +11,7 @@ Intended for lawful network connectivity testing, operations monitoring, and eva
 
 - [Landing page](https://spinip.github.io/): this site (English)
 - [Chinese landing page](https://spinip.github.io/zh/): 中文版
-- [Blog](https://spinip.github.io/blog/): field notes from benchmarking CDN edges — feed admission bar, probe-host hunts, honest failure ledger; why schedulers go blind to one machine and the --lite / --prefer / failure-attribution design: https://spinip.github.io/blog/2026-12-20-where-schedulers-go-blind/
+- [Blog](https://spinip.github.io/blog/): field notes from benchmarking CDN edges — feed admission bar, probe-host hunts, honest failure ledger; why schedulers go blind to one machine and the --lite / --prefer / failure-attribution design: https://spinip.github.io/blog/2026-12-20-where-schedulers-go-blind/; that batch as shipped, settled against real meters: https://spinip.github.io/blog/2026-12-20-what-the-meters-said/
 - [Chinese blog](https://spinip.github.io/zh/blog/): 博客中文版
 - [Source code](https://github.com/spinip/spinip): Zig CLI, MIT licensed
 - [Releases](https://github.com/spinip/spinip/releases): static binaries for macOS / Linux / Windows on amd64 / arm64
@@ -26,3 +26,4 @@ Intended for lawful network connectivity testing, operations monitoring, and eva
 - Measurement funnel: L1 TCP (top 60) -> L2 TLS/SNI (top 15) -> L3 HTTP throughput (ranked)
 - Bounded concurrency (default 128) to stay friendly to home-router NAT tables
 - Verbs: bare `spinip` = info (instant cache replay); `check` verifies; `apply` is the only /etc/hosts write; `test <domain>...` speedtests any site via DoH; preset names work as plain arguments
+- Flags: `--lite` caps every download at the first 64 KiB for metered links (own @lite cache); `--prefer <cdn>` filters a domain test's candidates before the funnel; every row carries its HTTP status, dead candidates are attributed tcp/tls/http
