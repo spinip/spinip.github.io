@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>游戏与模型下载提速 — SpinIP</title>
+<meta name="description" content="启动器和模型站都从 CDN 下载，但从不告诉你分到了哪个边缘。找到域名、用它自己的 SNI 赛马、钉住赢家，随时可撤。" />
+<link rel="canonical" href="https://spinip.github.io/zh/blog/2026-12-20-faster-game-downloads/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:url" content="https://spinip.github.io/zh/blog/2026-12-20-faster-game-downloads/" />
+<meta property="og:title" content="游戏与模型下载提速 — SpinIP" />
+<meta property="og:description" content="启动器和模型站都从 CDN 下载，但从不告诉你分到了哪个边缘。找到域名、用它自己的 SNI 赛马、钉住赢家，随时可撤。" />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="游戏与模型下载提速 — SpinIP" />
+<meta name="twitter:description" content="启动器和模型站都从 CDN 下载，但从不告诉你分到了哪个边缘。找到域名、用它自己的 SNI 赛马、钉住赢家，随时可撤。" />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-20-faster-game-downloads/" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-faster-game-downloads/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-faster-game-downloads/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/zh/blog/2026-12-20-faster-game-downloads/#post",
+      "headline": "游戏与模型下载提速",
+      "description": "启动器和模型站都从 CDN 下载，但从不告诉你分到了哪个边缘。找到域名、用它自己的 SNI 赛马、钉住赢家，随时可撤。",
+      "datePublished": "2026-12-20",
+      "inLanguage": "zh",
+      "url": "https://spinip.github.io/zh/blog/2026-12-20-faster-game-downloads/",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/zh/blog/2026-12-20-faster-game-downloads/#post"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://spinip.github.io/zh/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "游戏与模型下载提速"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="top">
+  <button class="iconbtn" id="navtoggle" aria-label="展开或收起侧栏" title="展开或收起侧栏">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/zh/">SpinIP</a>
+  <nav>
+    <a href="/zh/">首页</a>
+    <a href="/zh/blog/">博客</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/blog/2026-12-20-faster-game-downloads/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+</div>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>场景指南</h3>
+    <a class="item" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值<span class="sub">多 CDN 调度，从本机看</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走<span class="sub">路由、结算，和隔壁那一段</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选<span class="sub">Starlink、热点、按 GB 计费</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量<span class="sub">一个依赖，一个机架，一个答案</span></a>
+    <a class="item current" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速<span class="sub">启动器、CDN，和分给你的那个边缘</span></a>
+    <h3>设计与结算</h3>
+    <a class="item" href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计（设计笔记）<span class="sub">设计笔记，写在代码之前</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么（结算笔记）<span class="sub">结算笔记，对着设计逐条结清</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西<span class="sub">钉住改变了什么、留下了什么</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线<span class="sub">厂商清单是怎么挑出来的</span></a>
+    <h3>项目</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">安装脚本</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
+<main>
+<article class="prose">
+  <h1>游戏与模型下载提速</h1>
+  <p class="meta">2026-12-20 · 启动器、CDN，和分给你的那个边缘</p>
+<p>游戏启动器和模型站把字节放在多宿主端点后面：Steam、Epic、Riot 和 Hugging Face 都从 CDN 取数据。启动器选一个服务器、给你看个速度，但不会告诉你它分给你的那个边缘对你这条线路是不是好。通常它没问题；碰上它不行的那些晚上，多等一会儿也不是办法——字节多半就摆在同一个域名的另一个边缘上，把这件事查清楚需要几分钟。</p>
+<p>五步，全都在本机。</p>
+<h2 id="1-找到下载域名">1 —— 找到下载域名</h2>
+<p>开始下载，然后列出它打开的连接：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># macOS / Linux，下载进行时</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> lsof</span><span style="color:#79B8FF"> -i</span><span style="color:#79B8FF"> -nP</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#9ECBFF"> ESTAB</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span># Windows：资源监视器 -> 网络，或者：</span></span>
+<span class="line"><span>Get-NetTCPConnection -State Established | Select-Object RemoteAddress, OwningProcess</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>重复出现的那个主机名就是你的下载域名。启动器常常用好几个——一个清单主机放元数据，一个内容主机放字节——所以要看承载流量最多的那个，而不是第一个出现的。</p>
+<h2 id="2-确认这个域名由-cdn-支撑">2 —— 确认这个域名由 CDN 支撑</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -sI</span><span style="color:#9ECBFF"> https://</span><span style="color:#F97583">&#x3C;</span><span style="color:#9ECBFF">下载主</span><span style="color:#E1E4E8">机</span><span style="color:#F97583">></span><span style="color:#9ECBFF">/</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> head</span><span style="color:#79B8FF"> -20</span></span>
+<span class="line"></span></code></pre>
+<p>响应头会点名 CDN：<code>cf-ray</code> 是 Cloudflare，<code>x-served-by</code> / <code>x-cache</code> 是 Fastly，<code>x-amz-cf-id</code> 是 CloudFront，其他家看 <code>via</code> 和 <code>x-cache</code>。SpinIP 也能告诉你，而且上下文更多：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">下载主</span><span style="color:#E1E4E8">机</span><span style="color:#F97583">></span><span style="color:#79B8FF"> --yml</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#79B8FF">on</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"cloudflare"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"fastly"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span></code></pre>
+<p>这行 <code>on</code> 就是成员关系答案——哪些厂商服务这个域名——在完整候选池上算出来，而不是在你解析器恰好给你的那一支上。</p>
+<h2 id="3-用它自己的边缘赛马">3 —— 用它自己的边缘赛马</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">下载主</span><span style="color:#E1E4E8">机</span><span style="color:#F97583">></span></span>
+<span class="line"></span></code></pre>
+<p>每个候选都用这个域名自己的 SNI 测量。这一条决定了整次测量的意义：某个别的 hostname 上应答很快，什么也说明不了这个域名——证书不覆盖 SNI 时，握手会被拒。要测你真正会用的那个主机名。</p>
+<h2 id="4-钉住赢家">4 —— 钉住赢家</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span></span>
+<span class="line"></span></code></pre>
+<p>然后把下载续上。字节现在来自你的机器测出来最快的那个边缘。因为钉住写在 <code>/etc/hosts</code> 里 SpinIP 自己的标记块之间，<code>spinip clean</code> 一条命令就全部还给 DNS——这个实验随时离结束只差一条命令。</p>
+<h2 id="5-把诊断留下来">5 —— 把诊断留下来</h2>
+<p>下一次下载爬行时，同样的五步花一分钟就能点名原因：域名换到了另一支 CDN 调度、某段地址开始跨洋路由、某族边缘换了东家。&quot;启动器慢&quot;会变成一个具体、可复核的事实。</p>
+<h2 id="策展的启动器预设">策展的启动器预设</h2>
+<p>给大型启动器生态做一个词的预设（Steam、Epic、Riot、Hugging Face）已经排进路线。每个都要先各自验证——每个游戏的下载域名、服务它的 CDN、会应答的 SNI——因为预设施诺，诺需要自己的证据。在它们落地之前，上面那五步就是全部工作。</p>
+<h2 id="你拿到什么">你拿到什么</h2>
+<ul>
+<li>启动器和模型下载，走它们自己域名上测得最快的边缘。</li>
+<li>一个点名原因的诊断，而不是一个症状。</li>
+<li>一条命令就能还给 DNS。</li>
+</ul>
+<h2 id="接着读">接着读</h2>
+<ul>
+<li><a href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值</a>——任何一次排名背后的多 CDN 视图。</li>
+<li><a href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西</a>——钉住改变了什么、留下了什么。</li>
+</ul>
+<div class="more">
+  <a href="https://spinip.github.io/zh/">试试 SpinIP —— 把最快的边缘 IP 钉进 /etc/hosts</a>
+</div>
+
+</article>
+</main>
+</div>
+
+<footer>
+  <p><a href="/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/blog/2026-12-20-faster-game-downloads/" hreflang="en" lang="en">English</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
+
+</body>
+</html>

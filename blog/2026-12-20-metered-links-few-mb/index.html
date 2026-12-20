@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Metered links: a full ranking for a few MB — SpinIP</title>
+<meta name="description" content="On Starlink and per-GB hotspots, a full edge ranking costs a constant few MB on the wire, whatever the link speed. Handshake and TTFB decide distance-class questions anyway." />
+<link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:url" content="https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/" />
+<meta property="og:title" content="Metered links: a full ranking for a few MB — SpinIP" />
+<meta property="og:description" content="On Starlink and per-GB hotspots, a full edge ranking costs a constant few MB on the wire, whatever the link speed. Handshake and TTFB decide distance-class questions anyway." />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Metered links: a full ranking for a few MB — SpinIP" />
+<meta name="twitter:description" content="On Starlink and per-GB hotspots, a full edge ranking costs a constant few MB on the wire, whatever the link speed. Handshake and TTFB decide distance-class questions anyway." />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-20-metered-links-few-mb/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/#post",
+      "headline": "Metered links: a full ranking for a few MB",
+      "description": "On Starlink and per-GB hotspots, a full edge ranking costs a constant few MB on the wire, whatever the link speed. Handshake and TTFB decide distance-class questions anyway.",
+      "datePublished": "2026-12-20",
+      "inLanguage": "en",
+      "url": "https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/#post"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://spinip.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Metered links: a full ranking for a few MB"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="top">
+  <button class="iconbtn" id="navtoggle" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/">SpinIP</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/zh/blog/2026-12-20-metered-links-few-mb/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</div>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>Field guides</h3>
+    <a class="item" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average<span class="sub">multi-CDN steering, seen from one chair</span></a>
+    <a class="item" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography<span class="sub">routing, settlement, and the sibling range next door</span></a>
+    <a class="item current" href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB<span class="sub">Starlink, hotspots, per-GB plans</span></a>
+    <a class="item" href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic<span class="sub">one dependency, one rack, one answer</span></a>
+    <a class="item" href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads<span class="sub">launchers, CDNs, and the edge you were handed</span></a>
+    <h3>Design &amp; ship notes</h3>
+    <a class="item" href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine<span class="sub">design notes, on the record before the code</span></a>
+    <a class="item" href="/blog/2026-12-20-what-the-meters-said/">What the meters said<span class="sub">ship notes, settled against the design</span></a>
+    <a class="item" href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured<span class="sub">what a pin does and does not change</span></a>
+    <a class="item" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar<span class="sub">how the provider list was chosen</span></a>
+    <h3>Project</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">Install script</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
+<main>
+<article class="prose">
+  <h1>Metered links: a full ranking for a few MB</h1>
+  <p class="meta">2026-12-20 · Starlink, hotspots, per-GB plans</p>
+<p>On a metered link — Starlink in much of the world, a phone hotspot, a per-GB cellular plan — the question <em>which edge is fastest</em> comes with a budget. SpinIP's default throughput stage is sized for unmetered links: it downloads flat-out for two seconds per finalist, and a genuinely fast finalist can move tens of MB in that window. A scan with several fast finalists can pass a hundred MB. That is the right default for its usual audience, and an expensive one for yours.</p>
+<p>The fix is not to measure less. It is to notice what the metered case actually needs.</p>
+<h2 id="what-drift-changes-precisely">What drift changes, precisely</h2>
+<p>Satellite ground-station drift does not shrink bandwidth — it adds <em>distance</em>. The 40 ms handshake that becomes 250 ms when your traffic lands on another continent's ground station. Distance shows up in TLS handshake latency and time-to-first-byte with total clarity. The two-second download exists to rank throughput, which is not what a drift check is about. Keep the columns that decide, cap the one that costs.</p>
+<h2 id="--lite-a-mode-of-measurement"><code>--lite</code>: a mode of measurement</h2>
+<ul>
+<li><strong>Every download is capped at the first 64 KiB</strong>, requested with a real <code>Range: bytes=0-65535</code> header and closed the moment the cap arrives. Worst case per candidate: 64 KiB.</li>
+<li><strong>The DNS baseline is capped identically.</strong> Both sides of every verdict get the same treatment — a 64 KiB burst against a two-second window would not be a comparison.</li>
+<li><strong>Lite results keep their own <code>@lite</code> cache namespace.</strong> A burst rate and a sustained rate are two honest measurements of the same edge; they never overwrite each other, so rankings stay physically meaningful in both modes.</li>
+<li><strong>Throughput stays, labeled by its window.</strong> 64 KiB over its elapsed time is a real burst rate — noisier than a two-second window, and the docs say so. Ranking stays primarily by handshake and TTFB, which is exactly what the drift case calls for.</li>
+</ul>
+<h2 id="the-measurement">The measurement</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#79B8FF"> --lite</span><span style="color:#79B8FF"> --force</span><span style="color:#79B8FF"> --yml</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">---</span></span>
+<span class="line"><span style="color:#85E89D">preset</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cloudflare"</span></span>
+<span class="line"><span style="color:#85E89D">source</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"scan"</span></span>
+<span class="line"><span style="color:#85E89D">probed</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">15</span></span>
+<span class="line"><span style="color:#85E89D">resolved</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">15</span></span>
+<span class="line"><span style="color:#85E89D">baseline</span><span style="color:#E1E4E8">: { </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.17.9.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">244.10</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">249.87</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1.02</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"MIA"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#85E89D">rows</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.16.86.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">12.55</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">15.30</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6.11</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.16.85.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">13.10</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">16.02</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">5.87</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#6A737D">  # mbps here are burst rates over the first 64 KiB; the drift verdict lives in tls_ms/ttfb_ms</span></span>
+<span class="line"></span></code></pre>
+<h2 id="what-the-meters-said">What the meters said</h2>
+<p>We ran this against real interface counters, because a metered user budgets wire bytes, not payload arithmetic:</p>
+<ul>
+<li>A full lite scan measured <strong>2.8 MB down + 0.7 MB up on the wire</strong> — TCP/IP framing, TLS records, ACKs and retransmits included.</li>
+<li>The full scan in the same minute moved 3.5 MB down — barely more, <em>because the local edges were modest that hour</em>. That comparison flatters full mode: its cost is unbounded (a couple of 20 MB/s finalists push a scan to 100–300 MB), while lite's is a ceiling that does not move with link speed.</li>
+<li>So the docs promise &quot;a few MB on the wire&quot; — the unit your bill uses, at a price your pipe does not change.</li>
+</ul>
+<h2 id="the-drift-workflow">The drift workflow</h2>
+<p>Distance drift is a recurring event, so the check should be cheap enough to repeat. When handshakes feel distant — or your egress changed, a split-tunnel VPN included some routes, a GeoDNS answer moved you — re-run the lite scan from the machine that matters, and re-pin if the winner moved:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#79B8FF"> --lite</span><span style="color:#6A737D">   # cached winners replay instantly; --force rescans</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">                # re-pin only what changed</span></span>
+<span class="line"></span></code></pre>
+<p><code>apply</code> is incremental: a winner that still verifies costs one handshake and no hosts write.</p>
+<h2 id="can-i-pin-from-a-lite-ranking">Can I pin from a lite ranking?</h2>
+<p>For drift-class decisions — the reason the mode exists — yes: handshake and TTFB decide those, and they are unaffected by the cap. If you are pinning specifically to maximize sustained download throughput on an unmetered link, run the full window for that decision; the two caches stay separate, so switching modes never rewrites history.</p>
+<h2 id="what-you-get">What you get</h2>
+<ul>
+<li>The whole candidate ranking at a constant price — a few MB, whatever the pipe.</li>
+<li>The columns that decide distance questions, measured at full fidelity.</li>
+<li>A check cheap enough to run whenever the satellite (or the egress) moves.</li>
+</ul>
+<h2 id="keep-reading">Keep reading</h2>
+<ul>
+<li><a href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a> — the multi-CDN view behind any single ranking.</li>
+<li><a href="/blog/2026-12-20-what-the-meters-said/">What the meters said</a> — the ship notes with the full measurement ledger.</li>
+</ul>
+<div class="more">
+  <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
+</div>
+
+</article>
+</main>
+</div>
+
+<footer>
+  <p><a href="/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/zh/blog/2026-12-20-metered-links-few-mb/" hreflang="zh" lang="zh">中文</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
+
+</body>
+</html>

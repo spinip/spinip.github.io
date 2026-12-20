@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>What the meters said — SpinIP Blog</title>
-<meta name="description" content="Ship notes for the blind-spot batch: --lite measured against real interface counters, --prefer against real DNS answers, HTTP statuses that explain 301s — and the read-after-close bug the testing surfaced." />
+<title>What the meters said — SpinIP</title>
+<meta name="description" content="Ship notes after the code: --lite against real interface counters, --prefer against real DNS answers, statuses made visible — settled against the design post line by line." />
 <link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
@@ -12,21 +12,21 @@
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="SpinIP" />
 <meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
 <meta property="og:url" content="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" />
-<meta property="og:title" content="What the meters said — SpinIP Blog" />
-<meta property="og:description" content="The blind-spot batch shipped: --lite, --prefer, and failure attribution, settled against real counters and one real bug." />
+<meta property="og:title" content="What the meters said — SpinIP" />
+<meta property="og:description" content="Ship notes after the code: --lite against real interface counters, --prefer against real DNS answers, statuses made visible — settled against the design post line by line." />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
-<meta property="article:published_time" content="2026-12-20T00:00:00+00:00" />
 
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="What the meters said — SpinIP Blog" />
-<meta name="twitter:description" content="The blind-spot batch shipped: --lite, --prefer, and failure attribution, settled against real counters and one real bug." />
+<meta name="twitter:title" content="What the meters said — SpinIP" />
+<meta name="twitter:description" content="Ship notes after the code: --lite against real interface counters, --prefer against real DNS answers, statuses made visible — settled against the design post line by line." />
 
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
 <link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
 <link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" />
-<link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/" />
 <link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" />
 
 <script type="application/ld+json">
@@ -37,182 +37,192 @@
       "@type": "BlogPosting",
       "@id": "https://spinip.github.io/blog/2026-12-20-what-the-meters-said/#post",
       "headline": "What the meters said",
-      "description": "Ship notes for the blind-spot batch: --lite against real interface counters, --prefer against real DNS answers, and the read-after-close bug the testing surfaced.",
+      "description": "Ship notes after the code: --lite against real interface counters, --prefer against real DNS answers, statuses made visible — settled against the design post line by line.",
       "datePublished": "2026-12-20",
       "inLanguage": "en",
       "url": "https://spinip.github.io/blog/2026-12-20-what-the-meters-said/",
-      "publisher": { "@id": "https://spinip.github.io/#app" },
-      "mainEntityOfPage": { "@id": "https://spinip.github.io/blog/2026-12-20-what-the-meters-said/#post" }
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/blog/2026-12-20-what-the-meters-said/#post"
+      }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "SpinIP", "item": "https://spinip.github.io/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://spinip.github.io/blog/" },
-        { "@type": "ListItem", "position": 3, "name": "What the meters said" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://spinip.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What the meters said"
+        }
       ]
     }
   ]
 }
 </script>
 
-<style>
-  :root {
-    --ink: #101828;
-    --muted: #475467;
-    --line: #e4e7ec;
-    --accent: #16a34a;
-    --accent-dark: #15803d;
-    --code-bg: #0b1220;
-    --code-ink: #d1fae5;
-    --maxw: 760px;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font: 16px/1.75 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: var(--ink);
-    background: #fff;
-  }
-  a { color: var(--accent-dark); }
-  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  .top {
-    background: #0b1220;
-    color: #fff;
-    padding: 16px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .top a { color: #94a3b8; font-size: 14px; text-decoration: none; }
-  .top a:hover { color: #fff; }
-  .top .brand { color: #fff; font-weight: 600; font-size: 15px; }
-  .top .switch {
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 6px;
-    padding: 4px 12px;
-  }
-  .top .switch:hover { border-color: rgba(255, 255, 255, 0.4); }
-  main { max-width: var(--maxw); margin: 0 auto; padding: 48px 24px 24px; }
-  .meta { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
-  h1 { font-size: 32px; line-height: 1.25; letter-spacing: -0.4px; margin: 0 0 12px; }
-  .lede { font-size: 19px; color: var(--muted); margin: 0 0 8px; }
-  article h2 { font-size: 23px; margin: 40px 0 14px; letter-spacing: -0.3px; }
-  article h3 { font-size: 18px; margin: 30px 0 10px; }
-  article p { margin: 0 0 16px; }
-  article li { margin: 0 0 8px; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 20px; }
-  th, td { text-align: left; padding: 10px 12px; vertical-align: top; }
-  tbody tr:nth-child(odd) { background: #f8fafc; }
-  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
-  pre {
-    background: var(--code-bg);
-    color: var(--code-ink);
-    border-radius: 10px;
-    padding: 18px 20px;
-    overflow-x: auto;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-  pre .c { color: #64748b; }
-  .faq dt { font-weight: 600; margin-top: 18px; }
-  .faq dd { margin: 6px 0 0 0; color: var(--muted); }
-  .note { color: var(--muted); font-size: 15px; }
-  .more { margin: 40px 0 0; }
-  .more a {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    text-decoration: none;
-    border-radius: 8px;
-    padding: 10px 20px;
-    font-size: 15px;
-  }
-  .more a:hover { background: var(--accent-dark); }
-  footer {
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 14px;
-    text-align: center;
-    padding: 28px 24px 40px;
-    margin-top: 24px;
-  }
-</style>
+<link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 
 <div class="top">
-  <a class="brand" href="https://spinip.github.io/">SpinIP</a>
-  <a class="switch" href="/zh/blog/2026-12-20-what-the-meters-said/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+  <button class="iconbtn" id="navtoggle" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/">SpinIP</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
 </div>
 
-<main>
-<article>
-  <h1>What the meters said</h1>
-  <p class="lede">The blind-spot batch shipped: <code>--lite</code>, <code>--prefer</code>, and failure attribution — settled against real interface counters, real DNS answers, and one real bug.</p>
-  <p class="meta">2026-12-20 · 7 min read · ship notes after the code · <a href="/blog/2026-12-20-where-schedulers-go-blind/">design notes, part one</a></p>
-
-  <p><a href="/blog/2026-12-20-where-schedulers-go-blind/">The previous post</a> put four networks on record — steering blind spots, settlement detours, metered links, single-PoP failures — and committed to a design before writing the code. This is the other half of that contract: what landed, what the measurements actually said, where the shipped thing deviates from the designed thing, and the bug the new testing shook out of old code. The series keeps a ledger precisely so these two posts can be read against each other.</p>
-
-  <h2>What shipped</h2>
-  <ul>
-    <li><strong><code>--lite</code></strong> caps every L3 download at the first 64 KiB via a real <code>Range: bytes=0-65535</code> header; the dns baseline is measured under the identical cap, and lite results keep their own <code>@lite</code> cache namespace so burst-rate and two-second-window measurements never overwrite each other.</li>
-    <li><strong><code>--prefer &lt;provider&gt;</code></strong> filters a domain test's candidate pool to one provider's CIDRs <em>before</em> the funnel, says so in a note (<code>prefer cloudflare: kept 2/6 candidates</code>), falls back to the full pool when the preference matches nothing — and still answers <code>on</code>/<code>cdn</code> over the full pool.</li>
-    <li><strong>Every ranking row carries its HTTP status</strong>, and dead candidates in a domain test are attributed by layer: <code>tcp</code> (no answer in the L1 window), <code>tls</code> (handshake refused or timed out — a certificate that does not cover the SNI is named as such), <code>http</code> (handshake fine, no first byte).</li>
-    <li>A <a href="https://github.com/spinip/spinip#cicd-pre-step">CI/CD pre-step</a> recipe in the README: pin a build runner's edges before the heavy pulls.</li>
-  </ul>
-
-  <h2>The traffic meter</h2>
-  <p>The design post said a lite scan should land "well under 2 MB". Payload arithmetic agrees: ~60 TLS handshakes at 3–5 KB of certificate chain each, plus 15 downloads capped at 64 KB, is roughly 1.3 MB of application bytes. But meters do not count payloads — they count wire. Snapshotting the interface counters before and after a real <code>spinip check cloudflare --lite --force</code> measured <strong>2.8 MB down + 0.7 MB up</strong>: TCP/IP framing, TLS record overhead, ACKs and retransmits all ride along.</p>
-  <p>Two honest conclusions. First: the help text now promises "a few MB on the wire", not 1.5 MB — a metered user budgets wire bytes, and the docs should speak their unit. Second: the full scan on the same link, same minute, moved 3.5 MB down + 1.1 MB up — barely more — because the local edges were mediocre that hour. That is exactly the wrong conclusion to draw locally: the full scan's cost is <em>unbounded</em> (a couple of 20 MB/s finalists push it to 100–300 MB), while lite's is a <em>ceiling that does not move with link speed</em>. The meter on a slow evening understates the mode's whole point: not "somewhat less traffic" but "a constant budget, whatever the pipe".</p>
-
-  <h2>The DNS meter</h2>
-  <p><code>spinip test cdn.jsdelivr.net</code> resolves over DoH with EDNS-client-subnet hints and this round saw six candidates across two families — two Cloudflare, four Fastly — while the local resolver's default answer sat in the Fastly pool. <code>--prefer cloudflare</code> kept 2/6 and raced exactly those. The output stays honest about what happened: <code>probed: 2, resolved: 6</code>, the note names the filter, and <code>on: ["cloudflare", "fastly"]</code> is unchanged from the unfiltered run — the membership question still answers over every candidate the domain actually has, because facts about the domain do not bend to a preference.</p>
-
-  <h2>The status meter</h2>
-  <p>Every jsDelivr row came back <code>http: 301</code> — the root path redirects. Before this batch that fact was invisible: rows showed <code>mbps: 0.00</code> and the ranking quietly ordered itself by handshake latency, which was correct behavior wearing a mysterious face. Now the status says "they redirect <code>/</code>" out loud, and the throughput column can be read for what it is under a redirect: a burst-rate of a tiny body, displayed rounded, with ties broken by TLS latency. This is the SRE half of the batch doing its job — not deciding anything for you, just refusing to throw away the status line it had already parsed.</p>
-  <p>Failure attribution had a quieter debut: rounds where every candidate lives simply omit the failures block, which is itself the answer ("nobody is dead"). The block earns its keep on the bad day — dns default at 1800 ms or absent, siblings at 15 ms, and each corpse labeled with the layer that watched it die.</p>
-
-  <h2>The bug the testing surfaced</h2>
-  <p>Stress-testing <code>--prefer</code> crashed the binary roughly once per ten runs — on jsDelivr, never on github.com. The trace ended in the DoH resolver's HTTP client reading a response body through a socket that had already been closed: <code>httpsGet</code> closed the stream after the headers and then read the body, which only touches the dead file descriptor when the response outgrows the TLS client's buffer. Big jsDelivr answers (long CNAME chains, ECS-expanded) crossed that line; tidy github.com answers never did.</p>
-  <p>On macOS, handing a closed descriptor back to the reader gets you <code>EBADF</code> out of the read syscall, which Zig's threaded IO backend treats as a programmer error — a hard panic in debug builds, and in release builds something worse: silently wrong data. The fix is the same read-then-close order every other probe function already used. Two lessons for the ledger: <em>a file-descriptor lifecycle is a correctness issue even inside a single thread</em>, and <em>a flaky crash that correlates with payload size is rarely flaky</em> — it is a buffer boundary with a mask on.</p>
-
-  <h2>Deviations from the design, on the record</h2>
-  <ol>
-    <li><strong>The traffic promise changed units.</strong> "Well under 2 MB" (payload math) became "a few MB on the wire" (metered). Same physical scan; the docs now count what your bill counts.</li>
-    <li><strong>Nothing else was cut.</strong> Filter-before-funnel, full-pool membership answers, parse-time rejection of <code>--prefer</code> next to presets, identical-cap baselines, <code>@lite</code> namespacing — all shipped as designed. The staged items (BGP-uniform sampling, OS metered auto-detect, egress-triggered rescans, curated download presets) remain staged, each for the reason the design post gave.</li>
-    <li><strong>One unplanned entry:</strong> the read-after-close fix above, which the batch's own verification surfaced — the argument for writing the stress tests before calling anything done.</li>
-  </ol>
-
-  <h2>The pre-step, as a recipe</h2>
-  <p>Scenario one's CI runner — the one whose dependency flapped while the vendor's DNS TTL caught up — gets a two-line answer. Before the heavy pulls:</p>
-  <pre><code><span class="c"># .github/workflows/ci.yml — pin edges before the big downloads</span>
-- run: curl -fsSL https://spinip.github.io/install.sh | sh
-- run: sudo spinip apply || true   <span class="c"># before npm install / docker pull</span></pre>
-  <p><code>apply</code> is idempotent and incremental: a runner whose pins still verify costs one handshake per provider and no hosts write, so the sudo step is a no-op until something actually changes. When the vendor's steering finally catches up, the next run re-measures and re-pins — or the TTL lag stops being your problem because your table never followed the bad answer in the first place.</p>
-
-  <section class="faq">
-  <h2>FAQ</h2>
-  <dl>
-    <dt>Is a lite ranking trustworthy enough to <code>apply</code> from?</dt>
-    <dd>For drift-class problems — the cross-ocean detours the mode exists for — handshake and TTFB decide, and they are unaffected by the cap. Throughput under lite is a labeled burst rate; if you are pinning specifically to maximize sustained download speed on an unmetered link, run the full window for that decision.</dd>
-    <dt>Why does <code>--prefer</code> refuse to run next to a preset?</dt>
-    <dd>A named preset already <em>is</em> one provider — filtering a one-provider race by provider is a no-op with a flag on it. Parse-time rejection beats a silent no-op.</dd>
-    <dt>Are the old caches invalid?</dt>
-    <dd>No. The new <code>http</code> field defaults to 0 and old entries parse as "no status seen"; lite writes to suffixed keys (<code>preset_cloudflare_lite.json</code>) that simply did not exist before. Nothing migrates, nothing breaks.</dd>
-  </dl>
-  </section>
-
-  <div class="more">
-    <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>Field guides</h3>
+    <a class="item" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average<span class="sub">multi-CDN steering, seen from one chair</span></a>
+    <a class="item" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography<span class="sub">routing, settlement, and the sibling range next door</span></a>
+    <a class="item" href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB<span class="sub">Starlink, hotspots, per-GB plans</span></a>
+    <a class="item" href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic<span class="sub">one dependency, one rack, one answer</span></a>
+    <a class="item" href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads<span class="sub">launchers, CDNs, and the edge you were handed</span></a>
+    <h3>Design &amp; ship notes</h3>
+    <a class="item" href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine<span class="sub">design notes, on the record before the code</span></a>
+    <a class="item current" href="/blog/2026-12-20-what-the-meters-said/">What the meters said<span class="sub">ship notes, settled against the design</span></a>
+    <a class="item" href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured<span class="sub">what a pin does and does not change</span></a>
+    <a class="item" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar<span class="sub">how the provider list was chosen</span></a>
+    <h3>Project</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">Install script</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
   </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
+<main>
+<article class="prose">
+  <h1>What the meters said</h1>
+  <p class="meta">2026-12-20 · ship notes, settled against the design</p>
+<p><a href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine</a> put four networks on record and committed to a design before writing the code. This is the other half of that contract: what landed, what the measurements actually said, where the shipped thing deviates from the designed thing, and the improvement the new testing shook out of old code. The series keeps a ledger precisely so these two posts can be read against each other.</p>
+<h2 id="what-shipped">What shipped</h2>
+<ul>
+<li><strong><code>--lite</code></strong> caps every L3 download at the first 64 KiB via a real <code>Range: bytes=0-65535</code> header; the dns baseline is measured under the identical cap, and lite results keep their own <code>@lite</code> cache namespace so burst-rate and two-second-window measurements never overwrite each other.</li>
+<li><strong><code>--prefer &lt;provider&gt;</code></strong> filters a domain test's candidate pool to one provider's CIDRs <em>before</em> the funnel, says so in a note (<code>prefer cloudflare: kept 2/6 candidates</code>), falls back to the full pool when the preference matches nothing — and still answers <code>on</code>/<code>cdn</code> over the full pool.</li>
+<li><strong>Every ranking row carries its HTTP status</strong>, and candidates that stopped answering in a domain test are attributed by layer: <code>tcp</code> (no answer in the L1 window), <code>tls</code> (handshake refused or timed out — a certificate that does not cover the SNI is named as such), <code>http</code> (handshake fine, no first byte).</li>
+<li>A <a href="https://github.com/spinip/spinip#cicd-pre-step">CI/CD pre-step</a> recipe in the README: pin a build runner's edges before the heavy pulls.</li>
+</ul>
+<h2 id="the-traffic-meter">The traffic meter</h2>
+<p>The design post said a lite scan should land &quot;well under 2 MB&quot;. Payload arithmetic agrees: ~60 TLS handshakes at 3–5 KB of certificate chain each, plus 15 downloads capped at 64 KB, is roughly 1.3 MB of application bytes. But meters do not count payloads — they count wire. Snapshotting the interface counters before and after a real <code>spinip check cloudflare --lite --force</code> measured <strong>2.8 MB down + 0.7 MB up</strong>: TCP/IP framing, TLS record overhead, ACKs and retransmits all ride along.</p>
+<p>Two conclusions. First: the help text now promises &quot;a few MB on the wire&quot; — a metered user budgets wire bytes, and the docs should speak their unit. Second: the full scan on the same link, same minute, moved 3.5 MB down + 1.1 MB up — barely more — because the local edges were modest that hour. That is exactly the wrong conclusion to draw locally: the full scan's cost is <em>unbounded</em> (a couple of 20 MB/s finalists push it to 100–300 MB), while lite's is a <em>ceiling that does not move with link speed</em>. A meter on a quiet evening understates the mode's whole point: not &quot;somewhat less traffic&quot; but &quot;a constant budget, whatever the pipe&quot;.</p>
+<h2 id="the-dns-meter">The DNS meter</h2>
+<p><code>spinip test cdn.jsdelivr.net</code> resolves over DoH with EDNS-client-subnet hints, and this round saw six candidates across two families — two Cloudflare, four Fastly — while the local resolver's default answer sat in the Fastly pool. <code>--prefer cloudflare</code> kept 2/6 and raced exactly those. The output stays honest about what happened: <code>probed: 2, resolved: 6</code>, the note names the filter, and <code>on: [&quot;cloudflare&quot;, &quot;fastly&quot;]</code> is unchanged from the unfiltered run — the membership question still answers over every candidate the domain actually has, because facts about the domain do not bend to a preference.</p>
+<h2 id="the-status-meter">The status meter</h2>
+<p>Every jsDelivr row came back <code>http: 301</code> — the root path redirects. Before this batch that fact was invisible: rows showed <code>mbps: 0.00</code> and the ranking fell back to handshake latency, which is correct behaviour that simply had no way to say so. Now the status says &quot;they redirect <code>/</code>&quot; out loud, and the throughput column can be read for what it is under a redirect: a burst rate of a tiny body, displayed rounded, with ties broken by TLS latency. This is the on-call half of the batch doing its job — deciding nothing for you, just keeping the status line it had already parsed.</p>
+<p>Failure attribution had a quieter debut: a round where every candidate answers simply omits the failures block, and that absence is itself the answer. The block earns its keep on the bad day — dns default at 1800 ms or absent, siblings at 15 ms, and every candidate that stopped labeled with the layer that observed it.</p>
+<h2 id="the-improvement-the-testing-surfaced">The improvement the testing surfaced</h2>
+<p>Stress-testing <code>--prefer</code> ended in a panic roughly once per ten runs — on jsDelivr, never on github.com. The trace ended in the DoH resolver's HTTP client reading a response body through a socket that had already been closed: <code>httpsGet</code> closed the stream after the headers and then read the body, which only touches that file descriptor when the response outgrows the TLS client's buffer. Big jsDelivr answers (long CNAME chains, ECS-expanded) crossed that line; tidy github.com answers never did.</p>
+<p>On macOS, handing a closed descriptor back to the reader returns <code>EBADF</code> out of the read syscall, which Zig's threaded IO backend treats as a programmer error — a hard panic in debug builds, and in release builds something subtler: silently wrong data. The fix is the same read-then-close order every other probe function already used. Two lessons for the ledger: <em>a file-descriptor lifecycle is a correctness issue even inside a single thread</em>, and <em>a flaky crash that correlates with payload size is rarely flaky</em> — it is a buffer boundary with a mask on.</p>
+<h2 id="deviations-from-the-design-on-the-record">Deviations from the design, on the record</h2>
+<ol>
+<li><strong>The traffic promise changed units.</strong> &quot;Well under 2 MB&quot; (payload math) became &quot;a few MB on the wire&quot; (metered). Same physical scan; the docs now count what your bill counts.</li>
+<li><strong>Nothing else was cut.</strong> Filter-before-funnel, full-pool membership answers, parse-time rejection of <code>--prefer</code> next to presets, identical-cap baselines, <code>@lite</code> namespacing — all shipped as designed. The staged items (BGP-uniform sampling, OS metered auto-detect, egress-triggered rescans, curated download presets) remain staged, each for the reason the design post gave.</li>
+<li><strong>One unplanned entry:</strong> the read-after-close fix above, which the batch's own verification surfaced — the argument for writing the stress tests before calling anything done.</li>
+</ol>
+<h2 id="the-pre-step-as-a-recipe">The pre-step, as a recipe</h2>
+<p>The CI runner whose dependency flapped while the vendor's DNS TTL caught up gets a two-line answer. Before the heavy pulls:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># .github/workflows/ci.yml — pin edges before the big downloads</span></span>
+<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">curl -fsSL https://spinip.github.io/install.sh | sh</span></span>
+<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span><span style="color:#6A737D">   # before npm install / docker pull</span></span>
+<span class="line"></span></code></pre>
+<p><code>apply</code> is idempotent and incremental: a runner whose pins still verify costs one handshake per provider and no hosts write, so the sudo step is a no-op until something actually changes. When the vendor's steering catches up, the next run re-measures and re-pins — or the TTL lag stops being your problem, because your table never followed that answer in the first place.</p>
+<h2 id="faq">FAQ</h2>
+<p><strong>Is a lite ranking trustworthy enough to <code>apply</code> from?</strong>
+For drift-class problems — the cross-ocean detours the mode exists for — handshake and TTFB decide, and they are unaffected by the cap. Throughput under lite is a labeled burst rate; if you are pinning specifically to maximize sustained download speed on an unmetered link, run the full window for that decision.</p>
+<p><strong>Why does <code>--prefer</code> refuse to run next to a preset?</strong>
+A named preset already <em>is</em> one provider — filtering a one-provider race by provider is a no-op with a flag on it. Parse-time rejection beats a silent no-op.</p>
+<p><strong>Are the old caches still valid?</strong>
+Yes. The new <code>http</code> field defaults to 0 and old entries parse as &quot;no status seen&quot;; lite writes to suffixed keys (<code>preset_cloudflare_lite.json</code>) that simply did not exist before. Nothing migrates, nothing breaks.</p>
+<h2 id="keep-reading">Keep reading</h2>
+<ul>
+<li><a href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine</a> — the decisions this post settles.</li>
+<li><a href="/blog/2026-12-20-metered-links-few-mb/">Metered links</a> — the mode these meters were measuring.</li>
+</ul>
+<div class="more">
+  <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
+</div>
+
 </article>
 </main>
+</div>
 
 <footer>
-  <p><a href="https://spinip.github.io/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="/zh/blog/2026-12-20-what-the-meters-said/" hreflang="zh" lang="zh">中文</a></p>
+  <p><a href="/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/" hreflang="zh" lang="zh">中文</a></p>
 </footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
 
 </body>
 </html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>流量跟着账单走，不跟着地图走 — SpinIP</title>
+<meta name="description" content="CDN 在你的城市有机房，你的包却跨了大洋。路由跟着结算价格走；扫厂商公布的全部网段，能找到本地互联的那一段。" />
+<link rel="canonical" href="https://spinip.github.io/zh/blog/2026-12-20-traffic-follows-billing/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:url" content="https://spinip.github.io/zh/blog/2026-12-20-traffic-follows-billing/" />
+<meta property="og:title" content="流量跟着账单走，不跟着地图走 — SpinIP" />
+<meta property="og:description" content="CDN 在你的城市有机房，你的包却跨了大洋。路由跟着结算价格走；扫厂商公布的全部网段，能找到本地互联的那一段。" />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="流量跟着账单走，不跟着地图走 — SpinIP" />
+<meta name="twitter:description" content="CDN 在你的城市有机房，你的包却跨了大洋。路由跟着结算价格走；扫厂商公布的全部网段，能找到本地互联的那一段。" />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-20-traffic-follows-billing/" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-traffic-follows-billing/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-traffic-follows-billing/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/zh/blog/2026-12-20-traffic-follows-billing/#post",
+      "headline": "流量跟着账单走，不跟着地图走",
+      "description": "CDN 在你的城市有机房，你的包却跨了大洋。路由跟着结算价格走；扫厂商公布的全部网段，能找到本地互联的那一段。",
+      "datePublished": "2026-12-20",
+      "inLanguage": "zh",
+      "url": "https://spinip.github.io/zh/blog/2026-12-20-traffic-follows-billing/",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/zh/blog/2026-12-20-traffic-follows-billing/#post"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://spinip.github.io/zh/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "流量跟着账单走，不跟着地图走"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="top">
+  <button class="iconbtn" id="navtoggle" aria-label="展开或收起侧栏" title="展开或收起侧栏">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/zh/">SpinIP</a>
+  <nav>
+    <a href="/zh/">首页</a>
+    <a href="/zh/blog/">博客</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/blog/2026-12-20-traffic-follows-billing/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+</div>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>场景指南</h3>
+    <a class="item" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值<span class="sub">多 CDN 调度，从本机看</span></a>
+    <a class="item current" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走<span class="sub">路由、结算，和隔壁那一段</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选<span class="sub">Starlink、热点、按 GB 计费</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量<span class="sub">一个依赖，一个机架，一个答案</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速<span class="sub">启动器、CDN，和分给你的那个边缘</span></a>
+    <h3>设计与结算</h3>
+    <a class="item" href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计（设计笔记）<span class="sub">设计笔记，写在代码之前</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么（结算笔记）<span class="sub">结算笔记，对着设计逐条结清</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西<span class="sub">钉住改变了什么、留下了什么</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线<span class="sub">厂商清单是怎么挑出来的</span></a>
+    <h3>项目</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">安装脚本</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
+<main>
+<article class="prose">
+  <h1>流量跟着账单走，不跟着地图走</h1>
+  <p class="meta">2026-12-20 · 路由、结算，和隔壁那一段</p>
+<p>在地图上，你的包本该走短路。在互联网上，路由跟着价格走。少数几家 Tier-1 网络之间互相免费交换流量，其他人向它们买过境带宽。在本地跨境容量昂贵的地区，小 ISP 最省钱的做法是把流量用一条专线拉到某个遥远的交换中心——南美一部分走迈阿密，亚洲与中东一部分走法兰克福或新加坡——在那里，一趟国际流量一次交给便宜的 Tier-1。</p>
+<p>这些都不是关于你的 CDN 的故事。这是关于&quot;你的 CDN 的地址用什么路径到你这儿&quot;的故事。</p>
+<h2 id="从你的椅子上看是什么样子">从你的椅子上看是什么样子</h2>
+<p>厂商在你的城市有机房。它的流量仍然从另一个大洲到达。你能看到自己实际落在哪：响应头带 colo 或站点码，SpinIP 也给每个候选打印一个——<code>colo: &quot;MIA&quot;</code>、<code>colo: &quot;FRA&quot;</code>、<code>colo: &quot;SIN&quot;</code>。</p>
+<p>这里有两个决策在起作用，两个都不查地图：</p>
+<ul>
+<li><strong>DNS</strong> 决定你拿到哪个边缘地址。</li>
+<li><strong>BGP</strong> 决定你的包走哪条路到那里。</li>
+</ul>
+<p>所以&quot;CDN 在我的城市&quot;从来不是关于你的包的陈述——它说的是容量存在哪里。包在哪，取决于路由表。</p>
+<h2 id="那个口子">那个口子</h2>
+<p>Anycast 意味着厂商从很多数据中心宣告同一段地址空间，而 BGP 宣告是它可以按网段拧的旋钮。所以同一个厂商的不同网段可以落在不同地方：解析器给你的那一段可能正被长距离拖着走，而它的兄弟网段就与本地交换中心互联。</p>
+<p>用真实握手把厂商公布的整个地址空间扫一遍，这些网段自然就浮出来了。你不是靠猜哪个网段是本地的——你是从自己的椅子上，把每个宣告出来的地址都问一遍。</p>
+<h2 id="怎么测">怎么测</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#79B8FF"> --yml</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">---</span></span>
+<span class="line"><span style="color:#85E89D">preset</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cloudflare"</span></span>
+<span class="line"><span style="color:#85E89D">source</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"scan"</span></span>
+<span class="line"><span style="color:#85E89D">probed</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">60</span></span>
+<span class="line"><span style="color:#85E89D">resolved</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">24</span></span>
+<span class="line"><span style="color:#85E89D">baseline</span><span style="color:#E1E4E8">: { </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.17.9.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">244.10</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">249.87</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1.02</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"MIA"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#85E89D">rows</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.16.86.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">12.55</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">15.30</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6.11</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.16.85.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">13.10</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">16.02</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">5.87</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#6A737D">  # ... 同一个厂商，不同的网段，不同的大洲</span></span>
+<span class="line"></span></code></pre>
+<p>横向读 <code>colo</code> 这一列。同一个厂商、同一个城市、同一个客户端——表里却有两个大洲。差别是一次发生在离你很远地方的路由决策，而它值几十 MB/s。</p>
+<p>然后照测量结果行动：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">    # 钉住在你这侧有应答的赢家</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">         # 每个 host 一次握手做验证</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">         # 随时把流量交还给 DNS</span></span>
+<span class="line"></span></code></pre>
+<h2 id="扫描改变不了什么">扫描改变不了什么</h2>
+<p>诚实的边界，让你知道自己买到了什么：</p>
+<ul>
+<li>这套办法在厂商把服务铺展到很多 anycast 网段时有效——Cloudflare 是典型。</li>
+<li>只集中在少数几个网段的厂商，能选的备选就少；当它们全都压在同一条物理线路上时，换同网段里的另一个地址帮助不大。</li>
+<li>遇到这种情况，扫描会照实说出来。一份如实反映厂商地址空间形状的排名，仍然是你需要的事实——而很多次答案其实是&quot;换一家&quot;，那不是钉 IP 能替代的。</li>
+</ul>
+<h2 id="你拿到什么">你拿到什么</h2>
+<ul>
+<li>你的默认答案一直没给你的那段本地互联网段。</li>
+<li>按网段而不是按域名给出的结论——凡是走那一段的域名都吃到同样的好处。</li>
+<li>一个可以重复跑的检查——路由会变，而检查很便宜。</li>
+</ul>
+<h2 id="接着读">接着读</h2>
+<ul>
+<li><a href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值</a>——任何一次排名背后的多 CDN 视图。</li>
+<li><a href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络</a>——在按 GB 计费的连接上跑这次扫描。</li>
+<li><a href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计</a>——这套流程背后的设计笔记。</li>
+</ul>
+<div class="more">
+  <a href="https://spinip.github.io/zh/">试试 SpinIP —— 把最快的边缘 IP 钉进 /etc/hosts</a>
+</div>
+
+</article>
+</main>
+</div>
+
+<footer>
+  <p><a href="/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/blog/2026-12-20-traffic-follows-billing/" hreflang="en" lang="en">English</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
+
+</body>
+</html>

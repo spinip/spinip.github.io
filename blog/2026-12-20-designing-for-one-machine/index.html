@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Designing for one machine — SpinIP</title>
+<meta name="description" content="Design notes, on the record before the code: a metered measurement mode, a provider preference that never bends facts, and failure attribution by layer." />
+<link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:url" content="https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/" />
+<meta property="og:title" content="Designing for one machine — SpinIP" />
+<meta property="og:description" content="Design notes, on the record before the code: a metered measurement mode, a provider preference that never bends facts, and failure attribution by layer." />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Designing for one machine — SpinIP" />
+<meta name="twitter:description" content="Design notes, on the record before the code: a metered measurement mode, a provider preference that never bends facts, and failure attribution by layer." />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-20-designing-for-one-machine/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/#post",
+      "headline": "Designing for one machine",
+      "description": "Design notes, on the record before the code: a metered measurement mode, a provider preference that never bends facts, and failure attribution by layer.",
+      "datePublished": "2026-12-20",
+      "inLanguage": "en",
+      "url": "https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/#post"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://spinip.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Designing for one machine"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="top">
+  <button class="iconbtn" id="navtoggle" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/">SpinIP</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/zh/blog/2026-12-20-designing-for-one-machine/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</div>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>Field guides</h3>
+    <a class="item" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average<span class="sub">multi-CDN steering, seen from one chair</span></a>
+    <a class="item" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography<span class="sub">routing, settlement, and the sibling range next door</span></a>
+    <a class="item" href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB<span class="sub">Starlink, hotspots, per-GB plans</span></a>
+    <a class="item" href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic<span class="sub">one dependency, one rack, one answer</span></a>
+    <a class="item" href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads<span class="sub">launchers, CDNs, and the edge you were handed</span></a>
+    <h3>Design &amp; ship notes</h3>
+    <a class="item current" href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine<span class="sub">design notes, on the record before the code</span></a>
+    <a class="item" href="/blog/2026-12-20-what-the-meters-said/">What the meters said<span class="sub">ship notes, settled against the design</span></a>
+    <a class="item" href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured<span class="sub">what a pin does and does not change</span></a>
+    <a class="item" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar<span class="sub">how the provider list was chosen</span></a>
+    <h3>Project</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">Install script</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
+<main>
+<article class="prose">
+  <h1>Designing for one machine</h1>
+  <p class="meta">2026-12-20 · design notes, on the record before the code</p>
+<p>Every CDN scheduler — GSLB, smart DNS, traffic steering, whatever the vendor calls it — optimizes an <em>average</em>. Health probes sit on backbone nodes; decisions roll up thousands of users; demotion waits out DNS TTLs. A single machine does not experience the average. It experiences one path: one ISP, one last mile, one BGP table.</p>
+<p>Four common networks sit in the gap between the two, and this batch was designed for them. The scenarios have their own field guides, where the stories and the measurements live:</p>
+<ol>
+<li><a href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a> — multi-CDN steering, seen from one chair.</li>
+<li><a href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography</a> — the settlement detour, and the locally-peered sibling range.</li>
+<li><a href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB</a> — Starlink, hotspots, and a constant ceiling.</li>
+<li><a href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic</a> — one degraded point of presence and a triage in seconds.</li>
+</ol>
+<p>What follows is the ledger: the reasoning committed before the code, so the implementation can be checked against it. <a href="/blog/2026-12-20-what-the-meters-said/">What the meters said</a> settles the difference.</p>
+<h2 id="the-design-decisions-on-the-record">The design decisions, on the record</h2>
+<ol>
+<li>
+<p><strong><code>--lite</code> is a mode of measurement, not a flag on behavior.</strong> Same funnel, same ranking keys, same verbs; only the download window changes. One code path stays honest about what it measured, instead of two products that disagree.</p>
+</li>
+<li>
+<p><strong><code>--prefer &lt;provider&gt;</code> filters candidates <em>before</em> the funnel, not results after it.</strong> Preference decides who enters the race; measurement still decides who wins it. If the preferred provider has no candidates in today's DNS answers, SpinIP falls back to ranking everyone and says so in the note — the resolver only gave what it gave. And the &quot;who serves this domain&quot; answer (<code>on:</code>) is still computed over the full pool: facts about the domain must not bend to your preference. <code>--prefer</code> applies to domain tests; with named presets it is rejected at parse time (a preset already <em>is</em> a provider).</p>
+</li>
+<li>
+<p><strong>Attribution reports layers, never guesses.</strong> Each failure is labeled with the layer that observed it and the reason that layer can defend — TCP unreachable, TLS refused, certificate mismatch, HTTP answer without a first byte. Nothing downstream is invented from upstream silence.</p>
+</li>
+<li>
+<p><strong>Units follow the bill.</strong> A promise about traffic is written in online bytes — the unit a metered user pays for — not in payload arithmetic. The help text says &quot;a few MB on the wire&quot; because that is what the interface counters measured.</p>
+</li>
+<li>
+<p><strong>Statuses ride on every row.</strong> The status line is already parsed while reading headers; it now gets printed, so a throughput column that reads low carries its own explanation.</p>
+</li>
+<li>
+<p><strong>What is deliberately not in this batch</strong>, each staged with its reason: BGP-prefix-uniform sampling (research, measurable but not rushed); OS metered-connection auto-detection (needs per-OS plumbing; a flag is honest enough for now); rescans triggered by egress-IP change (service-mode work); curated download-domain presets (every domain must be individually verified for CDN ownership and switchability first — an unverified preset would be a promise without evidence).</p>
+</li>
+</ol>
+<h2 id="faq">FAQ</h2>
+<p><strong>Does <code>--lite</code> change who wins?</strong>
+It can, slightly, in throughput ordering — a 64 KB burst rate is noisier than a two-second window. Handshake and TTFB ordering is unaffected, and drift-class problems (the reason the mode exists) are decided by exactly those columns. Lite and full measurements never share a cache entry, so a mode switch never silently rewrites history.</p>
+<p><strong>Can <code>--prefer</code> pin me to a slower provider?</strong>
+It can restrict the race to a provider that loses — that is what a preference means. It cannot hide that fact: the dns-default baseline is still measured, the verdict line still compares, and if the preferred provider has zero candidates the run falls back to the full pool and says why.</p>
+<p><strong>Why report failure layers instead of retrying harder?</strong>
+Because the failure is information. A TCP-dead candidate and an SNI-refused edge imply opposite next actions — one is a routing problem, the other a configuration boundary. Retrying blurs them; attribution hands the decision to the person who can make it.</p>
+<p><strong>When is the full two-second window worth the bytes?</strong>
+When you are pinning and throughput is the point — an unmetered link preparing an <code>apply</code>, or a one-off deep measurement. Daily drift checks on a metered link are exactly what <code>--lite</code> is for.</p>
+<h2 id="keep-reading">Keep reading</h2>
+<ul>
+<li><a href="/blog/2026-12-20-what-the-meters-said/">What the meters said</a> — the same decisions, settled against real counters.</li>
+<li><a href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured</a> — the safety model around the write.</li>
+</ul>
+<div class="more">
+  <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
+</div>
+
+</article>
+</main>
+</div>
+
+<footer>
+  <p><a href="/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/zh/blog/2026-12-20-designing-for-one-machine/" hreflang="zh" lang="zh">中文</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
+
+</body>
+</html>

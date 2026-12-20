@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Faster game and model downloads — SpinIP</title>
+<meta name="description" content="Launchers and model hubs download from CDNs but never say which edge you got. Find the domain, race its edges with its own SNI, pin the winner, revert anytime." />
+<link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-faster-game-downloads/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:url" content="https://spinip.github.io/blog/2026-12-20-faster-game-downloads/" />
+<meta property="og:title" content="Faster game and model downloads — SpinIP" />
+<meta property="og:description" content="Launchers and model hubs download from CDNs but never say which edge you got. Find the domain, race its edges with its own SNI, pin the winner, revert anytime." />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Faster game and model downloads — SpinIP" />
+<meta name="twitter:description" content="Launchers and model hubs download from CDNs but never say which edge you got. Find the domain, race its edges with its own SNI, pin the winner, revert anytime." />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-faster-game-downloads/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-20-faster-game-downloads/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-faster-game-downloads/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/blog/2026-12-20-faster-game-downloads/#post",
+      "headline": "Faster game and model downloads",
+      "description": "Launchers and model hubs download from CDNs but never say which edge you got. Find the domain, race its edges with its own SNI, pin the winner, revert anytime.",
+      "datePublished": "2026-12-20",
+      "inLanguage": "en",
+      "url": "https://spinip.github.io/blog/2026-12-20-faster-game-downloads/",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/blog/2026-12-20-faster-game-downloads/#post"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://spinip.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Faster game and model downloads"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="top">
+  <button class="iconbtn" id="navtoggle" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/">SpinIP</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/zh/blog/2026-12-20-faster-game-downloads/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</div>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>Field guides</h3>
+    <a class="item" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average<span class="sub">multi-CDN steering, seen from one chair</span></a>
+    <a class="item" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography<span class="sub">routing, settlement, and the sibling range next door</span></a>
+    <a class="item" href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB<span class="sub">Starlink, hotspots, per-GB plans</span></a>
+    <a class="item" href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic<span class="sub">one dependency, one rack, one answer</span></a>
+    <a class="item current" href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads<span class="sub">launchers, CDNs, and the edge you were handed</span></a>
+    <h3>Design &amp; ship notes</h3>
+    <a class="item" href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine<span class="sub">design notes, on the record before the code</span></a>
+    <a class="item" href="/blog/2026-12-20-what-the-meters-said/">What the meters said<span class="sub">ship notes, settled against the design</span></a>
+    <a class="item" href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured<span class="sub">what a pin does and does not change</span></a>
+    <a class="item" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar<span class="sub">how the provider list was chosen</span></a>
+    <h3>Project</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">Install script</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
+<main>
+<article class="prose">
+  <h1>Faster game and model downloads</h1>
+  <p class="meta">2026-12-20 · launchers, CDNs, and the edge you were handed</p>
+<p>Game launchers and model hubs put their bytes behind multi-homed endpoints: Steam, Epic, Riot and Hugging Face all fetch from CDNs. The launcher picks a server, shows you a speed, and offers no opinion about whether the edge it gave you is a good one for your line. Usually it is fine. On the evenings it is not, more patience is not the fix either — the bytes are typically waiting at another edge of the same domain, and finding that out takes minutes.</p>
+<p>Five steps, all of them local.</p>
+<h2 id="1-find-the-download-domain">1 — Find the download domain</h2>
+<p>Start the download, then list the connections it opened:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># macOS / Linux, while the download runs</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> lsof</span><span style="color:#79B8FF"> -i</span><span style="color:#79B8FF"> -nP</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#9ECBFF"> ESTAB</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span># Windows, Resource Monitor -> Network, or:</span></span>
+<span class="line"><span>Get-NetTCPConnection -State Established | Select-Object RemoteAddress, OwningProcess</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>The repeat hostname is your download domain. Launchers often use several — a manifest host for metadata, a content host for the bytes — so check which one carries the traffic volume, not just the first that appears.</p>
+<h2 id="2-confirm-the-domain-is-cdn-backed">2 — Confirm the domain is CDN-backed</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -sI</span><span style="color:#9ECBFF"> https://</span><span style="color:#F97583">&#x3C;</span><span style="color:#9ECBFF">download-hos</span><span style="color:#E1E4E8">t</span><span style="color:#F97583">></span><span style="color:#9ECBFF">/</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> head</span><span style="color:#79B8FF"> -20</span></span>
+<span class="line"></span></code></pre>
+<p>The response headers name the CDN: <code>cf-ray</code> for Cloudflare, <code>x-served-by</code> / <code>x-cache</code> for Fastly, <code>x-amz-cf-id</code> for CloudFront, <code>via</code> and <code>x-cache</code> for the others. SpinIP can tell you as well, and with more context:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">download-hos</span><span style="color:#E1E4E8">t</span><span style="color:#F97583">></span><span style="color:#79B8FF"> --yml</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#79B8FF">on</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"cloudflare"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"fastly"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span></code></pre>
+<p>That <code>on</code> line is the membership answer — which providers serve this domain — computed over the full pool, not over whatever your resolver happened to hand you.</p>
+<h2 id="3-race-the-domains-own-edges">3 — Race the domain's own edges</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#F97583"> &#x3C;</span><span style="color:#9ECBFF">download-hos</span><span style="color:#E1E4E8">t</span><span style="color:#F97583">></span></span>
+<span class="line"></span></code></pre>
+<p>Every candidate is measured with the domain's own SNI. That detail decides the whole measurement: a host that answers fast for some other hostname says nothing about this one, because a certificate that does not cover the SNI gets refused at the handshake. Measure the hostname you will actually use.</p>
+<h2 id="4-pin-the-winner">4 — Pin the winner</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span></span>
+<span class="line"></span></code></pre>
+<p>Resume the download. The bytes now come from the edge your machine measured fastest. And because the pin lives between SpinIP's markers in <code>/etc/hosts</code>, <code>spinip clean</code> returns everything to DNS in one command — the experiment is always one command from being over.</p>
+<h2 id="5-keep-the-diagnosis">5 — Keep the diagnosis</h2>
+<p>The next time a download crawls, the same five steps take a minute and name the cause: a domain that moved to another CDN branch, a range that started routing across an ocean, an edge family that changed hands. &quot;The launcher is slow&quot; becomes a specific, checkable fact.</p>
+<h2 id="curated-launcher-presets">Curated launcher presets</h2>
+<p>One-word presets for the big launcher ecosystems (Steam, Epic, Riot, Hugging Face) are on the roadmap. Each one needs its own verification first — the download domain per game, the CDN that serves it, the SNI that answers — because a preset is a promise, and a promise needs its own evidence. Until they ship, the five steps above are the whole job.</p>
+<h2 id="what-you-get">What you get</h2>
+<ul>
+<li>Launcher and model downloads riding the measured-best edge of their own domain.</li>
+<li>A diagnosis that names the cause instead of the symptom.</li>
+<li>A one-command return to DNS whenever you want it.</li>
+</ul>
+<h2 id="keep-reading">Keep reading</h2>
+<ul>
+<li><a href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a> — the multi-CDN view behind any single ranking.</li>
+<li><a href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured</a> — what a pin changes, and what it leaves alone.</li>
+</ul>
+<div class="more">
+  <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
+</div>
+
+</article>
+</main>
+</div>
+
+<footer>
+  <p><a href="/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/zh/blog/2026-12-20-faster-game-downloads/" hreflang="zh" lang="zh">中文</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
+
+</body>
+</html>

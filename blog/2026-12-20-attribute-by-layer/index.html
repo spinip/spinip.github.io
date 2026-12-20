@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Attribute by layer, then move the traffic — SpinIP</title>
+<meta name="description" content="One rack, one dependency, the status page green: label each candidate that stopped tcp / tls / http and each layer points at a different next step — move now, or stop and read." />
+<link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-attribute-by-layer/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:url" content="https://spinip.github.io/blog/2026-12-20-attribute-by-layer/" />
+<meta property="og:title" content="Attribute by layer, then move the traffic — SpinIP" />
+<meta property="og:description" content="One rack, one dependency, the status page green: label each candidate that stopped tcp / tls / http and each layer points at a different next step — move now, or stop and read." />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Attribute by layer, then move the traffic — SpinIP" />
+<meta name="twitter:description" content="One rack, one dependency, the status page green: label each candidate that stopped tcp / tls / http and each layer points at a different next step — move now, or stop and read." />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-attribute-by-layer/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-attribute-by-layer/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/blog/2026-12-20-attribute-by-layer/#post",
+      "headline": "Attribute by layer, then move the traffic",
+      "description": "One rack, one dependency, the status page green: label each candidate that stopped tcp / tls / http and each layer points at a different next step — move now, or stop and read.",
+      "datePublished": "2026-12-20",
+      "inLanguage": "en",
+      "url": "https://spinip.github.io/blog/2026-12-20-attribute-by-layer/",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/blog/2026-12-20-attribute-by-layer/#post"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://spinip.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Attribute by layer, then move the traffic"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="top">
+  <button class="iconbtn" id="navtoggle" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/">SpinIP</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</div>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>Field guides</h3>
+    <a class="item" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average<span class="sub">multi-CDN steering, seen from one chair</span></a>
+    <a class="item" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography<span class="sub">routing, settlement, and the sibling range next door</span></a>
+    <a class="item" href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB<span class="sub">Starlink, hotspots, per-GB plans</span></a>
+    <a class="item current" href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic<span class="sub">one dependency, one rack, one answer</span></a>
+    <a class="item" href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads<span class="sub">launchers, CDNs, and the edge you were handed</span></a>
+    <h3>Design &amp; ship notes</h3>
+    <a class="item" href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine<span class="sub">design notes, on the record before the code</span></a>
+    <a class="item" href="/blog/2026-12-20-what-the-meters-said/">What the meters said<span class="sub">ship notes, settled against the design</span></a>
+    <a class="item" href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured<span class="sub">what a pin does and does not change</span></a>
+    <a class="item" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar<span class="sub">how the provider list was chosen</span></a>
+    <h3>Project</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">Install script</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
+<main>
+<article class="prose">
+  <h1>Attribute by layer, then move the traffic</h1>
+  <p class="meta">2026-12-20 · one dependency, one rack, one answer</p>
+<p>The situation every on-call knows: the third-party status page is green, the global monitors are green, and exactly one rack — or one office, or one CI pool — is waiting on exactly one dependency. One point of presence is having a rough hour. The CDN's own DNS will rotate that PoP out after its detection accumulates and the TTLs expire: minutes, at best. That choreography is right for the global average, and it runs on a different clock than you.</p>
+<p>What you need in that moment is not more speed. It is an attributed answer, in seconds: <em>which layer stopped, on whose side, and can traffic move now?</em></p>
+<h2 id="the-measurement">The measurement</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#79B8FF"> --yml</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">---</span></span>
+<span class="line"><span style="color:#85E89D">preset</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cdn.jsdelivr.net"</span></span>
+<span class="line"><span style="color:#85E89D">source</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"doh"</span></span>
+<span class="line"><span style="color:#85E89D">probed</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6</span></span>
+<span class="line"><span style="color:#85E89D">resolved</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6</span></span>
+<span class="line"><span style="color:#79B8FF">on</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"cloudflare"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"fastly"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">baseline</span><span style="color:#E1E4E8">: { </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"151.101.65.91"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1793.44</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0.00</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0.00</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">""</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#85E89D">cdn</span><span style="color:#E1E4E8">: [{ </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cloudflare"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">count</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8"> }, { </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"fastly"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">count</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8"> }]</span></span>
+<span class="line"><span style="color:#85E89D">failures</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"151.101.65.91"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">stage</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"tls"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">reason</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"handshake refused or timed out"</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#85E89D">rows</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.16.86.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">15.20</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">18.35</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6.94</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">301</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">cdn</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cloudflare"</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"151.101.1.69"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">16.01</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">19.02</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6.40</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">301</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">cdn</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"fastly"</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#6A737D">  # the DNS default sits in the failures block; its siblings on the same provider answer in 15 ms</span></span>
+<span class="line"></span></code></pre>
+<h2 id="reading-the-failures-block">Reading the failures block</h2>
+<p>Every candidate that stopped is listed with the layer that watched it stop, and a reason that layer can defend:</p>
+<table>
+<thead>
+<tr>
+<th>stage</th>
+<th>what it means</th>
+<th>next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tcp</code></td>
+<td>no answer in the connect window</td>
+<td>path or node — try another candidate</td>
+</tr>
+<tr>
+<td><code>tls</code> · certificate does not cover this SNI</td>
+<td>this edge serves other domains, not yours</td>
+<td>a configuration boundary — the domain's own pool decides whether another candidate still serves you</td>
+</tr>
+<tr>
+<td><code>tls</code> · handshake refused or timed out</td>
+<td>the edge or the path between declined</td>
+<td>look at which side: siblings answering fine point at the edge</td>
+</tr>
+<tr>
+<td><code>http</code></td>
+<td>handshake fine, the answer never produced a first byte</td>
+<td>edge answering slowly — try another candidate</td>
+</tr>
+</tbody>
+</table>
+<p>The layers imply different — sometimes opposite — next actions. One says <em>move now</em>, one says <em>stop and read, this is a boundary</em>, one says <em>look at the network between</em>. A single &quot;it timed out&quot; erases exactly the distinction you needed; the attribution keeps it. And when every candidate answers, the failures block is simply absent — that absence is itself the finding.</p>
+<p>Statuses ride on the healthy rows too: <code>301</code>, <code>403</code> and <code>530</code> each explain a throughput column that reads low. The status line was always in the response; it just gets printed now, so the number and its explanation travel together.</p>
+<h2 id="then-move-the-traffic">Then move the traffic</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">    # pin the measured winners, between SpinIP's markers</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">         # verify: one handshake per host while pins stay healthy</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">         # when the vendor's DNS catches up, return to it in one command</span></span>
+<span class="line"></span></code></pre>
+<p>The verbs keep their permissions honest: <code>test</code> and <code>check</code> are read-only and never elevate; <code>apply</code> is the only write, it touches only its own marker blocks, and <code>clean</code> removes only those. Your stay on the pinned winner lasts exactly as long as you want it to — the hot-switch is a detour around the TTL clock, not a rewrite of it.</p>
+<h2 id="the-ci-variant">The CI variant</h2>
+<p>A CI runner that pulls containers on every commit lives on the same clock as the on-call: it has a timeout, not several minutes. Two lines before the heavy pulls:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># .github/workflows/ci.yml — pin edges before the big downloads</span></span>
+<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">curl -fsSL https://spinip.github.io/install.sh | sh</span></span>
+<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span><span style="color:#6A737D">   # before npm install / docker pull</span></span>
+<span class="line"></span></code></pre>
+<p><code>apply</code> is idempotent and incremental: a runner whose pins still verify costs one handshake per provider and no hosts write. When steering changes, the next run re-measures and re-pins on its own.</p>
+<h2 id="what-you-get">What you get</h2>
+<ul>
+<li>One command whose output is an attributed table: baseline, survivors, and each candidate that stopped, with its layer.</li>
+<li>The &quot;us or them&quot; question answered by evidence, in seconds, while the status pages catch up.</li>
+<li>A reversible hot-switch, and a clean return to DNS when the world re-converges.</li>
+</ul>
+<h2 id="keep-reading">Keep reading</h2>
+<ul>
+<li><a href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a> — how the candidate pool gets assembled.</li>
+<li><a href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured</a> — the construction rule that keeps a pin safe.</li>
+</ul>
+<div class="more">
+  <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
+</div>
+
+</article>
+</main>
+</div>
+
+<footer>
+  <p><a href="/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/" hreflang="zh" lang="zh">中文</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
+
+</body>
+</html>

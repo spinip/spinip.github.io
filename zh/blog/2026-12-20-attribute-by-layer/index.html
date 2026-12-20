@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>先按层归因，再挪流量 — SpinIP</title>
+<meta name="description" content="一个机架、一个依赖、状态页全绿：给每个停住的候选标上 tcp / tls / http，每一层都指向不同的下一步——是马上换路，还是停下来读答案。" />
+<link rel="canonical" href="https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:url" content="https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/" />
+<meta property="og:title" content="先按层归因，再挪流量 — SpinIP" />
+<meta property="og:description" content="一个机架、一个依赖、状态页全绿：给每个停住的候选标上 tcp / tls / http，每一层都指向不同的下一步——是马上换路，还是停下来读答案。" />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="先按层归因，再挪流量 — SpinIP" />
+<meta name="twitter:description" content="一个机架、一个依赖、状态页全绿：给每个停住的候选标上 tcp / tls / http，每一层都指向不同的下一步——是马上换路，还是停下来读答案。" />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-attribute-by-layer/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-attribute-by-layer/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/#post",
+      "headline": "先按层归因，再挪流量",
+      "description": "一个机架、一个依赖、状态页全绿：给每个停住的候选标上 tcp / tls / http，每一层都指向不同的下一步——是马上换路，还是停下来读答案。",
+      "datePublished": "2026-12-20",
+      "inLanguage": "zh",
+      "url": "https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/#post"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://spinip.github.io/zh/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "先按层归因，再挪流量"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="top">
+  <button class="iconbtn" id="navtoggle" aria-label="展开或收起侧栏" title="展开或收起侧栏">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/zh/">SpinIP</a>
+  <nav>
+    <a href="/zh/">首页</a>
+    <a href="/zh/blog/">博客</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/blog/2026-12-20-attribute-by-layer/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+</div>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>场景指南</h3>
+    <a class="item" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值<span class="sub">多 CDN 调度，从本机看</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走<span class="sub">路由、结算，和隔壁那一段</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选<span class="sub">Starlink、热点、按 GB 计费</span></a>
+    <a class="item current" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量<span class="sub">一个依赖，一个机架，一个答案</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速<span class="sub">启动器、CDN，和分给你的那个边缘</span></a>
+    <h3>设计与结算</h3>
+    <a class="item" href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计（设计笔记）<span class="sub">设计笔记，写在代码之前</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么（结算笔记）<span class="sub">结算笔记，对着设计逐条结清</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西<span class="sub">钉住改变了什么、留下了什么</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线<span class="sub">厂商清单是怎么挑出来的</span></a>
+    <h3>项目</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">安装脚本</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
+<main>
+<article class="prose">
+  <h1>先按层归因，再挪流量</h1>
+  <p class="meta">2026-12-20 · 一个依赖，一个机架，一个答案</p>
+<p>每个值班的人都认识这种局面：第三方状态页是绿的，全球监控是绿的，而恰恰有一个机架——或一个办公室，或一个 CI 池——在等恰恰那一个依赖。某一个边缘节点这一小时状态不佳。CDN 自己的 DNS 要等它的检测累积、TTL 过期，才会把那个 PoP 摘出去：最好也要几分钟。那套流程对全球平均值是对的，但它跟你不是一个时钟。</p>
+<p>那一刻你要的不是更多速度，而是一个带归因的答案，几秒钟内给出：<em>哪一层停的，责任在哪一侧，流量现在能不能挪？</em></p>
+<h2 id="怎么测">怎么测</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#79B8FF"> --yml</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">---</span></span>
+<span class="line"><span style="color:#85E89D">preset</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cdn.jsdelivr.net"</span></span>
+<span class="line"><span style="color:#85E89D">source</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"doh"</span></span>
+<span class="line"><span style="color:#85E89D">probed</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6</span></span>
+<span class="line"><span style="color:#85E89D">resolved</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6</span></span>
+<span class="line"><span style="color:#79B8FF">on</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"cloudflare"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"fastly"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">baseline</span><span style="color:#E1E4E8">: { </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"151.101.65.91"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1793.44</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0.00</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0.00</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">""</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#85E89D">cdn</span><span style="color:#E1E4E8">: [{ </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cloudflare"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">count</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8"> }, { </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"fastly"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">count</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8"> }]</span></span>
+<span class="line"><span style="color:#85E89D">failures</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"151.101.65.91"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">stage</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"tls"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">reason</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"handshake refused or timed out"</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#85E89D">rows</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.16.86.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">15.20</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">18.35</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6.94</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">301</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">cdn</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cloudflare"</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"151.101.1.69"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">16.01</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">19.02</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6.40</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">301</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">cdn</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"fastly"</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#6A737D">  # 你的 DNS 默认答案在 failures 里；同厂商的兄弟候选 15 毫秒就有应答</span></span>
+<span class="line"></span></code></pre>
+<h2 id="读-failures-块">读 failures 块</h2>
+<p>每个停住的候选都带着&quot;看见它停下的那一层&quot;，以及那一层能站得住的理由：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>含义</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tcp</code></td>
+<td>连接窗口内没有应答</td>
+<td>路径或节点问题——换一个候选</td>
+</tr>
+<tr>
+<td><code>tls</code> · 证书不覆盖这个 SNI</td>
+<td>这个边缘服务别的域名，不服务你的</td>
+<td>边界在配置——由这个域名自己的候选池决定还有没有别的候选能用</td>
+</tr>
+<tr>
+<td><code>tls</code> · 握手被拒或超时</td>
+<td>边缘或中间的路径不接受</td>
+<td>看是哪一侧：兄弟候选都正常，问题就指向边缘</td>
+</tr>
+<tr>
+<td><code>http</code></td>
+<td>握手正常，答案始终没有首字节</td>
+<td>边缘应答很慢——换一个候选</td>
+</tr>
+</tbody>
+</table>
+<p>这些层指向的下一步各不相同，甚至相反。有的说<em>马上换路</em>，有的说<em>停下来读，这是边界</em>，有的说<em>看中间的网</em>。一句&quot;它超时了&quot;恰好抹掉你需要的那点区别；归因把它留住。而当所有候选都有应答时，failures 块直接不存在——这个&quot;没有&quot;本身就是答案。</p>
+<p>状态码也跟着健康行走：<code>301</code>、<code>403</code>、<code>530</code> 各自解释了某个读数偏低的吞吐列。状态行本来就在响应里；现在它被打印出来，于是数字和它的解释一起出现。</p>
+<h2 id="然后挪流量">然后挪流量</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">    # 钉住测出来的赢家，写在 SpinIP 的标记块之间</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">         # 验证：每个 host 一次握手，钉住期间一直有效</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">         # 等厂商的 DNS 追上来，一条命令交还回去</span></span>
+<span class="line"></span></code></pre>
+<p>这些动词的权限边界是诚实的：<code>test</code> 和 <code>check</code> 只读，从不提权；<code>apply</code> 是唯一的写动作，只动自己的标记块；<code>clean</code> 也只删自己的标记。你留在被钉住的赢家上多久，完全由你决定——这次热切换是绕开 TTL 那个钟，不是改写它。</p>
+<h2 id="ci-版本">CI 版本</h2>
+<p>每次提交都要拉镜像的 CI runner，和值班的人看着同一个钟：它有的是超时，不是几分钟。重度下载之前加两行：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># .github/workflows/ci.yml — 在大下载之前先钉边缘</span></span>
+<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">curl -fsSL https://spinip.github.io/install.sh | sh</span></span>
+<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span><span style="color:#6A737D">   # 在 npm install / docker pull 之前</span></span>
+<span class="line"></span></code></pre>
+<p><code>apply</code> 是幂等且增量的：钉住仍然健康的 runner，每个厂商只花一次握手，不写 hosts。调度变化时，下一次运行会自己重新测量并重新钉。</p>
+<h2 id="你拿到什么">你拿到什么</h2>
+<ul>
+<li>一条命令，输出是一张带归因的表：基线、活下来的候选，以及每个停住的候选和它停在哪一层。</li>
+<li>&quot;是我们还是他们&quot;这个问题有证据地回答，几秒钟内完成——而状态页还在慢慢追。</li>
+<li>一次可回退的热切换，以及世界重新收敛后一条命令交还给 DNS。</li>
+</ul>
+<h2 id="接着读">接着读</h2>
+<ul>
+<li><a href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值</a>——候选池是怎么凑齐的。</li>
+<li><a href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西</a>——让钉住安全的构造规则。</li>
+</ul>
+<div class="more">
+  <a href="https://spinip.github.io/zh/">试试 SpinIP —— 把最快的边缘 IP 钉进 /etc/hosts</a>
+</div>
+
+</article>
+</main>
+</div>
+
+<footer>
+  <p><a href="/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/blog/2026-12-20-attribute-by-layer/" hreflang="en" lang="en">English</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
+
+</body>
+</html>

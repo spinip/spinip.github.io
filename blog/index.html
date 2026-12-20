@@ -4,29 +4,30 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Blog — SpinIP</title>
-<meta name="description" content="Field notes from benchmarking CDN edges with SpinIP — the feeds, the probes, and the failures worth recording." />
-<link rel="canonical" href="https://spinip.github.io/blog/" />
+<meta name="description" content="Field guides for measuring CDN edges from one machine, plus the design and ship notes behind them." />
+<link rel="canonical" href="https://spinip.github.io/blog/index/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SpinIP" />
 <meta property="og:locale" content="en_US" />
-<meta property="og:url" content="https://spinip.github.io/blog/" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:url" content="https://spinip.github.io/blog/index/" />
 <meta property="og:title" content="Blog — SpinIP" />
-<meta property="og:description" content="Field notes from benchmarking CDN edges — the feeds, the probes, and the failures worth recording." />
+<meta property="og:description" content="Field guides for measuring CDN edges from one machine, plus the design and ship notes behind them." />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
 
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Blog — SpinIP" />
-<meta name="twitter:description" content="Field notes from benchmarking CDN edges — the feeds, the probes, and the failures worth recording." />
+<meta name="twitter:description" content="Field guides for measuring CDN edges from one machine, plus the design and ship notes behind them." />
 
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
 <link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
-<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/" />
-<link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/" />
-<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/index/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/index/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/index/" />
 
 <script type="application/ld+json">
 {
@@ -38,34 +39,71 @@
       "url": "https://spinip.github.io/blog/",
       "name": "SpinIP Blog",
       "inLanguage": "en",
-      "description": "Field notes from benchmarking CDN edges — the feeds, the probes, and the failures worth recording.",
-      "publisher": { "@id": "https://spinip.github.io/#app" },
+      "description": "Field guides for measuring CDN edges from one machine, plus the design and ship notes behind them.",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "headline": "Your speed is one path, not an average",
+          "description": "A CDN scheduler optimizes the average over millions of users; your machine sits on one path. See the domain's full candidate pool from your own chair, measure it, and pin the winner.",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-your-path-not-the-average/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Traffic follows billing, not geography",
+          "description": "The CDN has a datacenter in your city and your packets still cross an ocean. Routes follow pricing; scanning the provider's whole published space finds the locally-peered sibling range.",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-traffic-follows-billing/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Metered links: a full ranking for a few MB",
+          "description": "On Starlink and per-GB hotspots, a full edge ranking costs a constant few MB on the wire, whatever the link speed. Handshake and TTFB decide distance-class questions anyway.",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Attribute by layer, then move the traffic",
+          "description": "One rack, one dependency, the status page green: label each candidate that stopped tcp / tls / http and each layer points at a different next step — move now, or stop and read.",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-attribute-by-layer/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Faster game and model downloads",
+          "description": "Launchers and model hubs download from CDNs but never say which edge you got. Find the domain, race its edges with its own SNI, pin the winner, revert anytime.",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-faster-game-downloads/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Designing for one machine",
+          "description": "Design notes, on the record before the code: a metered measurement mode, a provider preference that never bends facts, and failure attribution by layer.",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/"
+        },
+        {
+          "@type": "BlogPosting",
           "headline": "What the meters said",
-          "description": "Ship notes for the blind-spot batch: --lite against real interface counters, --prefer against real DNS answers, and the read-after-close bug the testing surfaced.",
+          "description": "Ship notes after the code: --lite against real interface counters, --prefer against real DNS answers, statuses made visible — settled against the design post line by line.",
           "datePublished": "2026-12-20",
           "url": "https://spinip.github.io/blog/2026-12-20-what-the-meters-said/"
         },
         {
           "@type": "BlogPosting",
-          "headline": "Where schedulers go blind",
-          "description": "Four networks where multi-CDN steering picks the wrong edge for one machine, and the design of the SpinIP batch built for them: --lite, --prefer, failure attribution.",
-          "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/blog/2026-12-20-where-schedulers-go-blind/"
-        },
-        {
-          "@type": "BlogPosting",
           "headline": "Pin what you measured",
-          "description": "Why an /etc/hosts pin cannot break what DNS keeps safe, the one place it could, and the rules SpinIP follows so it never happens.",
+          "description": "Where the accessibility guarantee comes from, what a pin spends on it, and the construction rule that keeps the trade honest: the measured SNI is the pinned hostname.",
           "datePublished": "2026-12-20",
           "url": "https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/"
         },
         {
           "@type": "BlogPosting",
           "headline": "Eight CDNs, one admission bar",
-          "description": "How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and an honest ledger of everyone who failed them.",
+          "description": "How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and a ledger of how each provider met them.",
           "datePublished": "2026-12-20",
           "url": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/"
         }
@@ -75,99 +113,176 @@
 }
 </script>
 
-<style>
-  :root {
-    --ink: #101828;
-    --muted: #475467;
-    --line: #e4e7ec;
-    --accent: #16a34a;
-    --accent-dark: #15803d;
-    --maxw: 760px;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font: 16px/1.75 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: var(--ink);
-    background: #fff;
-  }
-  a { color: var(--accent-dark); }
-  .top {
-    background: #0b1220;
-    color: #fff;
-    padding: 16px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .top a { color: #94a3b8; font-size: 14px; text-decoration: none; }
-  .top a:hover { color: #fff; }
-  .top .brand { color: #fff; font-weight: 600; font-size: 15px; }
-  .top .switch {
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 6px;
-    padding: 4px 12px;
-  }
-  .top .switch:hover { border-color: rgba(255, 255, 255, 0.4); }
-  main { max-width: var(--maxw); margin: 0 auto; padding: 56px 24px 24px; }
-  h1 { font-size: 34px; line-height: 1.25; letter-spacing: -0.4px; margin: 0 0 12px; }
-  .lede { font-size: 19px; color: var(--muted); margin: 0 0 36px; }
-  .post { padding: 22px 20px; border-radius: 10px; background: #f8fafc; margin: 0 0 14px; }
-  .post h2 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.2px; }
-  .post h2 a { text-decoration: none; }
-  .post h2 a:hover { text-decoration: underline; }
-  .post p { margin: 0; color: var(--muted); font-size: 15px; }
-  .post .date { color: var(--muted); font-size: 14px; }
-  footer {
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 14px;
-    text-align: center;
-    padding: 28px 24px 40px;
-    margin-top: 40px;
-  }
-</style>
+<link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 
 <div class="top">
-  <a class="brand" href="https://spinip.github.io/">SpinIP</a>
-  <a class="switch" href="/zh/blog/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+  <button class="iconbtn" id="navtoggle" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/">SpinIP</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/zh/blog/index/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
 </div>
 
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>Field guides</h3>
+    <a class="item" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average<span class="sub">multi-CDN steering, seen from one chair</span></a>
+    <a class="item" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography<span class="sub">routing, settlement, and the sibling range next door</span></a>
+    <a class="item" href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB<span class="sub">Starlink, hotspots, per-GB plans</span></a>
+    <a class="item" href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic<span class="sub">one dependency, one rack, one answer</span></a>
+    <a class="item" href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads<span class="sub">launchers, CDNs, and the edge you were handed</span></a>
+    <h3>Design &amp; ship notes</h3>
+    <a class="item" href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine<span class="sub">design notes, on the record before the code</span></a>
+    <a class="item" href="/blog/2026-12-20-what-the-meters-said/">What the meters said<span class="sub">ship notes, settled against the design</span></a>
+    <a class="item" href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured<span class="sub">what a pin does and does not change</span></a>
+    <a class="item" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar<span class="sub">how the provider list was chosen</span></a>
+    <h3>Project</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">Install script</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
 <main>
+<article class="prose">
   <h1>Blog</h1>
-  <p class="lede">Field notes from benchmarking CDN edges — the feeds, the probes, and the failures worth recording.</p>
-
-  <div class="post">
-    <h2><a href="/blog/2026-12-20-what-the-meters-said/">What the meters said</a></h2>
-    <p class="date">2026-12-20</p>
-    <p>The blind-spot batch, settled: <code>--lite</code> measured against real interface counters (a constant ceiling, whatever the link speed), <code>--prefer</code> against real DNS answers, 301s that stop being invisible — and the read-after-close bug the stress tests surfaced.</p>
-  </div>
-
-  <div class="post">
-    <h2><a href="/blog/2026-12-20-where-schedulers-go-blind/">Where schedulers go blind</a></h2>
-    <p class="date">2026-12-20</p>
-    <p>Four networks where multi-CDN steering picks the wrong edge for one machine — blind spots and lag, settlement detours, metered links, single-PoP failures — and the design, on the record before the code, of the batch built for them: <code>--lite</code>, <code>--prefer</code>, failure attribution.</p>
-  </div>
-
-  <div class="post">
-    <h2><a href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured</a></h2>
-    <p class="date">2026-12-20</p>
-    <p>Why an /etc/hosts pin cannot break what DNS keeps safe — the guarantee comes from not pinning; a pin trades it for measured speed. The construction rule (measured SNI == pinned hostname), the two promise tiers, and the design for pinning your own domain.</p>
-  </div>
-
-  <div class="post">
-    <h2><a href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar</a></h2>
-    <p class="date">2026-12-20</p>
-    <p>How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and an honest ledger of everyone who failed them — including the www trap at CacheFly and the probe-host hunt across Azure Front Door.</p>
-  </div>
+  <p class="meta">9 posts · Speed-pin the fastest edge IPs to your /etc/hosts.</p>
+  <p class="groupname">Field guides</p>
+  <ul class="postlist">
+    <li>
+      <div class="post">
+        <h2><a href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a></h2>
+        <p class="sub">multi-CDN steering, seen from one chair</p>
+        <p>A CDN scheduler optimizes the average over millions of users; your machine sits on one path. See the domain's full candidate pool from your own chair, measure it, and pin the winner.</p>
+      </div>
+    </li>
+    <li>
+      <div class="post">
+        <h2><a href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography</a></h2>
+        <p class="sub">routing, settlement, and the sibling range next door</p>
+        <p>The CDN has a datacenter in your city and your packets still cross an ocean. Routes follow pricing; scanning the provider's whole published space finds the locally-peered sibling range.</p>
+      </div>
+    </li>
+    <li>
+      <div class="post">
+        <h2><a href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB</a></h2>
+        <p class="sub">Starlink, hotspots, per-GB plans</p>
+        <p>On Starlink and per-GB hotspots, a full edge ranking costs a constant few MB on the wire, whatever the link speed. Handshake and TTFB decide distance-class questions anyway.</p>
+      </div>
+    </li>
+    <li>
+      <div class="post">
+        <h2><a href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic</a></h2>
+        <p class="sub">one dependency, one rack, one answer</p>
+        <p>One rack, one dependency, the status page green: label each candidate that stopped tcp / tls / http and each layer points at a different next step — move now, or stop and read.</p>
+      </div>
+    </li>
+    <li>
+      <div class="post">
+        <h2><a href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads</a></h2>
+        <p class="sub">launchers, CDNs, and the edge you were handed</p>
+        <p>Launchers and model hubs download from CDNs but never say which edge you got. Find the domain, race its edges with its own SNI, pin the winner, revert anytime.</p>
+      </div>
+    </li>
+  </ul>
+  <p class="groupname">Design &amp; ship notes</p>
+  <ul class="postlist">
+    <li>
+      <div class="post">
+        <h2><a href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine</a></h2>
+        <p class="sub">design notes, on the record before the code</p>
+        <p>Design notes, on the record before the code: a metered measurement mode, a provider preference that never bends facts, and failure attribution by layer.</p>
+      </div>
+    </li>
+    <li>
+      <div class="post">
+        <h2><a href="/blog/2026-12-20-what-the-meters-said/">What the meters said</a></h2>
+        <p class="sub">ship notes, settled against the design</p>
+        <p>Ship notes after the code: --lite against real interface counters, --prefer against real DNS answers, statuses made visible — settled against the design post line by line.</p>
+      </div>
+    </li>
+    <li>
+      <div class="post">
+        <h2><a href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured</a></h2>
+        <p class="sub">what a pin does and does not change</p>
+        <p>Where the accessibility guarantee comes from, what a pin spends on it, and the construction rule that keeps the trade honest: the measured SNI is the pinned hostname.</p>
+      </div>
+    </li>
+    <li>
+      <div class="post">
+        <h2><a href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar</a></h2>
+        <p class="sub">how the provider list was chosen</p>
+        <p>How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and a ledger of how each provider met them.</p>
+      </div>
+    </li>
+  </ul>
+</article>
 </main>
+</div>
 
 <footer>
-  <p><a href="https://spinip.github.io/">SpinIP</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="/zh/blog/" hreflang="zh" lang="zh">中文</a></p>
+  <p><a href="/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/zh/blog/index/" hreflang="zh" lang="zh">中文</a></p>
 </footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
 
 </body>
 </html>

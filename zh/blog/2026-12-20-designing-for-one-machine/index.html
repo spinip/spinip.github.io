@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>为单机设计（设计笔记） — SpinIP</title>
+<meta name="description" content="写在代码之前的设计笔记：一个计量测量模式、一个永不弯折事实的厂商偏好、按层的失败归因。" />
+<link rel="canonical" href="https://spinip.github.io/zh/blog/2026-12-20-designing-for-one-machine/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:url" content="https://spinip.github.io/zh/blog/2026-12-20-designing-for-one-machine/" />
+<meta property="og:title" content="为单机设计（设计笔记） — SpinIP" />
+<meta property="og:description" content="写在代码之前的设计笔记：一个计量测量模式、一个永不弯折事实的厂商偏好、按层的失败归因。" />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="为单机设计（设计笔记） — SpinIP" />
+<meta name="twitter:description" content="写在代码之前的设计笔记：一个计量测量模式、一个永不弯折事实的厂商偏好、按层的失败归因。" />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-20-designing-for-one-machine/" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/zh/blog/2026-12-20-designing-for-one-machine/#post",
+      "headline": "为单机设计（设计笔记）",
+      "description": "写在代码之前的设计笔记：一个计量测量模式、一个永不弯折事实的厂商偏好、按层的失败归因。",
+      "datePublished": "2026-12-20",
+      "inLanguage": "zh",
+      "url": "https://spinip.github.io/zh/blog/2026-12-20-designing-for-one-machine/",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/zh/blog/2026-12-20-designing-for-one-machine/#post"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://spinip.github.io/zh/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "为单机设计（设计笔记）"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="top">
+  <button class="iconbtn" id="navtoggle" aria-label="展开或收起侧栏" title="展开或收起侧栏">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/zh/">SpinIP</a>
+  <nav>
+    <a href="/zh/">首页</a>
+    <a href="/zh/blog/">博客</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+</div>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>场景指南</h3>
+    <a class="item" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值<span class="sub">多 CDN 调度，从本机看</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走<span class="sub">路由、结算，和隔壁那一段</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选<span class="sub">Starlink、热点、按 GB 计费</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量<span class="sub">一个依赖，一个机架，一个答案</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速<span class="sub">启动器、CDN，和分给你的那个边缘</span></a>
+    <h3>设计与结算</h3>
+    <a class="item current" href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计（设计笔记）<span class="sub">设计笔记，写在代码之前</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么（结算笔记）<span class="sub">结算笔记，对着设计逐条结清</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西<span class="sub">钉住改变了什么、留下了什么</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线<span class="sub">厂商清单是怎么挑出来的</span></a>
+    <h3>项目</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">安装脚本</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
+<main>
+<article class="prose">
+  <h1>为单机设计（设计笔记）</h1>
+  <p class="meta">2026-12-20 · 设计笔记，写在代码之前</p>
+<p>每一个 CDN 调度器——GSLB、智能 DNS、流量调度，厂商爱叫什么就叫什么——优化的都是一个<em>平均值</em>。健康探针架在互联主干节点上；决策汇总了几千个用户；摘除要等 DNS TTL。你的机器经历的不是平均值，而是一条具体的路径：一家 ISP、一段最后一公里、一张 BGP 表。</p>
+<p>四种常见的网络正落在这两者之间，这一批功能就是为它们设计的。场景各有自己的指南，故事与测量都在那里：</p>
+<ol>
+<li><a href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值</a>——多 CDN 调度，从本机看。</li>
+<li><a href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走</a>——结算绕路，和本地互联的兄弟网段。</li>
+<li><a href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选</a>——Starlink、热点，和一个恒定的天花板。</li>
+<li><a href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量</a>——一个状态不佳的 PoP，和几秒钟的定界。</li>
+</ol>
+<p>以下是台账：先提交的推理，好让实现可以被逐条核对。<a href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么</a>负责把这笔账结清。</p>
+<h2 id="设计决策上账">设计决策，上账</h2>
+<ol>
+<li>
+<p><strong><code>--lite</code> 是一种测量模式，不是行为上的一个开关。</strong> 同样的漏斗、同样的排名键、同样的动词；只有下载窗口变了。一条代码路径保持对自己测到了什么诚实，而不是变成两个互相不一致的产品。</p>
+</li>
+<li>
+<p><strong><code>--prefer &lt;provider&gt;</code> 在漏斗<em>之前</em>过滤候选，而不是在结果之后重排。</strong> 偏好决定谁进比赛，测量仍然决定谁赢。如果偏好那一家在今天的 DNS 应答里没有候选，SpinIP 会退回把所有人都排一遍，并在 note 里说明——解析器只给了它有的。而&quot;谁服务这个域名&quot;这个答案（<code>on:</code>）仍然在完整候选池上算：关于域名的事实不能向你的偏好弯腰。<code>--prefer</code> 只适用于域名测试；和具名预设一起用时在解析阶段就拒绝（预设本身<em>就是</em>一个厂商）。</p>
+</li>
+<li>
+<p><strong>归因只报层，不猜。</strong> 每个失败都标上观察到它的那一层，以及那一层能站得住的理由——TCP 无应答、TLS 被拒、证书不匹配、HTTP 有握手没首字节。上游的沉默不会被下游凭空演化成结论。</p>
+</li>
+<li>
+<p><strong>单位跟着账单走。</strong> 关于流量的承诺写线上字节——按量付费用户付款的单位——而不是载荷算术。帮助文本写&quot;线上几 MB&quot;，因为网卡计数器量到的就是它。</p>
+</li>
+<li>
+<p><strong>状态码跟着每一行走。</strong> 状态行在读 header 时本来就已经解析出来了；现在把它打印出来，于是读数偏低的吞吐列自带解释。</p>
+</li>
+<li>
+<p><strong>这一批刻意不做的事</strong>，各自有理由：BGP 网段均匀采样（研究性质，可测但不赶）；按操作系统自动识别计量连接（要按 OS 分平台做，一个 flag 就够诚实了）；出口 IP 变化触发重扫（服务模式的事）；策展的下载域名预设（每个域名都要先单独验证 CDN 归属与可切换性——没验证过的预设是带我们名字的空头承诺）。</p>
+</li>
+</ol>
+<h2 id="faq">FAQ</h2>
+<p><strong><code>--lite</code> 会改变谁赢吗？</strong>
+在吞吐排序上可能会，差别不大——64 KiB 的突发速率比两秒窗口噪声大。握手与首字节的排序不受影响，而漂移类问题（这个模式存在的理由）恰恰由那两列决定。lite 与完整测量从不共用缓存条目，所以切换模式不会悄悄改写历史。</p>
+<p><strong><code>--prefer</code> 会把我钉到更慢的厂商吗？</strong>
+它确实能把比赛限制在一个会输的厂商上——偏好就是这个意思。但它藏不住这件事：DNS 默认基线照样测，结论行照样比较，而如果偏好的厂商一个候选都没有，这次运行会退回完整候选池并说明原因。</p>
+<p><strong>为什么报失败的层，而不是多试几次？</strong>
+因为失败本身就是信息。TCP 无应答的候选和 SNI 被拒的边缘，指向相反的下一步——一个是路由问题，一个是配置边界。重试把它们抹平；归因把决定权交回能做决定的人手里。</p>
+<p><strong>什么时候值得花那两秒窗口的字节？</strong>
+当你要钉而且吞吐正是重点时——非计量链路上准备 <code>apply</code>，或者一次性的深度测量。计量链路上的日常漂移检查，正是 <code>--lite</code> 的用武之地。</p>
+<h2 id="接着读">接着读</h2>
+<ul>
+<li><a href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么</a>——同样的决策，对着真实计数器结账。</li>
+<li><a href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西</a>——写入动作周围的安全模型。</li>
+</ul>
+<div class="more">
+  <a href="https://spinip.github.io/zh/">试试 SpinIP —— 把最快的边缘 IP 钉进 /etc/hosts</a>
+</div>
+
+</article>
+</main>
+</div>
+
+<footer>
+  <p><a href="/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/" hreflang="en" lang="en">English</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
+
+</body>
+</html>

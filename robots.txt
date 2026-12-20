@@ -1,4 +1,8 @@
 User-agent: *
-Allow: /
+Disallow: /content/
+Disallow: /src/
+Disallow: /scripts/
+Allow: /llms.txt
+Allow: /install.sh
 
 Sitemap: https://spinip.github.io/sitemap.xml

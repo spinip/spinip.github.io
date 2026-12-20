@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>计量网络：几 MB 排完全部候选 — SpinIP</title>
+<meta name="description" content="在 Starlink 和按 GB 计费的热点上，一次完整的边缘排名只花常量级几 MB 线上流量，与链路速度无关。而距离类的问题本来就该由握手和首字节决定。" />
+<link rel="canonical" href="https://spinip.github.io/zh/blog/2026-12-20-metered-links-few-mb/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:url" content="https://spinip.github.io/zh/blog/2026-12-20-metered-links-few-mb/" />
+<meta property="og:title" content="计量网络：几 MB 排完全部候选 — SpinIP" />
+<meta property="og:description" content="在 Starlink 和按 GB 计费的热点上，一次完整的边缘排名只花常量级几 MB 线上流量，与链路速度无关。而距离类的问题本来就该由握手和首字节决定。" />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="计量网络：几 MB 排完全部候选 — SpinIP" />
+<meta name="twitter:description" content="在 Starlink 和按 GB 计费的热点上，一次完整的边缘排名只花常量级几 MB 线上流量，与链路速度无关。而距离类的问题本来就该由握手和首字节决定。" />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-20-metered-links-few-mb/" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/zh/blog/2026-12-20-metered-links-few-mb/#post",
+      "headline": "计量网络：几 MB 排完全部候选",
+      "description": "在 Starlink 和按 GB 计费的热点上，一次完整的边缘排名只花常量级几 MB 线上流量，与链路速度无关。而距离类的问题本来就该由握手和首字节决定。",
+      "datePublished": "2026-12-20",
+      "inLanguage": "zh",
+      "url": "https://spinip.github.io/zh/blog/2026-12-20-metered-links-few-mb/",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/zh/blog/2026-12-20-metered-links-few-mb/#post"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://spinip.github.io/zh/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "计量网络：几 MB 排完全部候选"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="top">
+  <button class="iconbtn" id="navtoggle" aria-label="展开或收起侧栏" title="展开或收起侧栏">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/zh/">SpinIP</a>
+  <nav>
+    <a href="/zh/">首页</a>
+    <a href="/zh/blog/">博客</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+</div>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>场景指南</h3>
+    <a class="item" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值<span class="sub">多 CDN 调度，从本机看</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走<span class="sub">路由、结算，和隔壁那一段</span></a>
+    <a class="item current" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选<span class="sub">Starlink、热点、按 GB 计费</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量<span class="sub">一个依赖，一个机架，一个答案</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速<span class="sub">启动器、CDN，和分给你的那个边缘</span></a>
+    <h3>设计与结算</h3>
+    <a class="item" href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计（设计笔记）<span class="sub">设计笔记，写在代码之前</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么（结算笔记）<span class="sub">结算笔记，对着设计逐条结清</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西<span class="sub">钉住改变了什么、留下了什么</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线<span class="sub">厂商清单是怎么挑出来的</span></a>
+    <h3>项目</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">安装脚本</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
+<main>
+<article class="prose">
+  <h1>计量网络：几 MB 排完全部候选</h1>
+  <p class="meta">2026-12-20 · Starlink、热点、按 GB 计费</p>
+<p>在计量网络上——世界上很多地方的 Starlink、手机热点、按 GB 计费的蜂窝套餐——&quot;哪个边缘最快&quot;这个问题自带预算。SpinIP 默认的吞吐阶段是按非计量链路设计的：每个入围者满速下载两秒，一个真的快的候选在这两秒里能搬几十 MB。十几个候选里出几个快的，一次扫描就能过百 MB。这对它的常规用户是对的默认值，对你则是贵的。</p>
+<p>解法不是少测，而是看清楚计量场景真正需要什么。</p>
+<h2 id="漂移到底改变了什么">漂移到底改变了什么</h2>
+<p>卫星地面站漂移不缩带宽——它加<strong>距离</strong>。40 毫秒的握手，在流量落到另一个大洲的地面站时变成 250 毫秒。距离在 TLS 握手延迟和首字节时间上清清楚楚地显形。那两秒下载是为了排吞吐，而漂移检查要的不是吞吐。留下做决定的那几列，把花钱的那一列封顶。</p>
+<h2 id="--lite一种测量模式"><code>--lite</code>：一种测量模式</h2>
+<ul>
+<li><strong>每次下载都封顶在头 64 KiB</strong>，用真的 <code>Range: bytes=0-65535</code> 请求头，到达上限即刻收手。每个候选最坏情况：64 KiB。</li>
+<li><strong>DNS 基线用同样的封顶测。</strong> 结论的双方待遇一致——拿 64 KiB 的突发去比两秒窗口，不叫比较。</li>
+<li><strong>lite 结果有自己的 <code>@lite</code> 缓存命名空间。</strong> 突发速率和持续速率是同一个边缘的两种诚实测量；它们不互相覆盖，两种模式下的排名都保持物理意义。</li>
+<li><strong>吞吐仍然保留，但标着它的窗口。</strong> 64 KiB 除以它花的时间，是一个真实的突发速率——比两秒窗口噪声大，文档也这么写。排名主要仍按握手和首字节，这正是漂移场景需要的。</li>
+</ul>
+<h2 id="怎么测">怎么测</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#79B8FF"> --lite</span><span style="color:#79B8FF"> --force</span><span style="color:#79B8FF"> --yml</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">---</span></span>
+<span class="line"><span style="color:#85E89D">preset</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cloudflare"</span></span>
+<span class="line"><span style="color:#85E89D">source</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"scan"</span></span>
+<span class="line"><span style="color:#85E89D">probed</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">15</span></span>
+<span class="line"><span style="color:#85E89D">resolved</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">15</span></span>
+<span class="line"><span style="color:#85E89D">baseline</span><span style="color:#E1E4E8">: { </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.17.9.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">244.10</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">249.87</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1.02</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"MIA"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#85E89D">rows</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.16.86.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">12.55</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">15.30</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6.11</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.16.85.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">13.10</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">16.02</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">5.87</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#6A737D">  # 这里的 mbps 是头 64 KiB 的突发速率；漂移的结论在 tls_ms/ttfb_ms 里</span></span>
+<span class="line"></span></code></pre>
+<h2 id="计量表说了什么">计量表说了什么</h2>
+<p>我们对着真实网卡计数器跑了这次测量，因为按量付费的用户付的是线上字节，不是载荷算术：</p>
+<ul>
+<li>一次完整的 lite 扫描实测<strong>下行 2.8 MB + 上行 0.7 MB 线上流量</strong>——TCP/IP 头部、TLS 记录、ACK 与重传全都在里面。</li>
+<li>同一分钟的完整扫描搬了 3.5 MB 下行——多不了多少，<em>因为那会儿本地边缘一般</em>。这个对比其实偏袒了完整模式：它的花费没有上限（两三个 20 MB/s 的候选就能把扫描推到 100–300 MB），而 lite 的花费是一个不随链路速度移动的天花板。</li>
+<li>所以文档承诺的是&quot;线上几 MB&quot;——你的账单用的单位，价格不随你的管子变。</li>
+</ul>
+<h2 id="漂移的例行做法">漂移的例行做法</h2>
+<p>距离漂移是周期性的事，所以检查应该便宜到可以反复跑。当握手感觉很远——或者你的出口变了（分流 VPN 带走了一部分路由，GeoDNS 的应答把你挪了位）——就从真正重要的那台机器上重跑一次 lite 扫描，赢家变了就重新钉：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#79B8FF"> --lite</span><span style="color:#6A737D">   # 缓存里的赢家瞬时回放；--force 重新扫</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">                # 只重钉发生变化的部分</span></span>
+<span class="line"></span></code></pre>
+<p><code>apply</code> 是增量的：一个仍然健康的赢家只要一次握手，不写 hosts。</p>
+<h2 id="能拿-lite-的排名去钉吗">能拿 lite 的排名去钉吗</h2>
+<p>对漂移类的决策——这个模式存在的理由——可以：握手和首字节决定这类问题，它们不受封顶影响。如果你钉 IP 专门为了在非计量链路上把持续下载速度拉到最高，那就为那个决定跑完整窗口；两个缓存分开存放，所以切换模式不会改写历史。</p>
+<h2 id="你拿到什么">你拿到什么</h2>
+<ul>
+<li>完整候选排名，代价恒定——几 MB，与管子无关。</li>
+<li>决定距离类问题的那几列，完完整整的测量精度。</li>
+<li>一个便宜到可以在卫星（或出口）一动就重跑的检查。</li>
+</ul>
+<h2 id="接着读">接着读</h2>
+<ul>
+<li><a href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值</a>——任何一次排名背后的多 CDN 视图。</li>
+<li><a href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么</a>——带完整测量台账的结算笔记。</li>
+</ul>
+<div class="more">
+  <a href="https://spinip.github.io/zh/">试试 SpinIP —— 把最快的边缘 IP 钉进 /etc/hosts</a>
+</div>
+
+</article>
+</main>
+</div>
+
+<footer>
+  <p><a href="/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/" hreflang="en" lang="en">English</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
+
+</body>
+</html>

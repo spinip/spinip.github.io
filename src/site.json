@@ -1,0 +1,40 @@
+{
+  "name": "SpinIP",
+  "tagline": "Speed-pin the fastest edge IPs to your /etc/hosts.",
+  "site": "https://spinip.github.io",
+  "repo": "https://github.com/spinip/spinip",
+  "groups": [
+    { "id": "guides", "en": "Field guides", "zh": "场景指南" },
+    { "id": "notes", "en": "Design & ship notes", "zh": "设计与结算" }
+  ],
+  "nav": {
+    "en": [
+      { "label": "Home", "href": "/" },
+      { "label": "Blog", "href": "/blog/" }
+    ],
+    "zh": [
+      { "label": "首页", "href": "/zh/" },
+      { "label": "博客", "href": "/zh/blog/" }
+    ]
+  },
+  "project": {
+    "en": [
+      { "label": "GitHub", "href": "https://github.com/spinip/spinip" },
+      { "label": "Releases", "href": "https://github.com/spinip/spinip/releases" },
+      { "label": "Install script", "href": "/install.sh" }
+    ],
+    "zh": [
+      { "label": "GitHub", "href": "https://github.com/spinip/spinip" },
+      { "label": "Releases", "href": "https://github.com/spinip/spinip/releases" },
+      { "label": "安装脚本", "href": "/install.sh" }
+    ]
+  },
+  "switch": {
+    "en": { "label": "中文", "hreflang": "zh", "aria": "切换到中文" },
+    "zh": { "label": "English", "hreflang": "en", "aria": "Switch to English" }
+  },
+  "ad": {
+    "enabled": false,
+    "slot": "carbon"
+  }
+}

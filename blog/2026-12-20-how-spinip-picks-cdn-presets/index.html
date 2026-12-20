@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Eight CDNs, one admission bar — SpinIP Blog</title>
-<meta name="description" content="How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and an honest ledger of everyone who failed them — including Akamai, Google and EdgeOne." />
+<title>Eight CDNs, one admission bar — SpinIP</title>
+<meta name="description" content="How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and a ledger of how each provider met them." />
 <link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
@@ -12,21 +12,21 @@
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="SpinIP" />
 <meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
 <meta property="og:url" content="https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/" />
-<meta property="og:title" content="Eight CDNs, one admission bar — SpinIP Blog" />
-<meta property="og:description" content="How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and an honest ledger of everyone who failed them." />
+<meta property="og:title" content="Eight CDNs, one admission bar — SpinIP" />
+<meta property="og:description" content="How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and a ledger of how each provider met them." />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
-<meta property="article:published_time" content="2026-12-20T00:00:00+00:00" />
 
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Eight CDNs, one admission bar — SpinIP Blog" />
-<meta name="twitter:description" content="How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and an honest ledger of everyone who failed them." />
+<meta name="twitter:title" content="Eight CDNs, one admission bar — SpinIP" />
+<meta name="twitter:description" content="How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and a ledger of how each provider met them." />
 
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
 <link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
 <link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/" />
-<link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/" />
 <link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/" />
 
 <script type="application/ld+json">
@@ -37,186 +37,263 @@
       "@type": "BlogPosting",
       "@id": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/#post",
       "headline": "Eight CDNs, one admission bar",
-      "description": "How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and an honest ledger of everyone who failed them.",
+      "description": "How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and a ledger of how each provider met them.",
       "datePublished": "2026-12-20",
       "inLanguage": "en",
       "url": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/",
-      "publisher": { "@id": "https://spinip.github.io/#app" },
-      "mainEntityOfPage": { "@id": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/#post" }
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/#post"
+      }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "SpinIP", "item": "https://spinip.github.io/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://spinip.github.io/blog/" },
-        { "@type": "ListItem", "position": 3, "name": "Eight CDNs, one admission bar" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://spinip.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Eight CDNs, one admission bar"
+        }
       ]
     }
   ]
 }
 </script>
 
-<style>
-  :root {
-    --ink: #101828;
-    --muted: #475467;
-    --line: #e4e7ec;
-    --accent: #16a34a;
-    --accent-dark: #15803d;
-    --code-bg: #0b1220;
-    --code-ink: #d1fae5;
-    --maxw: 760px;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font: 16px/1.75 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: var(--ink);
-    background: #fff;
-  }
-  a { color: var(--accent-dark); }
-  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  .top {
-    background: #0b1220;
-    color: #fff;
-    padding: 16px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .top a { color: #94a3b8; font-size: 14px; text-decoration: none; }
-  .top a:hover { color: #fff; }
-  .top .brand { color: #fff; font-weight: 600; font-size: 15px; }
-  .top .switch {
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 6px;
-    padding: 4px 12px;
-  }
-  .top .switch:hover { border-color: rgba(255, 255, 255, 0.4); }
-  main { max-width: var(--maxw); margin: 0 auto; padding: 48px 24px 24px; }
-  .meta { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
-  h1 { font-size: 32px; line-height: 1.25; letter-spacing: -0.4px; margin: 0 0 12px; }
-  .lede { font-size: 19px; color: var(--muted); margin: 0 0 8px; }
-  article h2 { font-size: 23px; margin: 40px 0 14px; letter-spacing: -0.3px; }
-  article h3 { font-size: 18px; margin: 30px 0 10px; }
-  article p { margin: 0 0 16px; }
-  article li { margin: 0 0 8px; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 20px; }
-  th, td { text-align: left; padding: 10px 12px; vertical-align: top; }
-  tbody tr:nth-child(odd) { background: #f8fafc; }
-  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
-  pre {
-    background: var(--code-bg);
-    color: var(--code-ink);
-    border-radius: 10px;
-    padding: 18px 20px;
-    overflow-x: auto;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-  pre .c { color: #64748b; }
-  .note { color: var(--muted); font-size: 15px; }
-  .more { margin: 40px 0 0; }
-  .more a {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    text-decoration: none;
-    border-radius: 8px;
-    padding: 10px 20px;
-    font-size: 15px;
-  }
-  .more a:hover { background: var(--accent-dark); }
-  footer {
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 14px;
-    text-align: center;
-    padding: 28px 24px 40px;
-    margin-top: 24px;
-  }
-</style>
+<link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 
 <div class="top">
-  <a class="brand" href="https://spinip.github.io/">SpinIP</a>
-  <a class="switch" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+  <button class="iconbtn" id="navtoggle" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/">SpinIP</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
 </div>
 
-<main>
-<article>
-  <h1>Eight CDNs, one admission bar</h1>
-  <p class="lede">How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and an honest ledger of everyone who failed them.</p>
-  <p class="meta">2026-12-20 · 8 min read</p>
-
-  <h2>Why only official feeds</h2>
-  <p>SpinIP writes its winners into <code>/etc/hosts</code>. Whatever pool it scans, you are redirecting real traffic onto it — so the candidate list has to come from the provider itself, never from a third-party aggregator repo. Aggregators drift: ranges go stale, corrections lag for weeks, nobody is accountable. A provider's own published feed is the only source with a maintenance promise behind it.</p>
-  <p>That shrinks the world fast. Most CDNs never publish their edge ranges at all. And of the ones that do, not every feed is usable.</p>
-
-  <h2>The bar</h2>
-  <p>A provider becomes a preset only when its feed clears four checks:</p>
-  <ol>
-    <li><strong>Official.</strong> Published on the provider's own domain, as the provider's own artifact.</li>
-    <li><strong>Unauthenticated.</strong> No login, no API key. A tool that re-verifies every six hours, unattended, cannot hold credentials.</li>
-    <li><strong>Machine-readable.</strong> JSON or plain CIDR lines — a parser consumes it, no HTML scraping.</li>
-    <li><strong>Verified against reality.</strong> The list is diffed against what the network actually serves, and there must be a <em>probe host</em>: a hostname whose DNS answer lands inside the published ranges and whose TLS certificate answers on those very edges. The benchmark needs an SNI to handshake with; without a verified host the numbers are fiction.</li>
-  </ol>
-
-  <h2>The eight that cleared it</h2>
-  <table>
-    <thead><tr><th>Preset</th><th>Feed</th><th>Shape</th></tr></thead>
-    <tbody>
-      <tr><td>cloudflare</td><td><code>www.cloudflare.com/ips-v4</code></td><td>15 ranges</td></tr>
-      <tr><td>fastly</td><td><code>api.fastly.com/public-ip-list</code></td><td>21 ranges</td></tr>
-      <tr><td>cloudfront</td><td><code>ip-ranges.amazonaws.com/ip-ranges.json</code> (CLOUDFRONT section)</td><td>300+ prefixes</td></tr>
-      <tr><td>bunny</td><td><code>bunnycdn.com/api/system/edgeserverlist</code></td><td>~600 single IPs</td></tr>
-      <tr><td>gcore</td><td><code>api.gcore.com/cdn/public-ip-list</code></td><td>~1000 single IPs</td></tr>
-      <tr><td>imperva</td><td><code>my.imperva.com/api/integration/v1/ips</code></td><td>11 ranges</td></tr>
-      <tr><td>cachefly</td><td><code>cachefly.cachefly.net/ips/cdn.txt</code></td><td>10 ranges</td></tr>
-      <tr><td>frontdoor</td><td>AzureFrontDoor.Frontend service tag (ServiceTags_Public JSON)</td><td>126 prefixes, weekly</td></tr>
-    </tbody>
-  </table>
-  <p class="note">The first five joined earlier. The last three joined this week, and each admission story is worth telling.</p>
-
-  <h3>Imperva — a WAF that is also an anycast pool</h3>
-  <p>Imperva is not a classic CDN; it is a WAF proxy fronting customer origins. What matters for admission: their integration API publishes the ranges without a login, as clean JSON — and the pools are shared. An edge machine terminates TLS for any Imperva-customer SNI; refusals happen at per-customer configuration, not at the edge. From the benchmark's point of view the handshake latency and throughput are real either way. It enters at the per-customer promise tier, like Bunny and Gcore: a healthy edge for one customer may still decline another.</p>
-
-  <h3>CacheFly — the www trap</h3>
-  <p>CacheFly publishes <code>cachefly.cachefly.net/ips/cdn.txt</code> — ten clean CIDR lines, the easiest feed of the three. The trap was the probe host. The obvious candidate, <code>www.cachefly.com</code>, resolves to <code>199.59.148.147</code> — <em>outside</em> the published ranges. The feed's own host, <code>cachefly.cachefly.net</code>, resolves in-net. The lesson generalizes: verify the probe host's DNS actually lands inside the ranges you just parsed. "Obviously right" hostnames are exactly the ones that skip the only check that catches this.</p>
-
-  <h3>Azure Front Door — the feed that isn't called an IP list</h3>
-  <p>Microsoft's CDN "IP ranges" pages are a maze of moved links; the JSON link we first tried 404s. The stable channel is something else entirely: <strong>service tags</strong>. The ServiceTags_Public JSON ships an <code>AzureFrontDoor.Frontend</code> tag — 126 IPv4 prefixes, refreshed weekly, the same file Azure firewall tooling consumes. Official, unauthenticated, machine-readable: clears the bar comfortably.</p>
-  <p>The probe host was the hard part. Ten candidate Microsoft hostnames all resolved outside the ranges. <code>cdnportal.azurefd.net</code> resolved in-net but its TLS handshake refuses. The one that passed all three gates is <code>dinitelemetry.azurefd.net</code>: DNS lands in-net (<code>150.171.110.103</code>), the <code>*.azurefd.net</code> wildcard certificate covers it on every edge, and HTTP answers with a real — if 404 — 266 KB body. The funnel measures bytes, not status codes, so a 404 with a body is a perfectly good download.</p>
-
-  <h2>Who didn't make it, and exactly why</h2>
-  <p>The failures are part of the product. If a provider is missing from the preset list, here is the reason, on the record:</p>
-  <table>
-    <thead><tr><th>Provider</th><th>Why not</th></tr></thead>
-    <tbody>
-      <tr><td>Akamai</td><td>No public edge table at all. Site Shield, their closest artifact, is a customer-side allowlist product — it describes your site, not their fleet.</td></tr>
-      <tr><td>CDN77</td><td>No dedicated public feed.</td></tr>
-      <tr><td>Sucuri</td><td>Publishes an IP list, but not as an unauthenticated machine-readable feed.</td></tr>
-      <tr><td>Google Cloud CDN</td><td><code>goog.json</code> is public but covers all of Google — search fronts, GFE, everything — with no Cloud-CDN-only subset; and from our verification networks, TLS probes against those ranges simply time out. A preset that errors daily helps nobody.</td></tr>
-      <tr><td>Tencent EdgeOne / ESA</td><td>No unauthenticated machine-readable feed.</td></tr>
-      <tr><td>QUIC.cloud</td><td>Publishes a list, but the format is dirty — fragile, near-scraping — and the fleet is small. Marginal value, real parsing risk.</td></tr>
-    </tbody>
-  </table>
-
-  <h2>The standing rule, and a lesson about audits</h2>
-  <p>On Dec 19 an audit concluded that exactly five providers worldwide publish official public IP tables. On Dec 20, three more cleared the bar. The audit was not lazy — it was wrong about where to look. Azure's feed is not on any "IP ranges" page; it is a firewall artifact.</p>
-  <p>So the standing rule stays, with one amendment. Add a provider only when its official feed clears all four checks — never copy a third-party aggregator. But when an audit concludes "nobody else has one," date the conclusion. Somebody's firewall JSON is always hiding somebody else's edge list.</p>
-
-  <div class="more">
-    <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>Field guides</h3>
+    <a class="item" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average<span class="sub">multi-CDN steering, seen from one chair</span></a>
+    <a class="item" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography<span class="sub">routing, settlement, and the sibling range next door</span></a>
+    <a class="item" href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB<span class="sub">Starlink, hotspots, per-GB plans</span></a>
+    <a class="item" href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic<span class="sub">one dependency, one rack, one answer</span></a>
+    <a class="item" href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads<span class="sub">launchers, CDNs, and the edge you were handed</span></a>
+    <h3>Design &amp; ship notes</h3>
+    <a class="item" href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine<span class="sub">design notes, on the record before the code</span></a>
+    <a class="item" href="/blog/2026-12-20-what-the-meters-said/">What the meters said<span class="sub">ship notes, settled against the design</span></a>
+    <a class="item" href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured<span class="sub">what a pin does and does not change</span></a>
+    <a class="item current" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar<span class="sub">how the provider list was chosen</span></a>
+    <h3>Project</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">Install script</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
   </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
+<main>
+<article class="prose">
+  <h1>Eight CDNs, one admission bar</h1>
+  <p class="meta">2026-12-20 · how the provider list was chosen</p>
+<h2 id="why-only-official-feeds">Why only official feeds</h2>
+<p>SpinIP writes its winners into <code>/etc/hosts</code>. Whatever pool it scans, you are redirecting real traffic onto it — so the candidate list has to come from the provider itself, never from a third-party aggregator repo. Aggregators drift: ranges go stale, corrections lag for weeks, nobody is accountable. A provider's own published feed is the only source with a maintenance promise behind it.</p>
+<p>That shrinks the world fast. Most CDNs never publish their edge ranges at all. And of the ones that do, not every feed is usable.</p>
+<h2 id="the-bar">The bar</h2>
+<p>A provider becomes a preset only when its feed clears four checks:</p>
+<ol>
+<li><strong>Official.</strong> Published on the provider's own domain, as the provider's own artifact.</li>
+<li><strong>Unauthenticated.</strong> No login, no API key. A tool that re-verifies every six hours, unattended, cannot hold credentials.</li>
+<li><strong>Machine-readable.</strong> JSON or plain CIDR lines — a parser consumes it, no HTML scraping.</li>
+<li><strong>Verified against reality.</strong> The list is diffed against what the network actually serves, and there must be a <em>probe host</em>: a hostname whose DNS answer lands inside the published ranges and whose TLS certificate answers on those very edges. The benchmark needs an SNI to handshake with; without a verified host the numbers would be fiction.</li>
+</ol>
+<h2 id="the-eight-that-cleared-it">The eight that cleared it</h2>
+<table>
+<thead>
+<tr>
+<th>preset</th>
+<th>feed</th>
+<th>shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cloudflare</td>
+<td><code>www.cloudflare.com/ips-v4</code></td>
+<td>15 ranges</td>
+</tr>
+<tr>
+<td>fastly</td>
+<td><code>api.fastly.com/public-ip-list</code></td>
+<td>21 ranges</td>
+</tr>
+<tr>
+<td>cloudfront</td>
+<td><code>ip-ranges.amazonaws.com/ip-ranges.json</code> (CLOUDFRONT section)</td>
+<td>300+ prefixes</td>
+</tr>
+<tr>
+<td>bunny</td>
+<td><code>bunnycdn.com/api/system/edgeserverlist</code></td>
+<td>~600 single IPs</td>
+</tr>
+<tr>
+<td>gcore</td>
+<td><code>api.gcore.com/cdn/public-ip-list</code></td>
+<td>~1000 single IPs</td>
+</tr>
+<tr>
+<td>imperva</td>
+<td><code>my.imperva.com/api/integration/v1/ips</code></td>
+<td>11 ranges</td>
+</tr>
+<tr>
+<td>cachefly</td>
+<td><code>cachefly.cachefly.net/ips/cdn.txt</code></td>
+<td>10 ranges</td>
+</tr>
+<tr>
+<td>frontdoor</td>
+<td>AzureFrontDoor.Frontend service tag (ServiceTags_Public JSON)</td>
+<td>126 prefixes, weekly</td>
+</tr>
+</tbody>
+</table>
+<p>The first five joined earlier. The last three joined this week, and each admission story is worth telling.</p>
+<h3 id="imperva-a-waf-that-is-also-an-anycast-pool">Imperva — a WAF that is also an anycast pool</h3>
+<p>Imperva is not a classic CDN; it is a WAF proxy fronting customer origins. What matters for admission: their integration API publishes the ranges without a login, as clean JSON — and the pools are shared. An edge machine terminates TLS for any Imperva-customer SNI; refusals happen at per-customer configuration, not at the edge. From the benchmark's point of view the handshake latency and throughput are real either way. It enters at the per-customer promise tier, like Bunny and Gcore: a healthy edge for one customer may still decline another.</p>
+<h3 id="cachefly-the-www-trap">CacheFly — the www trap</h3>
+<p>CacheFly publishes <code>cachefly.cachefly.net/ips/cdn.txt</code> — ten clean CIDR lines, the easiest feed of the three. The interesting part was the probe host. The obvious candidate, <code>www.cachefly.com</code>, resolves to <code>199.59.148.147</code> — <em>outside</em> the published ranges. The feed's own host, <code>cachefly.cachefly.net</code>, resolves in-net. The lesson generalizes: verify the probe host's DNS actually lands inside the ranges you just parsed. &quot;Obviously right&quot; hostnames are exactly the ones that skip the only check that catches this.</p>
+<h3 id="azure-front-door-the-feed-that-isnt-called-an-ip-list">Azure Front Door — the feed that isn't called an IP list</h3>
+<p>Microsoft's CDN &quot;IP ranges&quot; pages are a maze of moved links; the JSON link we first tried 404s. The stable channel is something else entirely: <strong>service tags</strong>. The ServiceTags_Public JSON ships an <code>AzureFrontDoor.Frontend</code> tag — 126 IPv4 prefixes, refreshed weekly, the same file Azure firewall tooling consumes. Official, unauthenticated, machine-readable: clears the bar comfortably.</p>
+<p>The probe host was the hard part. Ten candidate Microsoft hostnames all resolved outside the ranges. <code>cdnportal.azurefd.net</code> resolved in-net but its TLS handshake refuses. The one that passed all three gates is <code>dinitelemetry.azurefd.net</code>: DNS lands in-net (<code>150.171.110.103</code>), the <code>*.azurefd.net</code> wildcard certificate covers it on every edge, and HTTP answers with a real — if 404 — 266 KB body. The funnel measures bytes, not status codes, so a 404 with a body is a perfectly good download.</p>
+<h2 id="providers-outside-the-bar-and-the-reason-for-each">Providers outside the bar, and the reason for each</h2>
+<p>The ledger is part of the product. If a provider is missing from the preset list, here is the reason, on the record:</p>
+<table>
+<thead>
+<tr>
+<th>provider</th>
+<th>where it stands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Akamai</td>
+<td>no public edge table. Site Shield, their closest artifact, is a customer-side allowlist product — it describes your site, not their fleet</td>
+</tr>
+<tr>
+<td>CDN77</td>
+<td>no dedicated public feed</td>
+</tr>
+<tr>
+<td>Sucuri</td>
+<td>publishes an IP list, but not as an unauthenticated machine-readable feed</td>
+</tr>
+<tr>
+<td>Google Cloud CDN</td>
+<td><code>goog.json</code> is public but covers all of Google — search fronts, GFE, everything — with no Cloud-CDN-only subset; and from our verification networks, TLS probes against those ranges time out. A preset that errors daily helps nobody</td>
+</tr>
+<tr>
+<td>Tencent EdgeOne / ESA</td>
+<td>no unauthenticated machine-readable feed</td>
+</tr>
+<tr>
+<td>QUIC.cloud</td>
+<td>publishes a list, but the format is dirty — fragile, near-scraping — and the fleet is small. Marginal value, real parsing risk</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-standing-rule-and-a-lesson-about-audits">The standing rule, and a lesson about audits</h2>
+<p>On Dec 19 an audit concluded that exactly five providers worldwide publish official public IP tables. On Dec 20, three more cleared the bar. The audit was not lazy — it was wrong about where to look. Azure's feed is not on any &quot;IP ranges&quot; page; it is a firewall artifact.</p>
+<p>So the standing rule stays, with one amendment. Add a provider only when its official feed clears all four checks — never copy a third-party aggregator. But when an audit concludes &quot;nobody else has one,&quot; date the conclusion. Somebody's firewall JSON is always hiding somebody else's edge list.</p>
+<h2 id="keep-reading">Keep reading</h2>
+<ul>
+<li><a href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a> — what a measurement does with the pool a preset gave it.</li>
+<li><a href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured</a> — how a probe host becomes a pinned hostname.</li>
+</ul>
+<div class="more">
+  <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
+</div>
+
 </article>
 </main>
+</div>
 
 <footer>
-  <p><a href="https://spinip.github.io/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/" hreflang="zh" lang="zh">中文</a></p>
+  <p><a href="/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/" hreflang="zh" lang="zh">中文</a></p>
 </footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
 
 </body>
 </html>

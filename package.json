@@ -1,0 +1,15 @@
+{
+  "name": "spinip-site",
+  "private": true,
+  "type": "module",
+  "description": "spinip.github.io — landing page and blog, built from Markdown sources",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3",
+    "shiki": "^4.5.0"
+  }
+}

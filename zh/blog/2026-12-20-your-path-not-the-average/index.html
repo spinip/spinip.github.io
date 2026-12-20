@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>你的速度是一条路径，不是一个平均值 — SpinIP</title>
+<meta name="description" content="CDN 调度器为百万用户的平均值优化，而你的机器只走一条路径。从自己的椅子上看到域名的完整候选池，量一遍，钉住赢家。" />
+<link rel="canonical" href="https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:url" content="https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/" />
+<meta property="og:title" content="你的速度是一条路径，不是一个平均值 — SpinIP" />
+<meta property="og:description" content="CDN 调度器为百万用户的平均值优化，而你的机器只走一条路径。从自己的椅子上看到域名的完整候选池，量一遍，钉住赢家。" />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="你的速度是一条路径，不是一个平均值 — SpinIP" />
+<meta name="twitter:description" content="CDN 调度器为百万用户的平均值优化，而你的机器只走一条路径。从自己的椅子上看到域名的完整候选池，量一遍，钉住赢家。" />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-your-path-not-the-average/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-your-path-not-the-average/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/#post",
+      "headline": "你的速度是一条路径，不是一个平均值",
+      "description": "CDN 调度器为百万用户的平均值优化，而你的机器只走一条路径。从自己的椅子上看到域名的完整候选池，量一遍，钉住赢家。",
+      "datePublished": "2026-12-20",
+      "inLanguage": "zh",
+      "url": "https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/#post"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://spinip.github.io/zh/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "你的速度是一条路径，不是一个平均值"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="top">
+  <button class="iconbtn" id="navtoggle" aria-label="展开或收起侧栏" title="展开或收起侧栏">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/zh/">SpinIP</a>
+  <nav>
+    <a href="/zh/">首页</a>
+    <a href="/zh/blog/">博客</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/blog/2026-12-20-your-path-not-the-average/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+</div>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>场景指南</h3>
+    <a class="item current" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值<span class="sub">多 CDN 调度，从本机看</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走<span class="sub">路由、结算，和隔壁那一段</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选<span class="sub">Starlink、热点、按 GB 计费</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量<span class="sub">一个依赖，一个机架，一个答案</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速<span class="sub">启动器、CDN，和分给你的那个边缘</span></a>
+    <h3>设计与结算</h3>
+    <a class="item" href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计（设计笔记）<span class="sub">设计笔记，写在代码之前</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么（结算笔记）<span class="sub">结算笔记，对着设计逐条结清</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西<span class="sub">钉住改变了什么、留下了什么</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线<span class="sub">厂商清单是怎么挑出来的</span></a>
+    <h3>项目</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">安装脚本</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
+<main>
+<article class="prose">
+  <h1>你的速度是一条路径，不是一个平均值</h1>
+  <p class="meta">2026-12-20 · 多 CDN 调度，从本机看</p>
+<p>CDN 调度器有一份大工作：同时让几百万用户拿到快内容，横跨成千上万张网络，并在大部分用户察觉之前把流量挪开。这份工作它做得很好——用架设在互联主干节点的健康探针、把决策汇总到整个区域、加上 DNS TTL 的耐心。对&quot;所有用户这个总体&quot;而言，这套机制就是对的。</p>
+<p>你的机器不在那个总体里。它只走一条路径：一家 ISP、一段最后一公里、一张 BGP 表。当这条路径恰好是最有意思的那个，关心你的那个数字并没有被发布在任何地方——但它可以测，在你自己的椅子上，一分钟左右就能测出来。这篇指南讲怎么测。</p>
+<h2 id="两个答案都对">两个答案，都对</h2>
+<p>以 <code>cdn.jsdelivr.net</code> 为例，它确实是多 CDN 域名。问本地默认解析器，你拿到一族地址——比如 Fastly 那一族。再用带 EDNS-client-subnet 提示的 DoH、从不同地域问一次，两族都出现：Cloudflare 和 Fastly，各自在某些地方占优。</p>
+<p>两个答案都没错。本地解析器回答的是&quot;这批订阅者由调度树的哪一支服务&quot;；完整的 DoH 视图回答的是&quot;到底哪些厂商在服务这个域名&quot;。实际差别在别处：普通客户端只看得到第一个视图。如果你分到的那一族今天正好是慢的那条路，重试同一个地址只会再次确认它——而备选边缘一直只隔一个 DoH 查询，早就部署好、早就在服务了。</p>
+<p>调度还会权衡速度以外的东西。赞助配额、合同分层、容量定价——流量会朝商业条款指向的地方去。这是正当运维在回答&quot;容量在哪里更划算&quot;。那和&quot;你哪里最快&quot;是两个问题——而后者，你自己就能回答。</p>
+<h2 id="怎么测">怎么测</h2>
+<p>SpinIP 用域名自己的客户端会用的方式问域名的问题：走带 ECS 提示的 DoH 解析，多轮取并集，然后用三层漏斗测每个候选——TCP 连接（免费）、带域名自己 SNI 的 TLS 握手（几 KB）、一次 HTTP 下载排吞吐。你的 DNS 默认答案以同样的模式一起测，作为要超越的基线。</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#79B8FF"> --yml</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">---</span></span>
+<span class="line"><span style="color:#85E89D">preset</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cdn.jsdelivr.net"</span></span>
+<span class="line"><span style="color:#85E89D">source</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"doh"</span></span>
+<span class="line"><span style="color:#85E89D">probed</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6</span></span>
+<span class="line"><span style="color:#85E89D">resolved</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6</span></span>
+<span class="line"><span style="color:#79B8FF">on</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"cloudflare"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"fastly"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">baseline</span><span style="color:#E1E4E8">: { </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"151.101.1.69"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">43.11</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">47.02</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0.61</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">301</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#85E89D">cdn</span><span style="color:#E1E4E8">: [{ </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cloudflare"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">count</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8"> }, { </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"fastly"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">count</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8"> }]</span></span>
+<span class="line"><span style="color:#85E89D">rows</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.16.86.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">38.20</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">41.35</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0.94</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">301</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">cdn</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cloudflare"</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"151.101.1.69"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">43.11</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">47.02</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0.61</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">301</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">cdn</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"fastly"</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#6A737D">  # ... 另外四行，域名实际拥有的每个候选都在里面</span></span>
+<span class="line"></span></code></pre>
+<p>怎么看它：</p>
+<ul>
+<li><code>on</code> 是成员关系答案，在完整候选池上算出来：哪些 CDN 服务这个域名。它永远不受你设的偏好影响——关于域名的事实保持完整。</li>
+<li><code>baseline</code> 是你的 DNS 默认答案，用和其他一切相同的方式测。比较是同口径的。</li>
+<li>每行都带自己的 <code>http</code> 状态码。这里每行都是 <code>301</code>，是域名在说&quot;根路径会重定向&quot;——看得见，不用猜，而且排名退回握手延迟，这正是重定向下应有的行为。</li>
+<li>没有应答的候选会列出它停在哪一层——见<a href="/zh/blog/2026-12-20-attribute-by-layer/">场景指南 4</a>。</li>
+</ul>
+<h2 id="选一家--prefer">选一家：<code>--prefer</code></h2>
+<p>当你只想要其中一族——比如你的流量在 Cloudflare 上不计费——<code>--prefer</code> 在开赛前过滤参赛者：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#79B8FF"> --prefer</span><span style="color:#9ECBFF"> cloudflare</span></span>
+<span class="line"><span style="color:#6A737D"># note: prefer cloudflare: kept 2/6 candidates</span></span>
+<span class="line"><span style="color:#6A737D"># on: ["cloudflare", "fastly"]   &#x3C;- 仍然是完整候选池</span></span>
+<span class="line"></span></code></pre>
+<p>偏好决定谁进比赛，测量仍然决定谁赢。如果偏好那一族在今天的应答里没有候选，这次运行会把所有人都排一遍，并在 note 里说明——解析器只给了它有的。如果你偏好的那家输给了你的基线，结论行也会照实说：你拿到的是测量结果，不是愿望。</p>
+<h2 id="你拿到什么">你拿到什么</h2>
+<ul>
+<li>这个域名的完整候选池，从你的机器上测出来，大约一分钟。</li>
+<li>一个与 DNS 默认答案同口径的结论。</li>
+<li>一个动作：<code>sudo spinip apply</code> 把赢家写进 <code>/etc/hosts</code>，写在 SpinIP 自己的标记块之间；<code>spinip clean</code> 随时把你带回 DNS。<a href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住会改变什么、不会改变什么</a>有细节。</li>
+</ul>
+<h2 id="接着读">接着读</h2>
+<ul>
+<li><a href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走</a>——当有意思的部分是路由而不是边缘时。</li>
+<li><a href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络</a>——同样的排名，只花常量级几 MB。</li>
+<li><a href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计</a>——这套流程背后的设计笔记。</li>
+</ul>
+<div class="more">
+  <a href="https://spinip.github.io/zh/">试试 SpinIP —— 把最快的边缘 IP 钉进 /etc/hosts</a>
+</div>
+
+</article>
+</main>
+</div>
+
+<footer>
+  <p><a href="/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/blog/2026-12-20-your-path-not-the-average/" hreflang="en" lang="en">English</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
+
+</body>
+</html>

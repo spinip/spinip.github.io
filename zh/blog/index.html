@@ -1,32 +1,33 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>博客 — SpinIP</title>
-<meta name="description" content="用 SpinIP 给 CDN 边缘做基准测试的田野笔记 —— feed、探测、以及值得记下的失败。" />
-<link rel="canonical" href="https://spinip.github.io/zh/blog/" />
+<meta name="description" content="从一台机器测量 CDN 边缘的场景指南，以及背后的设计与结算笔记。" />
+<link rel="canonical" href="https://spinip.github.io/zh/blog/index/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SpinIP" />
 <meta property="og:locale" content="zh_CN" />
-<meta property="og:url" content="https://spinip.github.io/zh/blog/" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:url" content="https://spinip.github.io/zh/blog/index/" />
 <meta property="og:title" content="博客 — SpinIP" />
-<meta property="og:description" content="给 CDN 边缘做基准测试的田野笔记 —— feed、探测、以及值得记下的失败。" />
+<meta property="og:description" content="从一台机器测量 CDN 边缘的场景指南，以及背后的设计与结算笔记。" />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
 
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="博客 — SpinIP" />
-<meta name="twitter:description" content="给 CDN 边缘做基准测试的田野笔记 —— feed、探测、以及值得记下的失败。" />
+<meta name="twitter:description" content="从一台机器测量 CDN 边缘的场景指南，以及背后的设计与结算笔记。" />
 
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
 <link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
-<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/" />
-<link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/" />
-<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/index/" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/index/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/index/" />
 
 <script type="application/ld+json">
 {
@@ -38,34 +39,71 @@
       "url": "https://spinip.github.io/zh/blog/",
       "name": "SpinIP 博客",
       "inLanguage": "zh",
-      "description": "给 CDN 边缘做基准测试的田野笔记 —— feed、探测、以及值得记下的失败。",
-      "publisher": { "@id": "https://spinip.github.io/#app" },
+      "description": "从一台机器测量 CDN 边缘的场景指南，以及背后的设计与结算笔记。",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
       "blogPost": [
         {
           "@type": "BlogPosting",
-          "headline": "计量表说了什么",
-          "description": "盲区批次的落地结算：--lite 对账真实网卡计数、--prefer 对账真实 DNS 应答，以及被测试逼出来的 read-after-close bug。",
+          "headline": "你的速度是一条路径，不是一个平均值",
+          "description": "CDN 调度器为百万用户的平均值优化，而你的机器只走一条路径。从自己的椅子上看到域名的完整候选池，量一遍，钉住赢家。",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "流量跟着账单走，不跟着地图走",
+          "description": "CDN 在你的城市有机房，你的包却跨了大洋。路由跟着结算价格走；扫厂商公布的全部网段，能找到本地互联的那一段。",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-traffic-follows-billing/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "计量网络：几 MB 排完全部候选",
+          "description": "在 Starlink 和按 GB 计费的热点上，一次完整的边缘排名只花常量级几 MB 线上流量，与链路速度无关。而距离类的问题本来就该由握手和首字节决定。",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-metered-links-few-mb/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "先按层归因，再挪流量",
+          "description": "一个机架、一个依赖、状态页全绿：给每个停住的候选标上 tcp / tls / http，每一层都指向不同的下一步——是马上换路，还是停下来读答案。",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "游戏与模型下载提速",
+          "description": "启动器和模型站都从 CDN 下载，但从不告诉你分到了哪个边缘。找到域名、用它自己的 SNI 赛马、钉住赢家，随时可撤。",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-faster-game-downloads/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "为单机设计（设计笔记）",
+          "description": "写在代码之前的设计笔记：一个计量测量模式、一个永不弯折事实的厂商偏好、按层的失败归因。",
+          "datePublished": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-designing-for-one-machine/"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "计量表说了什么（结算笔记）",
+          "description": "代码之后的结算笔记：--lite 对着真实网卡计数器、--prefer 对着真实 DNS 应答、状态码变得可见——与设计笔记逐条对账。",
           "datePublished": "2026-12-20",
           "url": "https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/"
         },
         {
           "@type": "BlogPosting",
-          "headline": "调度器看不见的地方",
-          "description": "四种网络里 multi-CDN 调度会给同一台机器派错边缘，以及代码落地之前先立字据的设计：--lite、--prefer、失败归因。",
-          "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/zh/blog/2026-12-20-where-schedulers-go-blind/"
-        },
-        {
-          "@type": "BlogPosting",
-          "headline": "只钉你测过的",
-          "description": "为什么 /etc/hosts 钉住弄不坏 DNS 本来保证的事、哪里真的可能出问题，以及 spinip 靠什么规则不出错。",
+          "headline": "钉住你测过的东西",
+          "description": "可访问性的保证从哪里来，钉住又花掉了什么，以及让这笔交易站得住的构造规则：测过的 SNI 就是钉住的 hostname。",
           "datePublished": "2026-12-20",
           "url": "https://spinip.github.io/zh/blog/2026-12-20-pin-what-you-measured/"
         },
         {
           "@type": "BlogPosting",
-          "headline": "八家过线，一道门槛",
-          "description": "SpinIP 怎么挑要测的厂商：只认官方 feed、四道硬检查、以及一份诚实的不合格账本。",
+          "headline": "八家 CDN，一道准入线",
+          "description": "SpinIP 怎么挑它实测的厂商：只用官方源、四条硬检查，以及每家厂商如何通过或没通过的台账。",
           "datePublished": "2026-12-20",
           "url": "https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/"
         }
@@ -75,99 +113,176 @@
 }
 </script>
 
-<style>
-  :root {
-    --ink: #101828;
-    --muted: #475467;
-    --line: #e4e7ec;
-    --accent: #16a34a;
-    --accent-dark: #15803d;
-    --maxw: 760px;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font: 16px/1.85 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    color: var(--ink);
-    background: #fff;
-  }
-  a { color: var(--accent-dark); }
-  .top {
-    background: #0b1220;
-    color: #fff;
-    padding: 16px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .top a { color: #94a3b8; font-size: 14px; text-decoration: none; }
-  .top a:hover { color: #fff; }
-  .top .brand { color: #fff; font-weight: 600; font-size: 15px; }
-  .top .switch {
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 6px;
-    padding: 4px 12px;
-  }
-  .top .switch:hover { border-color: rgba(255, 255, 255, 0.4); }
-  main { max-width: var(--maxw); margin: 0 auto; padding: 56px 24px 24px; }
-  h1 { font-size: 34px; line-height: 1.3; letter-spacing: -0.4px; margin: 0 0 12px; }
-  .lede { font-size: 19px; color: var(--muted); margin: 0 0 36px; }
-  .post { padding: 22px 20px; border-radius: 10px; background: #f8fafc; margin: 0 0 14px; }
-  .post h2 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.2px; }
-  .post h2 a { text-decoration: none; }
-  .post h2 a:hover { text-decoration: underline; }
-  .post p { margin: 0; color: var(--muted); font-size: 15px; }
-  .post .date { color: var(--muted); font-size: 14px; }
-  footer {
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 14px;
-    text-align: center;
-    padding: 28px 24px 40px;
-    margin-top: 40px;
-  }
-</style>
+<link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 
 <div class="top">
-  <a class="brand" href="https://spinip.github.io/zh/">SpinIP</a>
-  <a class="switch" href="/blog/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+  <button class="iconbtn" id="navtoggle" aria-label="展开或收起侧栏" title="展开或收起侧栏">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/zh/">SpinIP</a>
+  <nav>
+    <a href="/zh/">首页</a>
+    <a href="/zh/blog/">博客</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/blog/index/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
 </div>
 
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>场景指南</h3>
+    <a class="item" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值<span class="sub">多 CDN 调度，从本机看</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走<span class="sub">路由、结算，和隔壁那一段</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选<span class="sub">Starlink、热点、按 GB 计费</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量<span class="sub">一个依赖，一个机架，一个答案</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速<span class="sub">启动器、CDN，和分给你的那个边缘</span></a>
+    <h3>设计与结算</h3>
+    <a class="item" href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计（设计笔记）<span class="sub">设计笔记，写在代码之前</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么（结算笔记）<span class="sub">结算笔记，对着设计逐条结清</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西<span class="sub">钉住改变了什么、留下了什么</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线<span class="sub">厂商清单是怎么挑出来的</span></a>
+    <h3>项目</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">安装脚本</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
 <main>
+<article class="prose">
   <h1>博客</h1>
-  <p class="lede">给 CDN 边缘做基准测试的田野笔记 —— feed、探测、以及值得记下的失败。</p>
-
-  <div class="post">
-    <h2><a href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么</a></h2>
-    <p class="date">2026-12-20</p>
-    <p>盲区批次落地结算：<code>--lite</code> 用网卡计数对账（不随链路速度移动的恒定天花板）、<code>--prefer</code> 用真实 DNS 应答对账、301 不再隐身 —— 以及压测摇出来的 read-after-close bug。</p>
-  </div>
-
-  <div class="post">
-    <h2><a href="/zh/blog/2026-12-20-where-schedulers-go-blind/">调度器看不见的地方</a></h2>
-    <p class="date">2026-12-20</p>
-    <p>四种网络里 multi-CDN 调度会给同一台机器派错边缘 —— 盲区与滞后、结算绕路、计量链路、单 PoP 故障 —— 以及代码落地之前先立字据的设计：<code>--lite</code>、<code>--prefer</code>、失败归因。</p>
-  </div>
-
-  <div class="post">
-    <h2><a href="/zh/blog/2026-12-20-pin-what-you-measured/">只钉你测过的</a></h2>
-    <p class="date">2026-12-20</p>
-    <p>为什么 /etc/hosts 钉住弄不坏 DNS 本来保证的事 —— 保证来自「不配置」，钉住是拿保证换实测速度。构造规则（测的 SNI == 钉的域名）、两档承诺层、以及钉自己域名的设计口径。</p>
-  </div>
-
-  <div class="post">
-    <h2><a href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家过线，一道门槛</a></h2>
-    <p class="date">2026-12-20</p>
-    <p>SpinIP 怎么挑要测的厂商：只认官方 feed、四道硬检查、以及一份诚实的不合格账本 —— 含 CacheFly 的 www 陷阱与 Azure Front Door 的探测 host 猎寻。</p>
-  </div>
+  <p class="meta">9 posts · Speed-pin the fastest edge IPs to your /etc/hosts.</p>
+  <p class="groupname">场景指南</p>
+  <ul class="postlist">
+    <li>
+      <div class="post">
+        <h2><a href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值</a></h2>
+        <p class="sub">多 CDN 调度，从本机看</p>
+        <p>CDN 调度器为百万用户的平均值优化，而你的机器只走一条路径。从自己的椅子上看到域名的完整候选池，量一遍，钉住赢家。</p>
+      </div>
+    </li>
+    <li>
+      <div class="post">
+        <h2><a href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走</a></h2>
+        <p class="sub">路由、结算，和隔壁那一段</p>
+        <p>CDN 在你的城市有机房，你的包却跨了大洋。路由跟着结算价格走；扫厂商公布的全部网段，能找到本地互联的那一段。</p>
+      </div>
+    </li>
+    <li>
+      <div class="post">
+        <h2><a href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选</a></h2>
+        <p class="sub">Starlink、热点、按 GB 计费</p>
+        <p>在 Starlink 和按 GB 计费的热点上，一次完整的边缘排名只花常量级几 MB 线上流量，与链路速度无关。而距离类的问题本来就该由握手和首字节决定。</p>
+      </div>
+    </li>
+    <li>
+      <div class="post">
+        <h2><a href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量</a></h2>
+        <p class="sub">一个依赖，一个机架，一个答案</p>
+        <p>一个机架、一个依赖、状态页全绿：给每个停住的候选标上 tcp / tls / http，每一层都指向不同的下一步——是马上换路，还是停下来读答案。</p>
+      </div>
+    </li>
+    <li>
+      <div class="post">
+        <h2><a href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速</a></h2>
+        <p class="sub">启动器、CDN，和分给你的那个边缘</p>
+        <p>启动器和模型站都从 CDN 下载，但从不告诉你分到了哪个边缘。找到域名、用它自己的 SNI 赛马、钉住赢家，随时可撤。</p>
+      </div>
+    </li>
+  </ul>
+  <p class="groupname">设计与结算</p>
+  <ul class="postlist">
+    <li>
+      <div class="post">
+        <h2><a href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计（设计笔记）</a></h2>
+        <p class="sub">设计笔记，写在代码之前</p>
+        <p>写在代码之前的设计笔记：一个计量测量模式、一个永不弯折事实的厂商偏好、按层的失败归因。</p>
+      </div>
+    </li>
+    <li>
+      <div class="post">
+        <h2><a href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么（结算笔记）</a></h2>
+        <p class="sub">结算笔记，对着设计逐条结清</p>
+        <p>代码之后的结算笔记：--lite 对着真实网卡计数器、--prefer 对着真实 DNS 应答、状态码变得可见——与设计笔记逐条对账。</p>
+      </div>
+    </li>
+    <li>
+      <div class="post">
+        <h2><a href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西</a></h2>
+        <p class="sub">钉住改变了什么、留下了什么</p>
+        <p>可访问性的保证从哪里来，钉住又花掉了什么，以及让这笔交易站得住的构造规则：测过的 SNI 就是钉住的 hostname。</p>
+      </div>
+    </li>
+    <li>
+      <div class="post">
+        <h2><a href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线</a></h2>
+        <p class="sub">厂商清单是怎么挑出来的</p>
+        <p>SpinIP 怎么挑它实测的厂商：只用官方源、四条硬检查，以及每家厂商如何通过或没通过的台账。</p>
+      </div>
+    </li>
+  </ul>
+</article>
 </main>
+</div>
 
 <footer>
-  <p><a href="https://spinip.github.io/zh/">SpinIP</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="/blog/" hreflang="en" lang="en">English</a></p>
+  <p><a href="/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/blog/index/" hreflang="en" lang="en">English</a></p>
 </footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
 
 </body>
 </html>

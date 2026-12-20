@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>计量表说了什么 —— SpinIP 博客</title>
-<meta name="description" content="盲区批次的落地结算：--lite 用真实网卡计数对账、--prefer 用真实 DNS 应答对账、301 不再隐身 —— 以及被测试逼出来的 read-after-close bug。" />
+<title>计量表说了什么（结算笔记） — SpinIP</title>
+<meta name="description" content="代码之后的结算笔记：--lite 对着真实网卡计数器、--prefer 对着真实 DNS 应答、状态码变得可见——与设计笔记逐条对账。" />
 <link rel="canonical" href="https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
@@ -12,21 +12,21 @@
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="SpinIP" />
 <meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
 <meta property="og:url" content="https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/" />
-<meta property="og:title" content="计量表说了什么 —— SpinIP 博客" />
-<meta property="og:description" content="盲区批次落地：--lite、--prefer 与失败归因，用真实计数器与一个真 bug 结算。" />
+<meta property="og:title" content="计量表说了什么（结算笔记） — SpinIP" />
+<meta property="og:description" content="代码之后的结算笔记：--lite 对着真实网卡计数器、--prefer 对着真实 DNS 应答、状态码变得可见——与设计笔记逐条对账。" />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
-<meta property="article:published_time" content="2026-12-20T00:00:00+00:00" />
 
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="计量表说了什么 —— SpinIP 博客" />
-<meta name="twitter:description" content="盲区批次落地：--lite、--prefer 与失败归因，用真实计数器与一个真 bug 结算。" />
+<meta name="twitter:title" content="计量表说了什么（结算笔记） — SpinIP" />
+<meta name="twitter:description" content="代码之后的结算笔记：--lite 对着真实网卡计数器、--prefer 对着真实 DNS 应答、状态码变得可见——与设计笔记逐条对账。" />
 
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
 <link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/" />
 <link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" />
-<link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/" />
 <link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" />
 
 <script type="application/ld+json">
@@ -36,183 +36,193 @@
     {
       "@type": "BlogPosting",
       "@id": "https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/#post",
-      "headline": "计量表说了什么",
-      "description": "盲区批次的落地结算：--lite 对账真实网卡计数、--prefer 对账真实 DNS 应答，以及被测试逼出来的 read-after-close bug。",
+      "headline": "计量表说了什么（结算笔记）",
+      "description": "代码之后的结算笔记：--lite 对着真实网卡计数器、--prefer 对着真实 DNS 应答、状态码变得可见——与设计笔记逐条对账。",
       "datePublished": "2026-12-20",
       "inLanguage": "zh",
       "url": "https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/",
-      "publisher": { "@id": "https://spinip.github.io/#app" },
-      "mainEntityOfPage": { "@id": "https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/#post" }
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/#post"
+      }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "SpinIP", "item": "https://spinip.github.io/zh/" },
-        { "@type": "ListItem", "position": 2, "name": "博客", "item": "https://spinip.github.io/zh/blog/" },
-        { "@type": "ListItem", "position": 3, "name": "计量表说了什么" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://spinip.github.io/zh/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "计量表说了什么（结算笔记）"
+        }
       ]
     }
   ]
 }
 </script>
 
-<style>
-  :root {
-    --ink: #101828;
-    --muted: #475467;
-    --line: #e4e7ec;
-    --accent: #16a34a;
-    --accent-dark: #15803d;
-    --code-bg: #0b1220;
-    --code-ink: #d1fae5;
-    --maxw: 760px;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font: 16px/1.85 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    color: var(--ink);
-    background: #fff;
-  }
-  a { color: var(--accent-dark); }
-  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  .top {
-    background: #0b1220;
-    color: #fff;
-    padding: 16px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .top a { color: #94a3b8; font-size: 14px; text-decoration: none; }
-  .top a:hover { color: #fff; }
-  .top .brand { color: #fff; font-weight: 600; font-size: 15px; }
-  .top .switch {
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 6px;
-    padding: 4px 12px;
-  }
-  .top .switch:hover { border-color: rgba(255, 255, 255, 0.4); }
-  main { max-width: var(--maxw); margin: 0 auto; padding: 48px 24px 24px; }
-  .meta { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
-  h1 { font-size: 32px; line-height: 1.25; letter-spacing: -0.4px; margin: 0 0 12px; }
-  .lede { font-size: 19px; color: var(--muted); margin: 0 0 8px; }
-  article h2 { font-size: 23px; margin: 40px 0 14px; letter-spacing: -0.3px; }
-  article h3 { font-size: 18px; margin: 30px 0 10px; }
-  article p { margin: 0 0 16px; }
-  article li { margin: 0 0 8px; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 20px; }
-  th, td { text-align: left; padding: 10px 12px; vertical-align: top; }
-  tbody tr:nth-child(odd) { background: #f8fafc; }
-  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
-  pre {
-    background: var(--code-bg);
-    color: var(--code-ink);
-    border-radius: 10px;
-    padding: 18px 20px;
-    overflow-x: auto;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-  pre .c { color: #64748b; }
-  .faq dt { font-weight: 600; margin-top: 18px; }
-  .faq dd { margin: 6px 0 0 0; color: var(--muted); }
-  .note { color: var(--muted); font-size: 15px; }
-  .more { margin: 40px 0 0; }
-  .more a {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    text-decoration: none;
-    border-radius: 8px;
-    padding: 10px 20px;
-    font-size: 15px;
-  }
-  .more a:hover { background: var(--accent-dark); }
-  footer {
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 14px;
-    text-align: center;
-    padding: 28px 24px 40px;
-    margin-top: 24px;
-  }
-</style>
+<link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 
 <div class="top">
-  <a class="brand" href="https://spinip.github.io/zh/">SpinIP</a>
-  <a class="switch" href="/blog/2026-12-20-what-the-meters-said/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+  <button class="iconbtn" id="navtoggle" aria-label="展开或收起侧栏" title="展开或收起侧栏">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/zh/">SpinIP</a>
+  <nav>
+    <a href="/zh/">首页</a>
+    <a href="/zh/blog/">博客</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
 </div>
 
-<main>
-<article>
-  <h1>计量表说了什么</h1>
-  <p class="lede">盲区批次落地：<code>--lite</code>、<code>--prefer</code> 与失败归因 —— 用真实网卡计数、真实 DNS 应答、和一个真 bug 结算。</p>
-  <p class="meta">2026-12-20 · 约 7 分钟 · 实现后的结算记录 · <a href="/zh/blog/2026-12-20-where-schedulers-go-blind/">上篇：实现前的设计记录</a></p>
-
-  <p><a href="/zh/blog/2026-12-20-where-schedulers-go-blind/">上一篇</a>立了四种网络的字据 —— 调度盲区、结算绕路、计量链路、单 PoP 故障 —— 并且先写设计后写代码。这篇是契约的另一半：落了什么、量表实际说了什么、交付的东西在哪里偏离了设计的东西、以及新测试从老代码里摇出来的那个 bug。这个系列记台账，就是为了让两篇能对着读。</p>
-
-  <h2>落了什么</h2>
-  <ul>
-    <li><strong><code>--lite</code></strong> 用真实的 <code>Range: bytes=0-65535</code> 头把每个 L3 下载截断在首个 64 KB；dns 基线同口径截断；lite 结果住自己的 <code>@lite</code> 缓存命名空间，突发速率与两秒窗口速率永不互相覆盖。</li>
-    <li><strong><code>--prefer &lt;厂商&gt;</code></strong> 在域名测试里<em>进漏斗前</em>按该家 CIDR 过滤候选池，note 写明（<code>prefer cloudflare: kept 2/6 candidates</code>），命中为零时回退全池并注明 —— 而 <code>on</code>/<code>cdn</code> 的答案始终算全池。</li>
-    <li><strong>每行排名带 HTTP 状态码</strong>；域名测试的死候选按层归因：<code>tcp</code>（L1 窗口内无应答）、<code>tls</code>（握手被拒或超时 —— 证书不覆盖 SNI 单独点名）、<code>http</code>（握手正常、没有首字节）。</li>
-    <li>README 里加了 <a href="https://github.com/spinip/spinip#cicd-pre-step">CI/CD 预热</a>配方：重下载之前先把 Runner 的边缘钉好。</li>
-  </ul>
-
-  <h2>流量表</h2>
-  <p>设计篇说 lite 扫描应落在「2 MB 以内」。按载荷算确实如此：~60 次 TLS 握手各 3–5 KB 证书链，加 15 个封顶 64 KB 的下载，应用层字节约 1.3 MB。但量表数的不是载荷，是线上字节。对一次真实的 <code>spinip check cloudflare --lite --force</code> 前后拍网卡计数器，实测 <strong>下行 2.8 MB + 上行 0.7 MB</strong>：TCP/IP 封装、TLS 记录开销、ACK 与重传全都搭车。</p>
-  <p>两条诚实的结论。第一：help 文案现在承诺的是「线上几 MB」而不是 1.5 MB —— 计量用户预算的是线上字节，文档就该说他们的单位。第二：同一链路同一时刻，全量扫描走了下行 3.5 MB + 上行 1.1 MB —— 只多一点点，因为那个时段本地边缘平庸。但这正是本地数据会骗人的地方：全量扫描的成本<em>没有上界</em>（决赛选手里有几个 20 MB/s 的话就是 100–300 MB），而 lite 的是<em>不随链路速度移动的天花板</em>。平庸晚上的量表把这件事整个说轻了 —— 这个模式的意义不是「省一点流量」，是「恒定预算，管道多快都一样」。</p>
-
-  <h2>DNS 表</h2>
-  <p><code>spinip test cdn.jsdelivr.net</code> 走 DoH 加 EDNS-client-subnet 提示解析，这一轮看到六个候选、两个家族 —— Cloudflare 两个、Fastly 四个 —— 而本地 resolver 的默认答案坐在 Fastly 池里。<code>--prefer cloudflare</code> 留下 2/6，只赛这几个。输出对发生的事保持诚实：<code>probed: 2, resolved: 6</code>，note 点名过滤，<code>on: ["cloudflare", "fastly"]</code> 与未过滤那轮一致 —— 「这个域名在谁家」仍然对着全部候选作答，因为关于域名的事实不向偏好弯腰。</p>
-
-  <h2>状态表</h2>
-  <p>jsDelivr 的每一行都回 <code>http: 301</code> —— 根路径是重定向。这批之前这个事实不可见：行显示 <code>mbps: 0.00</code>，排名悄悄按握手延迟排 —— 行为正确，脸上一团迷雾。现在状态码把「他们在重定向 <code>/</code>」大声说出来，吞吐列也能按本相读：重定向下的它就是微小响应体的突发速率，显示取整，并列时按 TLS 延迟分先后。这是批次里 SRE 那一半在干活 —— 不替你做决定，只是不再扔掉已经解析过的状态行。</p>
-  <p>失败归因的亮相安静些：候选全活着的轮次直接省略 failures 块 —— 这本身就是答案（「没人死」）。它挣工资是在坏日子：dns 默认 1800ms 或者干脆缺席、同家兄弟 15ms，每具尸体标着看它死掉的那一层。</p>
-
-  <h2>被测试摇出来的 bug</h2>
-  <p>给 <code>--prefer</code> 压测，二进制大约十次崩一次 —— jsdelivr 上，github.com 上从未。栈底落在 DoH 解析器的 HTTP 客户端：在一个已经关闭的 socket 上读响应体 —— <code>httpsGet</code> 在读完响应头之后关了流、然后再读体；只有当响应超出 TLS 客户端缓冲时才会真的碰到那个死描述符。jsDelivr 的大应答（长 CNAME 链、ECS 展开）过线，github.com 的整洁应答从不过线。</p>
-  <p>在 macOS 上把已关描述符交回 reader，读 syscall 会回 <code>EBADF</code>，Zig 的 threaded IO 后端把这当程序员错误 —— debug 构建直接 panic，release 构建里更糟：静默的错数据。修法与其余每个探测函数早已一致的「先读完后关」。台账记两条：<em>文件描述符的生命周期即使单线程内也是正确性问题</em>；<em>与载荷大小相关的「偶发」崩溃几乎从不偶发</em> —— 它是戴着面具的缓冲区边界。</p>
-
-  <h2>与设计的偏差，立此存照</h2>
-  <ol>
-    <li><strong>流量承诺换了单位。</strong>「2 MB 以内」（载荷口径）变成「线上几 MB」（计量口径）。同一次物理扫描；文档改数你的账单数的那个数。</li>
-    <li><strong>其余没有砍项。</strong>进漏斗前过滤、全池会员答案、<code>--prefer</code> 混 preset 的 parse 期拒绝、同口径基线、<code>@lite</code> 命名空间 —— 全部按设计落地。分期项（BGP 均匀采样、OS 计费自动检测、出口漂移触发重测、精选下载预设）继续分期，理由同设计篇。</li>
-    <li><strong>一项计划外：</strong>上面的 read-after-close 修复，由本批自己的验证逼出 —— 这就是「压力测试没跑完之前不许说做完」的论据。</li>
-  </ol>
-
-  <h2>预热 step，配方形态</h2>
-  <p>场景一的 CI Runner —— 依赖抽风、等厂商 DNS TTL 追上来的那台 —— 得到两行答案。重下载之前：</p>
-  <pre><code><span class="c"># .github/workflows/ci.yml —— 大下载前钉好边缘</span>
-- run: curl -fsSL https://spinip.github.io/install.sh | sh
-- run: sudo spinip apply || true   <span class="c"># 放在 npm install / docker pull 之前</span></pre>
-  <p><code>apply</code> 幂等且增量：钉住仍然健康的 Runner 每家只花一次握手、不写 hosts，sudo 步骤空转到真有变化为止。厂商调度终于追上来时，下一轮重测重钉 —— 或者 TTL 滞后从此不是你的问题，因为你的表压根没跟着坏答案走过。</p>
-
-  <section class="faq">
-  <h2>FAQ</h2>
-  <dl>
-    <dt>lite 排名可信到可以直接 <code>apply</code> 吗？</dt>
-    <dd>对漂移类问题 —— 这个模式为之而生的跨洋绕路 —— 握手和 TTFB 定胜负，截断不影响它们。lite 下的吞吐是标注过的突发速率；如果你在不计量链路上专门为最大化持续下载速度而钉，那次决定跑全窗口。</dd>
-    <dt><code>--prefer</code> 为什么拒绝和 preset 同用？</dt>
-    <dd>具名 preset 本身<em>就是</em>一家厂商 —— 给单厂商赛马再按厂商过滤是顶着旗标的空操作。parse 期拒绝胜过静默空操作。</dd>
-    <dt>旧缓存作废了吗？</dt>
-    <dd>没有。新的 <code>http</code> 字段默认 0，旧条目解析成「未见状态」；lite 写到带后缀的键（<code>preset_cloudflare_lite.json</code>），以前根本不存在。没有迁移，没有破坏。</dd>
-  </dl>
-  </section>
-
-  <div class="more">
-    <a href="https://spinip.github.io/zh/">试试 SpinIP —— 把最快的边缘 IP 钉进 hosts</a>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>场景指南</h3>
+    <a class="item" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值<span class="sub">多 CDN 调度，从本机看</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走<span class="sub">路由、结算，和隔壁那一段</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选<span class="sub">Starlink、热点、按 GB 计费</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量<span class="sub">一个依赖，一个机架，一个答案</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速<span class="sub">启动器、CDN，和分给你的那个边缘</span></a>
+    <h3>设计与结算</h3>
+    <a class="item" href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计（设计笔记）<span class="sub">设计笔记，写在代码之前</span></a>
+    <a class="item current" href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么（结算笔记）<span class="sub">结算笔记，对着设计逐条结清</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西<span class="sub">钉住改变了什么、留下了什么</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线<span class="sub">厂商清单是怎么挑出来的</span></a>
+    <h3>项目</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">安装脚本</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
   </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
+
+<main>
+<article class="prose">
+  <h1>计量表说了什么（结算笔记）</h1>
+  <p class="meta">2026-12-20 · 结算笔记，对着设计逐条结清</p>
+<p><a href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计</a>把四个网络上了账，并在写代码之前承诺了设计。这是那份契约的另一半：落地了什么、测量实际说了什么、成品在哪些地方与设计有出入，以及新的验证从旧代码里晃出来的那处改进。这个系列保留台账，正是为了这两篇能对着读。</p>
+<h2 id="落地了什么">落地了什么</h2>
+<ul>
+<li><strong><code>--lite</code></strong> 用真的 <code>Range: bytes=0-65535</code> 头把每次 L3 下载封顶在头 64 KiB；DNS 基线用同样的封顶测；lite 结果有自己的 <code>@lite</code> 缓存命名空间，突发速率与两秒窗口的测量永不互相覆盖。</li>
+<li><strong><code>--prefer &lt;provider&gt;</code></strong> 在漏斗之前把域名测试的候选池过滤到某个厂商的 CIDR，在 note 里说明（<code>prefer cloudflare: kept 2/6 candidates</code>），偏好没匹配上任何东西时退回完整候选池——而 <code>on</code>/<code>cdn</code> 依然按完整候选池回答。</li>
+<li><strong>每一行排名都带 HTTP 状态码</strong>，域名测试里停住的候选按层归因：<code>tcp</code>（L1 窗口内无应答）、<code>tls</code>（握手被拒或超时——证书不覆盖 SNI 会被单独点名）、<code>http</code>（握手正常，没有首字节）。</li>
+<li>README 里的 <a href="https://github.com/spinip/spinip#cicd-pre-step">CI/CD 前置步骤</a>配方：在重度下载之前先把构建 runner 的边缘钉好。</li>
+</ul>
+<h2 id="流量表">流量表</h2>
+<p>设计笔记说一次 lite 扫描应该&quot;远低于 2 MB&quot;。载荷算术同意：约 60 次 TLS 握手，每次证书链 3–5 KB，加上 15 次封顶 64 KB 的下载，大约 1.3 MB 应用字节。但表不数载荷——表数线上流量。对着接口计数器在真实 <code>spinip check cloudflare --lite --force</code> 前后取快照，实测<strong>下行 2.8 MB + 上行 0.7 MB</strong>：TCP/IP 头部、TLS 记录开销、ACK 与重传全都搭了便车。</p>
+<p>两个结论。第一，帮助文本现在承诺&quot;线上几 MB&quot;——按量付费的用户预算的是线上字节，文档该说他的单位。第二，同一条链路、同一分钟的完整扫描搬了 3.5 MB 下行 + 1.1 MB 上行——多不了多少——因为那会儿本地边缘一般。这恰恰是最不该下的结论：完整扫描的花费是<em>没有上限</em>的（两三个 20 MB/s 的候选就能推到 100–300 MB），而 lite 的花费是一个<em>不随链路速度移动的天花板</em>。安静晚上的表低估了这个模式的全部意义：不是&quot;少一点流量&quot;，而是&quot;不管你的管子多快，预算恒定&quot;。</p>
+<h2 id="dns-表">DNS 表</h2>
+<p><code>spinip test cdn.jsdelivr.net</code> 走带 EDNS-client-subnet 提示的 DoH 解析，这一轮看到两个族共六个候选——两个 Cloudflare、四个 Fastly——而本地解析器的默认答案落在 Fastly 那一族。<code>--prefer cloudflare</code> 留下 2/6，赛的就是这两个。输出对发生的事保持诚实：<code>probed: 2, resolved: 6</code>，note 点名过滤器，而 <code>on: [&quot;cloudflare&quot;, &quot;fastly&quot;]</code> 与未过滤那次完全一致——成员关系这个问题的答案仍然覆盖这个域名实际拥有的每个候选，因为关于域名的事实不向偏好弯腰。</p>
+<h2 id="状态码表">状态码表</h2>
+<p>jsDelivr 的每一行都回来 <code>http: 301</code>——根路径会重定向。这一批之前，这个事实是看不见的：行里只显示 <code>mbps: 0.00</code>，排名安静地退回按握手延迟排——那是对的，只是没有机会说明。现在状态码把&quot;他们重定向 <code>/</code>&quot;直接说出来，吞吐列也可以按重定向下的真实含义来读：一个小响应体的突发速率，四舍五入显示，同分时用 TLS 延迟分先后。这是这一批里值班那一半在干活——它不替你决定任何事，只是不再扔掉早就解析出来的状态行。</p>
+<p>失败归因的初次登场很安静：所有候选都有应答的一轮，failures 块直接不存在——这个&quot;没有&quot;本身就是答案。这个块在坏日子里才显出价值：DNS 默认 1800 毫秒或者没有应答，兄弟候选 15 毫秒，每个停住的候选都标着观察到它的那一层。</p>
+<h2 id="验证晃出来的那处改进">验证晃出来的那处改进</h2>
+<p>对 <code>--prefer</code> 做压测时，大约每十次运行有一次以 panic 结束——在 jsDelivr 上，从不在 github.com 上。调用栈的尽头是 DoH 解析器的 HTTP 客户端：它从一个已经关闭的 socket 里读响应体——<code>httpsGet</code> 在读完 header 后关了流，然后才读 body，而这只在响应超出 TLS 客户端缓冲时才会碰到那个文件描述符。大的 jsDelivr 应答（长 CNAME 链、ECS 展开）越过了这条线；干净的 github.com 应答从来没越过。</p>
+<p>在 macOS 上，把已关闭的描述符交还给读取方，read 系统调用会返回 <code>EBADF</code>，而 Zig 的 threaded IO 后端把它当作程序错误——debug 构建里是硬 panic，release 构建里更隐蔽：数据悄悄不对。修复就是其他探针函数早就在用的先读后关顺序。给台账留两条教训：<em>文件描述符的生命周期即使在单线程里也是正确性问题</em>，以及<em>与载荷大小相关的偶发崩溃很少真的是偶发</em>——它是一条盖着面具的缓冲边界。</p>
+<h2 id="与设计的出入上账">与设计的出入，上账</h2>
+<ol>
+<li><strong>流量的承诺换了单位。</strong> &quot;远低于 2 MB&quot;（载荷算术）变成&quot;线上几 MB&quot;（计量口径）。同一次物理扫描；文档现在数的是你的账单数的那个东西。</li>
+<li><strong>其余的没砍。</strong> 漏斗前过滤、按完整池回答成员关系、在预设旁解析期拒绝 <code>--prefer</code>、同封顶基线、<code>@lite</code> 命名空间——全部按设计落地。分阶段的项目（BGP 均匀采样、OS 计量自动识别、出口触发重扫、策展下载预设）仍然分阶段，各有设计笔记给出的理由。</li>
+<li>**一项计划外条目：**上面那处先读后关的修复，由这一批自己的验证晃出来——这正是&quot;写完压力测试再宣布做完&quot;的理由。</li>
+</ol>
+<h2 id="前置步骤配方形式">前置步骤，配方形式</h2>
+<p>那个依赖在等厂商 DNS TTL 追上来时抖动的 CI runner，现在有两行答案。重度下载之前：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># .github/workflows/ci.yml — 在大下载之前先钉边缘</span></span>
+<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">curl -fsSL https://spinip.github.io/install.sh | sh</span></span>
+<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span><span style="color:#6A737D">   # 在 npm install / docker pull 之前</span></span>
+<span class="line"></span></code></pre>
+<p><code>apply</code> 是幂等且增量的：钉住仍然健康的 runner，每个厂商只花一次握手，不写 hosts，所以 sudo 那步在真有变化之前都是空转。等厂商的调度追上来，下一次运行会自己重新测量并重新钉——或者 TTL 那个延迟从此不再是你的问题，因为你的表从头到尾就没跟着那个坏答案走。</p>
+<h2 id="faq">FAQ</h2>
+<p><strong>lite 的排名够可信，能拿来 <code>apply</code> 吗？</strong>
+对漂移类问题——这个模式存在的理由——决定权在握手和首字节，它们不受封顶影响。lite 下的吞吐是标了窗口的突发速率；如果你钉 IP 专门为了在非计量链路上把持续下载速度拉到最高，那就为那个决定跑完整窗口。</p>
+<p><strong>为什么 <code>--prefer</code> 不许和预设一起用？</strong>
+具名预设本身<em>就是</em>一个厂商——按厂商过滤一场单厂商的比赛，是个空操作外面挂了个 flag。解析阶段拒绝，好过默默空转。</p>
+<p><strong>旧的缓存还有效吗？</strong>
+有效。新的 <code>http</code> 字段默认是 0，旧条目解析成&quot;没看到状态&quot;；lite 写进带后缀的键（<code>preset_cloudflare_lite.json</code>），那些键此前根本不存在。没有迁移，也没有影响。</p>
+<h2 id="接着读">接着读</h2>
+<ul>
+<li><a href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计</a>——这篇要结清的那些决策。</li>
+<li><a href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络</a>——这些表量的是那个模式。</li>
+</ul>
+<div class="more">
+  <a href="https://spinip.github.io/zh/">试试 SpinIP —— 把最快的边缘 IP 钉进 /etc/hosts</a>
+</div>
+
 </article>
 </main>
+</div>
 
 <footer>
-  <p><a href="https://spinip.github.io/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="/blog/2026-12-20-what-the-meters-said/" hreflang="en" lang="en">English</a></p>
+  <p><a href="/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" hreflang="en" lang="en">English</a></p>
 </footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
 
 </body>
 </html>
