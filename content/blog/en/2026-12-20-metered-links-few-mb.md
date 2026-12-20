@@ -32,7 +32,6 @@ spinip check cloudflare --lite --force --yml
 preset: "cloudflare"
 source: "scan"
 probed: 15
-resolved: 15
 baseline: { ip: "104.17.9.19", tls_ms: 244.10, ttfb_ms: 249.87, mbps: 1.02, colo: "MIA", http: 200 }
 rows:
   - { rank: 1, ip: "104.16.86.19", tls_ms: 12.55, ttfb_ms: 15.30, mbps: 6.11, colo: "SIN", http: 200 }
@@ -40,7 +39,7 @@ rows:
   # mbps here are burst rates over the first 64 KiB; the drift verdict lives in tls_ms/ttfb_ms
 ```
 
-## What the meters said
+## What the wire said
 
 We ran this against real interface counters, because a metered user budgets wire bytes, not payload arithmetic:
 
@@ -53,7 +52,7 @@ We ran this against real interface counters, because a metered user budgets wire
 Distance drift is a recurring event, so the check should be cheap enough to repeat. When handshakes feel distant — or your egress changed, a split-tunnel VPN included some routes, a GeoDNS answer moved you — re-run the lite scan from the machine that matters, and re-pin if the winner moved:
 
 ```bash
-spinip check cloudflare --lite   # cached winners replay instantly; --force rescans
+spinip check cloudflare --lite   # re-measures the candidates; --force ignores the cache
 sudo spinip apply                # re-pin only what changed
 ```
 

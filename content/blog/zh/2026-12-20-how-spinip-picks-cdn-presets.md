@@ -48,7 +48,7 @@ CacheFly 发布 `cachefly.cachefly.net/ips/cdn.txt`——十行干净的 CIDR，
 
 微软 CDN 的"IP ranges"页面是一堆搬过家的链接；我们最先试的 JSON 链接 404。稳定的通道完全是另一回事：**服务标记**。ServiceTags_Public JSON 里带着 `AzureFrontDoor.Frontend` 标记——126 个 IPv4 前缀，每周刷新，和 Azure 防火墙工具读的是同一个文件。官方、免鉴权、机器可读：这道线过得稳稳的。
 
-探针主机才是难的部分。十个候选的微软主机名，DNS 全部落在网段之外。`cdnportal.azurefd.net` 落在网内，但它的 TLS 握手被拒。三道关都过的那个是 `dinitelemetry.azurefd.net`：DNS 落在网内（`150.171.110.103`），`*.azurefd.net` 通配证书在每个边缘上都覆盖它，HTTP 应答的是一个真的——哪怕是 404——266 KB 响应体。漏斗量的是字节，不是状态码，所以一个带响应体的 404 也是一次 perfectly good 下载。
+探针主机才是难的部分。十个候选的微软主机名，DNS 全部落在网段之外。`cdnportal.azurefd.net` 落在网内，但它的 TLS 握手被拒。三道关都过的那个是 `dinitelemetry.azurefd.net`：DNS 落在网内（`150.171.110.103`），`*.azurefd.net` 通配证书在每个边缘上都覆盖它，HTTP 应答的是一个真的——哪怕是 404——266 KB 响应体。漏斗量的是字节，不是状态码，所以一个带响应体的 404 也是一次完全合格的下载。
 
 ## 还在线外的厂商，和各自的理由
 

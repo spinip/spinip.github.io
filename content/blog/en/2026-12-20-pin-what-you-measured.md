@@ -28,7 +28,7 @@ A line in `/etc/hosts` stops the question from being asked. Your traffic goes to
 
 Every preset benchmarks with one specific hostname — its probe host — and the pin writes that same hostname. Measured SNI == pinned hostname, for every provider, no exceptions. An IP only ranks after it completed a handshake and a real answer *with that exact SNI*, so the pin's target was verified to serve the pinned name at scan time. No guessing in between.
 
-This is what `spinip host` — the table of what is actually pinned — looks like on a real machine:
+This is what `spinip host` — the table of what is actually pinned — looks like on a real machine, in TSV mode (the header row is `owner`, `ip`, `host`):
 
 ```text
 owner       ip               host
@@ -66,13 +66,13 @@ Pin-your-own-domain is on the roadmap, and the rules are already fixed:
 
 ## FAQ
 
-**Is not pinning safer?**
+### Is not pinning safer?
 Yes — accessibility is guaranteed by DNS when you configure nothing. A pin trades that guarantee for measured speed. SpinIP exists because the DNS-chosen edge is often the slow one from your network, but the trade should be conscious, and reversible with `spinip clean`.
 
-**Can pinning make a site unreachable?**
+### Can pinning make a site unreachable?
 Not through anything SpinIP writes: it pins the hostname it benchmarked with, so the pinned IP answered that exact SNI at scan time, and revalidation re-checks it afterwards. Manually pointing a per-customer domain at a ranked IP is where the per-customer caveat applies — use the hostname that was measured.
 
-**Does the tool ever pin something it did not measure?**
+### Does the tool ever pin something it did not measure?
 No. The pin list is written from the ranking table, and every ranked IP answered the SNI of the hostname written next to it.
 
 ## Keep reading

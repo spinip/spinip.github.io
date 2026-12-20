@@ -3,6 +3,7 @@
  *
  *   content/blog/<lang>/<date>-<slug>.md   ->  blog/<date>-<slug>/index.html
  *                                             zh/blog/<date>-<slug>/index.html
+ *   content/pages/<lang>/index.md           ->  index.html / zh/index.html
  *   src/layout.html + src/style.css         ->  the chrome every page wears
  *   src/site.json                            ->  site constants (nav, groups, repo)
  *
@@ -26,8 +27,15 @@ const layout = readFileSync(join(ROOT, 'src/layout.html'), 'utf8');
 const css = readFileSync(join(ROOT, 'src/style.css'), 'utf8');
 
 const LANGS = {
-  en: { htmlLang: 'en', ogLocale: 'en_US', alt: 'zh', dir: '' },
-  zh: { htmlLang: 'zh-Hans', ogLocale: 'zh_CN', alt: 'en', dir: '/zh' },
+  en: { htmlLang: 'en', ogLocale: 'en_US', alt: 'zh', dir: '', label: 'English' },
+  zh: { htmlLang: 'zh-Hans', ogLocale: 'zh_CN', alt: 'en', dir: '/zh', label: '中文' },
+};
+
+const ORG = {
+  '@type': 'Organization',
+  '@id': `${SITE}/#app`,
+  name: site.name,
+  url: `${SITE}/`,
 };
 
 // ---------------------------------------------------------------- markdown
@@ -53,7 +61,11 @@ const md = new MarkdownIt({
   },
 });
 
-// heading anchors: # Title -> <h2 id="title">
+// tables scroll on their own instead of stretching the page
+md.renderer.rules.table_open = () => '<div class="tablewrap"><table>';
+md.renderer.rules.table_close = () => '</table></div>';
+
+// heading anchors: ## Title -> <h2 id="title" tabindex="-1">
 md.core.ruler.push('heading_anchor', (state) => {
   const seen = new Map();
   state.tokens.forEach((tok, i) => {
@@ -65,6 +77,7 @@ md.core.ruler.push('heading_anchor', (state) => {
     seen.set(id, n + 1);
     if (n) id = `${id}-${n}`;
     tok.attrSet('id', id);
+    tok.attrSet('tabindex', '-1');
   });
 });
 
@@ -76,6 +89,14 @@ function isoDate(value) {
   return String(value).slice(0, 10);
 }
 
+function outlineOf(html) {
+  return [...html.matchAll(/<h([23])[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) => ({
+    id: m[2],
+    text: m[3].replace(/<[^>]+>/g, ''),
+    level: Number(m[1]),
+  }));
+}
+
 function loadPosts(lang) {
   const dir = join(ROOT, 'content/blog', lang);
   if (!existsSync(dir)) return [];
@@ -84,6 +105,7 @@ function loadPosts(lang) {
     .map((f) => {
       const file = join(dir, f);
       const { data, content } = matter(readFileSync(file, 'utf8'));
+      const html = md.render(content);
       return {
         lang,
         stem: f.replace(/\.md$/, ''),
@@ -94,7 +116,8 @@ function loadPosts(lang) {
         date: isoDate(data.date),
         group: data.group || 'notes',
         order: Number(data.order ?? 100),
-        html: md.render(content),
+        html,
+        outline: outlineOf(html),
       };
     })
     .sort((a, b) => a.order - b.order || a.stem.localeCompare(b.stem));
@@ -114,6 +137,14 @@ function esc(s) {
 
 function urlFor(lang, stem) {
   return `${SITE}${LANGS[lang].dir}/blog/${stem}/`;
+}
+
+function blogUrl(lang) {
+  return `${SITE}${LANGS[lang].dir}/blog/`;
+}
+
+function homeUrl(lang) {
+  return `${SITE}${LANGS[lang].dir}/`;
 }
 
 function sidebarHtml(lang, currentStem, outline) {
@@ -138,15 +169,20 @@ function sidebarHtml(lang, currentStem, outline) {
   return out.join('\n');
 }
 
-function navHtml(lang) {
-  return site.nav[lang].map((l) => `    <a href="${l.href}">${esc(l.label)}</a>`).join('\n');
+function navHtml(lang, currentHref) {
+  return site.nav[lang]
+    .map((l) => {
+      const cur = l.href === currentHref ? ' aria-current="page"' : '';
+      return `    <a href="${l.href}"${cur}>${esc(l.label)}</a>`;
+    })
+    .join('\n');
 }
 
 function fill(tpl, vars) {
   return tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : ''));
 }
 
-function page({ lang, stem, title, desc, body, jsonld, ogType, outline, canonical, altCanonical }) {
+function page({ lang, stem, title, desc, body, jsonld, ogType, outline, canonical, altCanonical, currentHref, navw }) {
   const L = LANGS[lang];
   const altUrl = altCanonical || urlFor(L.alt, stem);
   const sw = site.switch[lang];
@@ -164,74 +200,38 @@ function page({ lang, stem, title, desc, body, jsonld, ogType, outline, canonica
     jsonld,
     body,
     sidebar: sidebarHtml(lang, stem, outline),
-    nav: navHtml(lang),
+    nav: navHtml(lang, currentHref),
     site: SITE,
     repo: site.repo,
-    homeHref: lang === 'zh' ? '/zh/' : '/',
-    blogHref: lang === 'zh' ? '/zh/blog/' : '/blog/',
+    homeHref: L.dir ? '/zh/' : '/',
+    blogHref: L.dir ? '/zh/blog/' : '/blog/',
     blogLabel: lang === 'zh' ? '博客' : 'Blog',
     switchHref: altUrl,
     switchLabel: sw.label,
     switchHreflang: sw.hreflang,
     switchAria: sw.aria,
     toggleAria: lang === 'zh' ? '展开或收起侧栏' : 'Toggle sidebar',
+    skipLabel: lang === 'zh' ? '跳到正文' : 'Skip to content',
+    navLabel: lang === 'zh' ? '主导航' : 'Main',
+    sidebarLabel: lang === 'zh' ? '侧栏目录' : 'Sidebar',
+    resizeLabel: lang === 'zh' ? '拖动调整侧栏宽度（左右方向键也可）' : 'Resize the sidebar (arrow keys work too)',
     adSlot: site.ad.slot,
+    navw: String(navw || 272),
   };
   return fill(layout, vars);
 }
 
-// ---------------------------------------------------------------- pages
-
-function articlePage(lang, p) {
-  const L = LANGS[lang];
-  const url = urlFor(lang, p.stem);
-  const dateLine = p.date;
-  const body = `<article class="prose">
-  <h1>${esc(p.title)}</h1>
-  <p class="meta">${esc(dateLine)}</p>
-${p.html}
-</article>`;
-  const jsonld = JSON.stringify(
-    {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BlogPosting',
-          '@id': `${url}#post`,
-          headline: p.title,
-          description: p.desc,
-          datePublished: p.date,
-          inLanguage: lang,
-          url,
-          publisher: { '@id': `${SITE}/#app` },
-          mainEntityOfPage: { '@id': `${url}#post` },
-        },
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'SpinIP', item: `${SITE}/` },
-            { '@type': 'ListItem', position: 2, name: lang === 'zh' ? '博客' : 'Blog', item: `${SITE}${L.dir}/blog/` },
-            { '@type': 'ListItem', position: 3, name: p.title },
-          ],
-        },
-      ],
-    },
-    null,
-    2,
-  );
-  return page({ lang, stem: p.stem, title: p.title, desc: p.desc, body, jsonld, ogType: 'article' });
+function jsonLd(obj) {
+  return JSON.stringify(obj, null, 2).replace(/</g, '\\u003c');
 }
 
-function indexPage(lang) {
+// ---------------------------------------------------------------- articles
+
+function postListHtml(lang, groups) {
   const L = LANGS[lang];
-  const stem = 'index';
-  const title = lang === 'zh' ? '博客' : 'Blog';
-  const desc =
-    lang === 'zh'
-      ? '从一台机器测量 CDN 边缘的场景指南，以及背后的设计与结算笔记。'
-      : 'Field guides for measuring CDN edges from one machine, plus the design and ship notes behind them.';
   const blocks = [];
   for (const g of site.groups) {
+    if (groups && !groups.includes(g.id)) continue;
     const items = posts[lang].filter((p) => p.group === g.id);
     if (!items.length) continue;
     blocks.push(`  <p class="groupname">${esc(g[lang])}</p>
@@ -248,37 +248,141 @@ ${items
   .join('\n')}
   </ul>`);
   }
+  return blocks.join('\n');
+}
+
+function articlePage(lang, p) {
+  const L = LANGS[lang];
+  const url = urlFor(lang, p.stem);
+  const list = posts[lang];
+  const idx = list.findIndex((x) => x.stem === p.stem);
+  const prev = idx > 0 ? list[idx - 1] : null;
+  const next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
+
+  const nav = [];
+  nav.push(`  <a class="back" href="${L.dir}/blog/">${lang === 'zh' ? '← 返回博客' : '← Back to the blog'}</a>`);
+  if (prev) {
+    nav.push(
+      `  <a href="${L.dir}/blog/${prev.stem}/"><span class="k">${lang === 'zh' ? '上一篇' : 'Previous'}</span>${esc(prev.title)}</a>`,
+    );
+  }
+  if (next) {
+    nav.push(
+      `  <a href="${L.dir}/blog/${next.stem}/"><span class="k">${lang === 'zh' ? '下一篇' : 'Next'}</span>${esc(next.title)}</a>`,
+    );
+  }
+
+  const body = `<article class="prose">
+  <p class="crumbs"><a href="${L.dir ? '/zh/' : '/'}">SpinIP</a> › <a href="${L.dir}/blog/">${lang === 'zh' ? '博客' : 'Blog'}</a> › ${esc(p.title)}</p>
+  <h1>${esc(p.title)}</h1>
+  <p class="meta">${esc(p.date)}</p>
+${p.html}
+  <nav class="postnav" aria-label="${lang === 'zh' ? '继续读' : 'Keep reading'}">
+${nav.join('\n')}
+  </nav>
+</article>`;
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ORG,
+      {
+        '@type': 'BlogPosting',
+        '@id': `${url}#post`,
+        headline: p.title,
+        description: p.desc,
+        datePublished: p.date,
+        dateModified: p.mtime.toISOString().slice(0, 10),
+        inLanguage: lang,
+        url,
+        author: { '@id': `${SITE}/#app` },
+        publisher: { '@id': `${SITE}/#app` },
+        isPartOf: { '@id': `${blogUrl(lang)}#blog` },
+        mainEntityOfPage: { '@id': `${url}#post` },
+      },
+      {
+        '@type': 'Blog',
+        '@id': `${blogUrl(lang)}#blog`,
+        url: blogUrl(lang),
+        name: lang === 'zh' ? 'SpinIP 博客' : 'SpinIP Blog',
+        inLanguage: lang,
+        publisher: { '@id': `${SITE}/#app` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'SpinIP', item: homeUrl(lang) },
+          { '@type': 'ListItem', position: 2, name: lang === 'zh' ? '博客' : 'Blog', item: blogUrl(lang) },
+          { '@type': 'ListItem', position: 3, name: p.title, item: url },
+        ],
+      },
+    ],
+  };
+
+  return page({
+    lang,
+    stem: p.stem,
+    title: p.title,
+    desc: p.desc,
+    body,
+    jsonld: jsonLd(ld),
+    ogType: 'article',
+    outline: p.outline,
+    currentHref: L.dir ? '/zh/blog/' : '/blog/',
+  });
+}
+
+// ---------------------------------------------------------------- index
+
+function indexPage(lang) {
+  const L = LANGS[lang];
+  const title = lang === 'zh' ? '博客' : 'Blog';
+  const desc =
+    lang === 'zh'
+      ? '从一台机器测量 CDN 边缘的场景指南，以及背后的设计与结算笔记。'
+      : 'Field guides for measuring CDN edges from one machine, plus the design and ship notes behind them.';
   const body = `<article class="prose">
   <h1>${esc(title)}</h1>
-  <p class="meta">${posts[lang].length} posts · ${esc(site.tagline)}</p>
-${blocks.join('\n')}
+  <p class="meta">${posts[lang].length} ${lang === 'zh' ? '篇文章' : 'posts'} · ${esc(site.tagline[lang])}</p>
+${postListHtml(lang, null)}
 </article>`;
-  const jsonld = JSON.stringify(
-    {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Blog',
-          '@id': `${SITE}${L.dir}/blog/#blog`,
-          url: `${SITE}${L.dir}/blog/`,
-          name: `SpinIP ${title}`,
-          inLanguage: lang,
-          description: desc,
-          publisher: { '@id': `${SITE}/#app` },
-          blogPost: posts[lang].map((p) => ({
-            '@type': 'BlogPosting',
-            headline: p.title,
-            description: p.desc,
-            datePublished: p.date,
-            url: urlFor(lang, p.stem),
-          })),
-        },
-      ],
-    },
-    null,
-    2,
-  );
-  return page({ lang, stem, title, desc, body, jsonld, ogType: 'website' });
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ORG,
+      {
+        '@type': 'Blog',
+        '@id': `${blogUrl(lang)}#blog`,
+        url: blogUrl(lang),
+        name: `SpinIP ${title}`,
+        inLanguage: lang,
+        description: desc,
+        publisher: { '@id': `${SITE}/#app` },
+        blogPost: posts[lang].map((p) => ({
+          '@type': 'BlogPosting',
+          '@id': `${urlFor(lang, p.stem)}#post`,
+          headline: p.title,
+          description: p.desc,
+          datePublished: p.date,
+          dateModified: p.mtime.toISOString().slice(0, 10),
+          url: urlFor(lang, p.stem),
+          author: { '@id': `${SITE}/#app` },
+        })),
+      },
+    ],
+  };
+  return page({
+    lang,
+    stem: 'index',
+    title,
+    desc,
+    body,
+    jsonld: jsonLd(ld),
+    ogType: 'website',
+    canonical: blogUrl(lang),
+    altCanonical: blogUrl(L.alt),
+    currentHref: L.dir ? '/zh/blog/' : '/blog/',
+  });
 }
 
 // ---------------------------------------------------------------- pages
@@ -288,53 +392,47 @@ function loadPage(lang) {
   if (!existsSync(file)) return null;
   const { data, content } = matter(readFileSync(file, 'utf8'));
   const html = md.render(content);
-  const outline = [...html.matchAll(/<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g)].map((m) => ({
-    id: m[2],
-    text: m[3].replace(/<[^>]+>/g, ''),
-    level: Number(m[1]),
-  }));
-  return { title: data.title || site.name, desc: data.desc || '', html, outline };
+  return { title: data.title || site.name, desc: data.desc || '', html, outline: outlineOf(html) };
 }
 
 function landingPage(lang) {
   const p = loadPage(lang);
   if (!p) return null;
   const L = LANGS[lang];
-  const url = `${SITE}${L.dir}/`;
-  const altUrl = `${SITE}${LANGS[L.alt].dir}/`;
+  const url = homeUrl(lang);
   const body = `<article class="prose landing">
   <h1>${esc(p.title)}</h1>
 ${p.html}
+  <h2>${esc(lang === 'zh' ? '站内文章' : 'From the blog')}</h2>
+${postListHtml(lang, null)}
 </article>`;
-  const jsonld = JSON.stringify(
-    {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'WebSite',
-          '@id': `${url}#website`,
-          url,
-          name: site.name,
-          inLanguage: lang,
-          description: p.desc,
-          publisher: { '@id': `${SITE}/#app` },
-        },
-      ],
-    },
-    null,
-    2,
-  );
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ORG,
+      {
+        '@type': 'WebSite',
+        '@id': `${url}#website`,
+        url,
+        name: site.name,
+        inLanguage: lang,
+        description: p.desc,
+        publisher: { '@id': `${SITE}/#app` },
+      },
+    ],
+  };
   return page({
     lang,
     stem: '__home__',
     title: p.title,
     desc: p.desc,
     body,
-    jsonld,
+    jsonld: jsonLd(ld),
     ogType: 'website',
     outline: p.outline,
     canonical: url,
-    altCanonical: altUrl,
+    altCanonical: homeUrl(L.alt),
+    currentHref: L.dir ? '/zh/' : '/',
   });
 }
 
@@ -362,54 +460,51 @@ write('style.css', css);
 
 const sitemapEntries = [];
 
+function entry(loc, lastmod, alts) {
+  sitemapEntries.push(
+    `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n` +
+      alts.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />\n`).join('') +
+      `  </url>\n`,
+  );
+}
+
 const newest = (lang) => {
   const times = posts[lang].map((p) => p.mtime.getTime());
   return new Date(times.length ? Math.max(...times) : Date.now()).toISOString().slice(0, 10);
 };
 
-function altsFor(stem) {
-  const en = byStem.en.get(stem);
-  const zh = byStem.zh.get(stem);
-  const list = [];
-  if (en) list.push({ hreflang: 'en', href: urlFor('en', stem) });
-  if (zh) list.push({ hreflang: 'zh', href: urlFor('zh', stem) });
-  list.push({ hreflang: 'x-default', href: urlFor('en', stem) });
-  return list;
-}
-
 for (const lang of ['en', 'zh']) {
   const L = LANGS[lang];
-  const homeAlts = [
-    { hreflang: 'en', href: `${SITE}/` },
-    { hreflang: 'zh', href: `${SITE}/zh/` },
-    { hreflang: 'x-default', href: `${SITE}/` },
-  ];
-  sitemapEntries.push(
-    `  <url>\n    <loc>${SITE}${L.dir}/</loc>\n    <lastmod>${newest(lang)}</lastmod>\n` +
-      homeAlts.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />\n`).join('') +
-      `  </url>\n`,
+  entry(
+    homeUrl(lang),
+    newest(lang),
+    [
+      { hreflang: 'en', href: homeUrl('en') },
+      { hreflang: 'zh-Hans', href: homeUrl('zh') },
+      { hreflang: 'x-default', href: homeUrl('en') },
+    ],
   );
-  const blogAlts = [
-    { hreflang: 'en', href: `${SITE}/blog/` },
-    { hreflang: 'zh', href: `${SITE}/zh/blog/` },
-    { hreflang: 'x-default', href: `${SITE}/blog/` },
-  ];
-  sitemapEntries.push(
-    `  <url>\n    <loc>${SITE}${L.dir}/blog/</loc>\n    <lastmod>${newest(lang)}</lastmod>\n` +
-      blogAlts.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />\n`).join('') +
-      `  </url>\n`,
+  entry(
+    blogUrl(lang),
+    newest(lang),
+    [
+      { hreflang: 'en', href: blogUrl('en') },
+      { hreflang: 'zh-Hans', href: blogUrl('zh') },
+      { hreflang: 'x-default', href: blogUrl('en') },
+    ],
   );
 }
 
 for (const stem of new Set([...byStem.en.keys(), ...byStem.zh.keys()])) {
-  const p = byStem.en.get(stem) || byStem.zh.get(stem);
-  const lastmod = p.mtime.toISOString().slice(0, 10);
-  const alts = altsFor(stem);
-  sitemapEntries.push(
-    `  <url>\n    <loc>${urlFor('en', stem)}</loc>\n    <lastmod>${lastmod}</lastmod>\n` +
-      alts.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />\n`).join('') +
-      `  </url>\n`,
-  );
+  const alts = [];
+  if (byStem.en.has(stem)) alts.push({ hreflang: 'en', href: urlFor('en', stem) });
+  if (byStem.zh.has(stem)) alts.push({ hreflang: 'zh-Hans', href: urlFor('zh', stem) });
+  alts.push({ hreflang: 'x-default', href: urlFor('en', stem) });
+  for (const lang of ['en', 'zh']) {
+    const p = byStem[lang].get(stem);
+    if (!p) continue;
+    entry(urlFor(lang, stem), p.mtime.toISOString().slice(0, 10), alts);
+  }
 }
 
 write(
@@ -429,6 +524,12 @@ Disallow: /scripts/
 Allow: /llms.txt
 Allow: /install.sh
 
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: ${SITE}/sitemap.xml
 `,
 );
@@ -442,11 +543,11 @@ for (const lang of ['en', 'zh']) {
   const L = LANGS[lang];
   const dir = join(OUT, `${L.dir}/blog`);
   if (!existsSync(dir)) continue;
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    if (!byStem[lang].has(entry.name)) {
-      rmSync(join(dir, entry.name), { recursive: true, force: true });
-      console.log(`removed stale ${L.dir}/blog/${entry.name}`);
+  for (const item of readdirSync(dir, { withFileTypes: true })) {
+    if (!item.isDirectory()) continue;
+    if (!byStem[lang].has(item.name)) {
+      rmSync(join(dir, item.name), { recursive: true, force: true });
+      console.log(`removed stale ${L.dir}/blog/${item.name}`);
     }
   }
 }

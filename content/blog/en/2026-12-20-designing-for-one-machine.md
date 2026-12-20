@@ -33,16 +33,16 @@ What follows is the ledger: the reasoning committed before the code, so the impl
 
 ## FAQ
 
-**Does `--lite` change who wins?**
+### Does `--lite` change who wins?
 It can, slightly, in throughput ordering — a 64 KB burst rate is noisier than a two-second window. Handshake and TTFB ordering is unaffected, and drift-class problems (the reason the mode exists) are decided by exactly those columns. Lite and full measurements never share a cache entry, so a mode switch never silently rewrites history.
 
-**Can `--prefer` pin me to a slower provider?**
+### Can `--prefer` pin me to a slower provider?
 It can restrict the race to a provider that loses — that is what a preference means. It cannot hide that fact: the dns-default baseline is still measured, the verdict line still compares, and if the preferred provider has zero candidates the run falls back to the full pool and says why.
 
-**Why report failure layers instead of retrying harder?**
+### Why report failure layers instead of retrying harder?
 Because the failure is information. A TCP-dead candidate and an SNI-refused edge imply opposite next actions — one is a routing problem, the other a configuration boundary. Retrying blurs them; attribution hands the decision to the person who can make it.
 
-**When is the full two-second window worth the bytes?**
+### When is the full two-second window worth the bytes?
 When you are pinning and throughput is the point — an unmetered link preparing an `apply`, or a one-off deep measurement. Daily drift checks on a metered link are exactly what `--lite` is for.
 
 ## Keep reading

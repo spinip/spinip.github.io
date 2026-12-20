@@ -17,7 +17,7 @@ order: 7
 
 ## The traffic meter
 
-The design post said a lite scan should land "well under 2 MB". Payload arithmetic agrees: ~60 TLS handshakes at 3–5 KB of certificate chain each, plus 15 downloads capped at 64 KB, is roughly 1.3 MB of application bytes. But meters do not count payloads — they count wire. Snapshotting the interface counters before and after a real `spinip check cloudflare --lite --force` measured **2.8 MB down + 0.7 MB up**: TCP/IP framing, TLS record overhead, ACKs and retransmits all ride along.
+The design post said a lite scan should land "well under 2 MB". Payload arithmetic agrees: ~60 TLS handshakes at 3–5 KiB of certificate chain each, plus 15 downloads capped at 64 KB, is roughly 1.3 MB of application bytes. But meters do not count payloads — they count wire. Snapshotting the interface counters before and after a real `spinip check cloudflare --lite --force` measured **2.8 MB down + 0.7 MB up**: TCP/IP framing, TLS record overhead, ACKs and retransmits all ride along.
 
 Two conclusions. First: the help text now promises "a few MB on the wire" — a metered user budgets wire bytes, and the docs should speak their unit. Second: the full scan on the same link, same minute, moved 3.5 MB down + 1.1 MB up — barely more — because the local edges were modest that hour. That is exactly the wrong conclusion to draw locally: the full scan's cost is *unbounded* (a couple of 20 MB/s finalists push it to 100–300 MB), while lite's is a *ceiling that does not move with link speed*. A meter on a quiet evening understates the mode's whole point: not "somewhat less traffic" but "a constant budget, whatever the pipe".
 
@@ -57,14 +57,14 @@ The CI runner whose dependency flapped while the vendor's DNS TTL caught up gets
 
 ## FAQ
 
-**Is a lite ranking trustworthy enough to `apply` from?**
+### Is a lite ranking trustworthy enough to `apply` from?
 For drift-class problems — the cross-ocean detours the mode exists for — handshake and TTFB decide, and they are unaffected by the cap. Throughput under lite is a labeled burst rate; if you are pinning specifically to maximize sustained download speed on an unmetered link, run the full window for that decision.
 
-**Why does `--prefer` refuse to run next to a preset?**
+### Why does `--prefer` refuse to run next to a preset?
 A named preset already *is* one provider — filtering a one-provider race by provider is a no-op with a flag on it. Parse-time rejection beats a silent no-op.
 
-**Are the old caches still valid?**
-Yes. The new `http` field defaults to 0 and old entries parse as "no status seen"; lite writes to suffixed keys (`preset_cloudflare_lite.json`) that simply did not exist before. Nothing migrates, nothing breaks.
+### Are the old caches still valid?
+Yes. The new `http` field defaults to 0 and old entries parse as "no status seen"; lite writes to its own cache key (`preset:cloudflare@lite`, on disk `preset_cloudflare_lite.json`), which simply did not exist before. Nothing migrates, nothing breaks.
 
 ## Keep reading
 

@@ -23,7 +23,7 @@ curl -fsSL https://spinip.github.io/install.sh | sh
   <div class="card">
     <h3>From source</h3>
     <p>Zig 0.17.1, about 95% standard library:</p>
-    <p><code>git clone https://github.com/spinip/spinip &amp;&amp; cd spinip &amp;&amp; zig build -Doptimize=Release</code></p>
+    <p><code>git clone https://github.com/spinip/spinip &amp;&amp; cd spinip &amp;&amp; zig build -Doptimize=ReleaseFast</code></p>
   </div>
 </div>
 
@@ -38,7 +38,7 @@ spinip clean                  # hand everything back to DNS
 ```
 
 - **Zero daemon** — runs once and exits; nothing stays resident.
-- **One static binary** — 1–2 MB per platform: macOS, Linux and Windows on amd64 and arm64.
+- **One static binary** — about 1–2 MB after stripping (ReleaseFast): macOS, Linux and Windows on amd64 and arm64.
 - **Three sources, one interface** — official CDN ranges, global DoH answers, or your own list in `spinip.json`.
 
 ## How it measures
@@ -71,7 +71,7 @@ No. SpinIP runs once and exits. The optional `service` verb only registers a sch
 
 ### Which providers can it benchmark?
 
-Eight presets, all from official unauthenticated feeds: Cloudflare, Fastly, CloudFront, Bunny, Gcore, Imperva, CacheFly, Azure Front Door. Any other site can be tested by domain.
+Eight presets, all from official unauthenticated feeds: Cloudflare, Fastly, CloudFront, Bunny, Gcore, Imperva, CacheFly, Azure Front Door. Any other site can be tested by domain. [How each one was admitted →](/blog/2026-12-20-how-spinip-picks-cdn-presets/)
 
 ### What does a pin change?
 
@@ -79,4 +79,4 @@ The edge DNS picks for you can be the slow one from your network. A pin trades t
 
 ### Where can I read more?
 
-The [field guides](https://spinip.github.io/blog/) walk through five real networks: multi-CDN steering seen from one machine, settlement detours, metered links, failure attribution by layer, and faster launcher and model downloads.
+The [field guides](/blog/) walk through five field guides: multi-CDN steering seen from one machine, settlement detours, metered links, failure attribution by layer, and faster launcher and model downloads.

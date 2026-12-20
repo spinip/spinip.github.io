@@ -23,7 +23,7 @@ curl -fsSL https://spinip.github.io/install.sh | sh
   <div class="card">
     <h3>从源码构建</h3>
     <p>Zig 0.17.1，约 95% 标准库：</p>
-    <p><code>git clone https://github.com/spinip/spinip &amp;&amp; cd spinip &amp;&amp; zig build -Doptimize=Release</code></p>
+    <p><code>git clone https://github.com/spinip/spinip &amp;&amp; cd spinip &amp;&amp; zig build -Doptimize=ReleaseFast</code></p>
   </div>
 </div>
 
@@ -38,7 +38,7 @@ spinip clean                  # 全部交还给 DNS
 ```
 
 - **零驻留** —— 跑一次就退出，什么都不留在后台。
-- **单个静态二进制** —— 每平台 1–2 MB：macOS、Linux、Windows，amd64 与 arm64。
+- **单个静态二进制** —— strip 后约 1–2 MB（ReleaseFast）：macOS、Linux、Windows，amd64 与 arm64。
 - **三种来源，一个接口** —— 官方 CDN 网段、全球 DoH 应答，或你自己写在 `spinip.json` 里的清单。
 
 ## 怎么测
@@ -71,7 +71,7 @@ spinip clean                  # 全部交还给 DNS
 
 ### 能测哪些厂商？
 
-八个预设，全部来自官方免鉴权的源：Cloudflare、Fastly、CloudFront、Bunny、Gcore、Imperva、CacheFly、Azure Front Door。别的站点可以按域名测。
+八个预设，全部来自官方免鉴权的源：Cloudflare、Fastly、CloudFront、Bunny、Gcore、Imperva、CacheFly、Azure Front Door。别的站点可以按域名测。[每家是怎么通过准入的 →](/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/)
 
 ### 钉住改变了什么？
 
@@ -79,4 +79,4 @@ DNS 替你挑的边缘，可能正好是你网络上的慢的那个。钉住是�
 
 ### 还能读到什么？
 
-[场景指南](https://spinip.github.io/zh/blog/)走过五张真实的网：多 CDN 调度、结算绕路、计量网络、按层归因，以及游戏与模型下载提速。
+[场景指南](/zh/blog/)里有五篇场景指南：多 CDN 调度、结算绕路、计量网络、按层归因，以及游戏与模型下载提速。

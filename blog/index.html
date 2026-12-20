@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Blog — SpinIP</title>
 <meta name="description" content="Field guides for measuring CDN edges from one machine, plus the design and ship notes behind them." />
-<link rel="canonical" href="https://spinip.github.io/blog/index/" />
+<link rel="canonical" href="https://spinip.github.io/blog/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
 
@@ -13,10 +13,11 @@
 <meta property="og:site_name" content="SpinIP" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="zh_CN" />
-<meta property="og:url" content="https://spinip.github.io/blog/index/" />
+<meta property="og:url" content="https://spinip.github.io/blog/" />
 <meta property="og:title" content="Blog — SpinIP" />
 <meta property="og:description" content="Field guides for measuring CDN edges from one machine, plus the design and ship notes behind them." />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+<meta property="og:image:alt" content="SpinIP" />
 
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Blog — SpinIP" />
@@ -25,14 +26,20 @@
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
 <link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
-<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/index/" />
-<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/index/" />
-<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/index/" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/" />
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://spinip.github.io/#app",
+      "name": "SpinIP",
+      "url": "https://spinip.github.io/"
+    },
     {
       "@type": "Blog",
       "@id": "https://spinip.github.io/blog/#blog",
@@ -46,66 +53,111 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/blog/2026-12-20-your-path-not-the-average/#post",
           "headline": "Your speed is one path, not an average",
           "description": "A CDN scheduler optimizes the average over millions of users; your machine sits on one path. See the domain's full candidate pool from your own chair, measure it, and pin the winner.",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/blog/2026-12-20-your-path-not-the-average/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-your-path-not-the-average/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/blog/2026-12-20-traffic-follows-billing/#post",
           "headline": "Traffic follows billing, not geography",
           "description": "The CDN has a datacenter in your city and your packets still cross an ocean. Routes follow pricing; scanning the provider's whole published space finds the locally-peered sibling range.",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/blog/2026-12-20-traffic-follows-billing/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-traffic-follows-billing/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/#post",
           "headline": "Metered links: a full ranking for a few MB",
           "description": "On Starlink and per-GB hotspots, a full edge ranking costs a constant few MB on the wire, whatever the link speed. Handshake and TTFB decide distance-class questions anyway.",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/blog/2026-12-20-attribute-by-layer/#post",
           "headline": "Attribute by layer, then move the traffic",
           "description": "One rack, one dependency, the status page green: label each candidate that stopped tcp / tls / http and each layer points at a different next step — move now, or stop and read.",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/blog/2026-12-20-attribute-by-layer/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-attribute-by-layer/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/blog/2026-12-20-faster-game-downloads/#post",
           "headline": "Faster game and model downloads",
           "description": "Launchers and model hubs download from CDNs but never say which edge you got. Find the domain, race its edges with its own SNI, pin the winner, revert anytime.",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/blog/2026-12-20-faster-game-downloads/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-faster-game-downloads/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/#post",
           "headline": "Designing for one machine",
           "description": "Design notes, on the record before the code: a metered measurement mode, a provider preference that never bends facts, and failure attribution by layer.",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/blog/2026-12-20-what-the-meters-said/#post",
           "headline": "What the meters said",
           "description": "Ship notes after the code: --lite against real interface counters, --prefer against real DNS answers, statuses made visible — settled against the design post line by line.",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/blog/2026-12-20-what-the-meters-said/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-what-the-meters-said/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/#post",
           "headline": "Pin what you measured",
           "description": "Where the accessibility guarantee comes from, what a pin spends on it, and the construction rule that keeps the trade honest: the measured SNI is the pinned hostname.",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/#post",
           "headline": "Eight CDNs, one admission bar",
           "description": "How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and a ledger of how each provider met them.",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         }
       ]
     }
@@ -117,28 +169,30 @@
 </head>
 <body>
 
-<div class="top">
-  <button class="iconbtn" id="navtoggle" aria-label="Toggle sidebar" title="Toggle sidebar">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <button class="iconbtn" id="navtoggle" aria-expanded="true" aria-controls="sidebar" aria-label="Toggle sidebar" title="Toggle sidebar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
       <path d="M3 6h18M3 12h18M3 18h18" />
     </svg>
   </button>
   <a class="brand" href="/">SpinIP</a>
-  <nav>
+  <nav aria-label="Main">
     <a href="/">Home</a>
-    <a href="/blog/">Blog</a>
+    <a href="/blog/" aria-current="page">Blog</a>
   </nav>
-  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub — SpinIP repository" rel="noopener">
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
       <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
     </svg>
   </a>
-  <a class="langswitch" href="https://spinip.github.io/zh/blog/index/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
-</div>
+  <a class="langswitch" href="https://spinip.github.io/zh/blog/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</header>
 
 <div class="layout">
-<aside class="sidebar" id="sidebar">
-  <nav class="side-nav">
+<aside class="sidebar" id="sidebar" aria-label="Sidebar">
+  <nav class="side-nav" aria-label="Sidebar">
     <h3>Field guides</h3>
     <a class="item" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a>
     <a class="item" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography</a>
@@ -158,10 +212,13 @@
   <div class="ad">
     <div class="slot" id="adslot" data-ad-slot="carbon"></div>
   </div>
-  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" tabindex="0"
+       aria-label="Resize the sidebar (arrow keys work too)" aria-valuemin="200" aria-valuemax="480" aria-valuenow="272"></div>
 </aside>
 
-<main>
+<div class="overlay" id="overlay" hidden></div>
+
+<main id="main" tabindex="-1">
 <article class="prose">
   <h1>Blog</h1>
   <p class="meta">9 posts · Speed-pin the fastest edge IPs to your /etc/hosts.</p>
@@ -230,48 +287,158 @@
 </div>
 
 <footer>
-  <p><a href="/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/zh/blog/index/" hreflang="zh" lang="zh">中文</a></p>
+  <p><a href="/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip" rel="noopener">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/zh/blog/" hreflang="zh" lang="zh">中文</a></p>
 </footer>
 
 <script>
 (function () {
   var root = document.documentElement, body = document.body;
   var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+  var MIN_W = 200, MAX_W = 480, NARROW = '(max-width: 920px)';
 
-  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
-  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
-  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
 
   var toggle = document.getElementById('navtoggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var handle = document.getElementById('navresize');
+  var isNarrow = function () { return window.matchMedia(NARROW).matches; };
+
+  function currentWidth() {
+    var w = parseInt(get(WIDTH_KEY) || '', 10);
+    if (w >= MIN_W && w <= MAX_W) root.style.setProperty('--navw', w + 'px');
+    var applied = parseInt(root.style.getPropertyValue('--navw') || '', 10);
+    return applied || 272;
+  }
+
+  function syncToggle() {
+    var open = isNarrow()
+      ? body.classList.contains('nav-open')
+      : !body.classList.contains('nav-off');
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function setWidth(w) {
+    w = Math.min(MAX_W, Math.max(MIN_W, w));
+    root.style.setProperty('--navw', w + 'px');
+    set(WIDTH_KEY, String(w));
+    handle.setAttribute('aria-valuenow', String(w));
+  }
+
+  currentWidth();
+  if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
+  syncToggle();
+
   toggle.addEventListener('click', function () {
-    if (window.matchMedia('(max-width: 920px)').matches) {
-      body.classList.toggle('nav-open');
+    if (isNarrow()) {
+      var open = body.classList.toggle('nav-open');
+      body.classList.remove('nav-off');
+      overlay.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      syncToggle();
+      if (open) {
+        var first = sidebar.querySelector('a');
+        if (first) first.focus();
+      } else {
+        toggle.focus();
+      }
       return;
     }
-    body.classList.toggle('nav-off');
-    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+    var off = body.classList.toggle('nav-off');
+    set(OFF_KEY, off ? '1' : '0');
+    syncToggle();
   });
 
-  var handle = document.getElementById('navresize');
+  overlay.addEventListener('click', function () {
+    body.classList.remove('nav-open');
+    overlay.hidden = true;
+    document.documentElement.style.overflow = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+      body.classList.remove('nav-open');
+      overlay.hidden = true;
+      document.documentElement.style.overflow = '';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+
+  // drag to resize (pointer events: mouse, pen and touch)
   var dragging = false;
-  handle.addEventListener('mousedown', function (e) {
+  handle.addEventListener('pointerdown', function (e) {
     dragging = true;
+    body.classList.add('resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
     e.preventDefault();
-    document.body.style.cursor = 'col-resize';
-    document.body.style.userSelect = 'none';
   });
-  window.addEventListener('mousemove', function (e) {
-    if (!dragging) return;
-    var w = Math.min(480, Math.max(200, e.clientX));
-    root.style.setProperty('--navw', w + 'px');
-    localStorage.setItem(WIDTH_KEY, String(w));
+  handle.addEventListener('pointermove', function (e) {
+    if (dragging) setWidth(e.clientX);
   });
-  window.addEventListener('mouseup', function () {
+  handle.addEventListener('pointerup', function (e) {
     if (!dragging) return;
     dragging = false;
-    document.body.style.cursor = '';
-    document.body.style.userSelect = '';
+    body.classList.remove('resizing');
+    try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
   });
+  handle.addEventListener('pointercancel', function () {
+    dragging = false;
+    body.classList.remove('resizing');
+  });
+
+  // keyboard resize
+  handle.addEventListener('keydown', function (e) {
+    var w = currentWidth(), step = e.shiftKey ? 40 : 12;
+    if (e.key === 'ArrowLeft') { setWidth(w - step); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setWidth(w + step); e.preventDefault(); }
+  });
+
+  // keep other tabs in sync
+  window.addEventListener('storage', function (e) {
+    if (e.key === WIDTH_KEY && e.newValue) {
+      var w = parseInt(e.newValue, 10);
+      if (w >= MIN_W && w <= MAX_W) {
+        root.style.setProperty('--navw', w + 'px');
+        handle.setAttribute('aria-valuenow', String(w));
+      }
+    }
+    if (e.key === OFF_KEY && !isNarrow()) {
+      body.classList.toggle('nav-off', e.newValue === '1');
+      syncToggle();
+    }
+  });
+
+  // anchor targets: focus them so keyboard and screen readers follow
+  function focusHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) el.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', focusHash);
+  focusHash();
+
+  // scroll spy: highlight the section you are reading
+  var anchors = [].slice.call(sidebar.querySelectorAll('a.anchor'));
+  if (anchors.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible[en.target.id] = en.isIntersecting;
+        if (en.isIntersecting) {
+          anchors.forEach(function (a) { a.classList.remove('current'); });
+          var a = byId[en.target.id];
+          if (a) a.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+    [].slice.call(document.querySelectorAll('main h2[id], main h3[id]')).forEach(function (h) { io.observe(h); });
+  }
 })();
 </script>
 

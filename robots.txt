@@ -5,4 +5,10 @@ Disallow: /scripts/
 Allow: /llms.txt
 Allow: /install.sh
 
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: https://spinip.github.io/sitemap.xml

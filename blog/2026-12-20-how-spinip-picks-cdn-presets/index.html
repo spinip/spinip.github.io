@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Eight CDNs, one admission bar — SpinIP</title>
 <meta name="description" content="How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and a ledger of how each provider met them." />
 <link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/" />
@@ -17,6 +17,7 @@
 <meta property="og:title" content="Eight CDNs, one admission bar — SpinIP" />
 <meta property="og:description" content="How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and a ledger of how each provider met them." />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+<meta property="og:image:alt" content="SpinIP" />
 
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Eight CDNs, one admission bar — SpinIP" />
@@ -34,18 +35,41 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://spinip.github.io/#app",
+      "name": "SpinIP",
+      "url": "https://spinip.github.io/"
+    },
+    {
       "@type": "BlogPosting",
       "@id": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/#post",
       "headline": "Eight CDNs, one admission bar",
       "description": "How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and a ledger of how each provider met them.",
       "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
       "inLanguage": "en",
       "url": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/",
+      "author": {
+        "@id": "https://spinip.github.io/#app"
+      },
       "publisher": {
         "@id": "https://spinip.github.io/#app"
       },
+      "isPartOf": {
+        "@id": "https://spinip.github.io/blog/#blog"
+      },
       "mainEntityOfPage": {
         "@id": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/#post"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://spinip.github.io/blog/#blog",
+      "url": "https://spinip.github.io/blog/",
+      "name": "SpinIP Blog",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
       }
     },
     {
@@ -66,7 +90,8 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Eight CDNs, one admission bar"
+          "name": "Eight CDNs, one admission bar",
+          "item": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/"
         }
       ]
     }
@@ -78,28 +103,40 @@
 </head>
 <body>
 
-<div class="top">
-  <button class="iconbtn" id="navtoggle" aria-label="Toggle sidebar" title="Toggle sidebar">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <button class="iconbtn" id="navtoggle" aria-expanded="true" aria-controls="sidebar" aria-label="Toggle sidebar" title="Toggle sidebar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
       <path d="M3 6h18M3 12h18M3 18h18" />
     </svg>
   </button>
   <a class="brand" href="/">SpinIP</a>
-  <nav>
+  <nav aria-label="Main">
     <a href="/">Home</a>
-    <a href="/blog/">Blog</a>
+    <a href="/blog/" aria-current="page">Blog</a>
   </nav>
-  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub — SpinIP repository" rel="noopener">
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
       <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
     </svg>
   </a>
   <a class="langswitch" href="https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
-</div>
+</header>
 
 <div class="layout">
-<aside class="sidebar" id="sidebar">
-  <nav class="side-nav">
+<aside class="sidebar" id="sidebar" aria-label="Sidebar">
+  <nav class="side-nav" aria-label="Sidebar">
+    <h3>On this page</h3>
+    <a class="item anchor" href="#why-only-official-feeds">Why only official feeds</a>
+    <a class="item anchor" href="#the-bar">The bar</a>
+    <a class="item anchor" href="#the-eight-that-cleared-it">The eight that cleared it</a>
+    <a class="item anchor" href="#imperva-a-waf-that-is-also-an-anycast-pool">Imperva — a WAF that is also an anycast pool</a>
+    <a class="item anchor" href="#cachefly-the-www-trap">CacheFly — the www trap</a>
+    <a class="item anchor" href="#azure-front-door-the-feed-that-isnt-called-an-ip-list">Azure Front Door — the feed that isn't called an IP list</a>
+    <a class="item anchor" href="#providers-outside-the-bar-and-the-reason-for-each">Providers outside the bar, and the reason for each</a>
+    <a class="item anchor" href="#the-standing-rule-and-a-lesson-about-audits">The standing rule, and a lesson about audits</a>
+    <a class="item anchor" href="#keep-reading">Keep reading</a>
     <h3>Field guides</h3>
     <a class="item" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a>
     <a class="item" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography</a>
@@ -119,17 +156,21 @@
   <div class="ad">
     <div class="slot" id="adslot" data-ad-slot="carbon"></div>
   </div>
-  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" tabindex="0"
+       aria-label="Resize the sidebar (arrow keys work too)" aria-valuemin="200" aria-valuemax="480" aria-valuenow="272"></div>
 </aside>
 
-<main>
+<div class="overlay" id="overlay" hidden></div>
+
+<main id="main" tabindex="-1">
 <article class="prose">
+  <p class="crumbs"><a href="/">SpinIP</a> › <a href="/blog/">Blog</a> › Eight CDNs, one admission bar</p>
   <h1>Eight CDNs, one admission bar</h1>
   <p class="meta">2026-12-20</p>
-<h2 id="why-only-official-feeds">Why only official feeds</h2>
+<h2 id="why-only-official-feeds" tabindex="-1">Why only official feeds</h2>
 <p>SpinIP writes its winners into <code>/etc/hosts</code>. Whatever pool it scans, you are redirecting real traffic onto it — so the candidate list has to come from the provider itself, never from a third-party aggregator repo. Aggregators drift: ranges go stale, corrections lag for weeks, nobody is accountable. A provider's own published feed is the only source with a maintenance promise behind it.</p>
 <p>That shrinks the world fast. Most CDNs never publish their edge ranges at all. And of the ones that do, not every feed is usable.</p>
-<h2 id="the-bar">The bar</h2>
+<h2 id="the-bar" tabindex="-1">The bar</h2>
 <p>A provider becomes a preset only when its feed clears four checks:</p>
 <ol>
 <li><strong>Official.</strong> Published on the provider's own domain, as the provider's own artifact.</li>
@@ -137,9 +178,8 @@
 <li><strong>Machine-readable.</strong> JSON or plain CIDR lines — a parser consumes it, no HTML scraping.</li>
 <li><strong>Verified against reality.</strong> The list is diffed against what the network actually serves, and there must be a <em>probe host</em>: a hostname whose DNS answer lands inside the published ranges and whose TLS certificate answers on those very edges. The benchmark needs an SNI to handshake with; without a verified host the numbers would be fiction.</li>
 </ol>
-<h2 id="the-eight-that-cleared-it">The eight that cleared it</h2>
-<table>
-<thead>
+<h2 id="the-eight-that-cleared-it" tabindex="-1">The eight that cleared it</h2>
+<div class="tablewrap"><table><thead>
 <tr>
 <th>preset</th>
 <th>feed</th>
@@ -188,19 +228,17 @@
 <td>126 prefixes, weekly</td>
 </tr>
 </tbody>
-</table>
-<p>The first five joined earlier. The last three joined this week, and each admission story is worth telling.</p>
-<h3 id="imperva-a-waf-that-is-also-an-anycast-pool">Imperva — a WAF that is also an anycast pool</h3>
+</table></div><p>The first five joined earlier. The last three joined this week, and each admission story is worth telling.</p>
+<h3 id="imperva-a-waf-that-is-also-an-anycast-pool" tabindex="-1">Imperva — a WAF that is also an anycast pool</h3>
 <p>Imperva is not a classic CDN; it is a WAF proxy fronting customer origins. What matters for admission: their integration API publishes the ranges without a login, as clean JSON — and the pools are shared. An edge machine terminates TLS for any Imperva-customer SNI; refusals happen at per-customer configuration, not at the edge. From the benchmark's point of view the handshake latency and throughput are real either way. It enters at the per-customer promise tier, like Bunny and Gcore: a healthy edge for one customer may still decline another.</p>
-<h3 id="cachefly-the-www-trap">CacheFly — the www trap</h3>
+<h3 id="cachefly-the-www-trap" tabindex="-1">CacheFly — the www trap</h3>
 <p>CacheFly publishes <code>cachefly.cachefly.net/ips/cdn.txt</code> — ten clean CIDR lines, the easiest feed of the three. The interesting part was the probe host. The obvious candidate, <code>www.cachefly.com</code>, resolves to <code>199.59.148.147</code> — <em>outside</em> the published ranges. The feed's own host, <code>cachefly.cachefly.net</code>, resolves in-net. The lesson generalizes: verify the probe host's DNS actually lands inside the ranges you just parsed. &quot;Obviously right&quot; hostnames are exactly the ones that skip the only check that catches this.</p>
-<h3 id="azure-front-door-the-feed-that-isnt-called-an-ip-list">Azure Front Door — the feed that isn't called an IP list</h3>
+<h3 id="azure-front-door-the-feed-that-isnt-called-an-ip-list" tabindex="-1">Azure Front Door — the feed that isn't called an IP list</h3>
 <p>Microsoft's CDN &quot;IP ranges&quot; pages are a maze of moved links; the JSON link we first tried 404s. The stable channel is something else entirely: <strong>service tags</strong>. The ServiceTags_Public JSON ships an <code>AzureFrontDoor.Frontend</code> tag — 126 IPv4 prefixes, refreshed weekly, the same file Azure firewall tooling consumes. Official, unauthenticated, machine-readable: clears the bar comfortably.</p>
 <p>The probe host was the hard part. Ten candidate Microsoft hostnames all resolved outside the ranges. <code>cdnportal.azurefd.net</code> resolved in-net but its TLS handshake refuses. The one that passed all three gates is <code>dinitelemetry.azurefd.net</code>: DNS lands in-net (<code>150.171.110.103</code>), the <code>*.azurefd.net</code> wildcard certificate covers it on every edge, and HTTP answers with a real — if 404 — 266 KB body. The funnel measures bytes, not status codes, so a 404 with a body is a perfectly good download.</p>
-<h2 id="providers-outside-the-bar-and-the-reason-for-each">Providers outside the bar, and the reason for each</h2>
+<h2 id="providers-outside-the-bar-and-the-reason-for-each" tabindex="-1">Providers outside the bar, and the reason for each</h2>
 <p>The ledger is part of the product. If a provider is missing from the preset list, here is the reason, on the record:</p>
-<table>
-<thead>
+<div class="tablewrap"><table><thead>
 <tr>
 <th>provider</th>
 <th>where it stands</th>
@@ -232,11 +270,10 @@
 <td>publishes a list, but the format is dirty — fragile, near-scraping — and the fleet is small. Marginal value, real parsing risk</td>
 </tr>
 </tbody>
-</table>
-<h2 id="the-standing-rule-and-a-lesson-about-audits">The standing rule, and a lesson about audits</h2>
+</table></div><h2 id="the-standing-rule-and-a-lesson-about-audits" tabindex="-1">The standing rule, and a lesson about audits</h2>
 <p>On Dec 19 an audit concluded that exactly five providers worldwide publish official public IP tables. On Dec 20, three more cleared the bar. The audit was not lazy — it was wrong about where to look. Azure's feed is not on any &quot;IP ranges&quot; page; it is a firewall artifact.</p>
 <p>So the standing rule stays, with one amendment. Add a provider only when its official feed clears all four checks — never copy a third-party aggregator. But when an audit concludes &quot;nobody else has one,&quot; date the conclusion. Somebody's firewall JSON is always hiding somebody else's edge list.</p>
-<h2 id="keep-reading">Keep reading</h2>
+<h2 id="keep-reading" tabindex="-1">Keep reading</h2>
 <ul>
 <li><a href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a> — what a measurement does with the pool a preset gave it.</li>
 <li><a href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured</a> — how a probe host becomes a pinned hostname.</li>
@@ -245,53 +282,167 @@
   <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
 </div>
 
+  <nav class="postnav" aria-label="Keep reading">
+  <a class="back" href="/blog/">← Back to the blog</a>
+  <a href="/blog/2026-12-20-pin-what-you-measured/"><span class="k">Previous</span>Pin what you measured</a>
+  </nav>
 </article>
 </main>
 </div>
 
 <footer>
-  <p><a href="/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/" hreflang="zh" lang="zh">中文</a></p>
+  <p><a href="/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip" rel="noopener">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/" hreflang="zh" lang="zh">中文</a></p>
 </footer>
 
 <script>
 (function () {
   var root = document.documentElement, body = document.body;
   var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+  var MIN_W = 200, MAX_W = 480, NARROW = '(max-width: 920px)';
 
-  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
-  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
-  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
 
   var toggle = document.getElementById('navtoggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var handle = document.getElementById('navresize');
+  var isNarrow = function () { return window.matchMedia(NARROW).matches; };
+
+  function currentWidth() {
+    var w = parseInt(get(WIDTH_KEY) || '', 10);
+    if (w >= MIN_W && w <= MAX_W) root.style.setProperty('--navw', w + 'px');
+    var applied = parseInt(root.style.getPropertyValue('--navw') || '', 10);
+    return applied || 272;
+  }
+
+  function syncToggle() {
+    var open = isNarrow()
+      ? body.classList.contains('nav-open')
+      : !body.classList.contains('nav-off');
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function setWidth(w) {
+    w = Math.min(MAX_W, Math.max(MIN_W, w));
+    root.style.setProperty('--navw', w + 'px');
+    set(WIDTH_KEY, String(w));
+    handle.setAttribute('aria-valuenow', String(w));
+  }
+
+  currentWidth();
+  if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
+  syncToggle();
+
   toggle.addEventListener('click', function () {
-    if (window.matchMedia('(max-width: 920px)').matches) {
-      body.classList.toggle('nav-open');
+    if (isNarrow()) {
+      var open = body.classList.toggle('nav-open');
+      body.classList.remove('nav-off');
+      overlay.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      syncToggle();
+      if (open) {
+        var first = sidebar.querySelector('a');
+        if (first) first.focus();
+      } else {
+        toggle.focus();
+      }
       return;
     }
-    body.classList.toggle('nav-off');
-    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+    var off = body.classList.toggle('nav-off');
+    set(OFF_KEY, off ? '1' : '0');
+    syncToggle();
   });
 
-  var handle = document.getElementById('navresize');
+  overlay.addEventListener('click', function () {
+    body.classList.remove('nav-open');
+    overlay.hidden = true;
+    document.documentElement.style.overflow = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+      body.classList.remove('nav-open');
+      overlay.hidden = true;
+      document.documentElement.style.overflow = '';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+
+  // drag to resize (pointer events: mouse, pen and touch)
   var dragging = false;
-  handle.addEventListener('mousedown', function (e) {
+  handle.addEventListener('pointerdown', function (e) {
     dragging = true;
+    body.classList.add('resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
     e.preventDefault();
-    document.body.style.cursor = 'col-resize';
-    document.body.style.userSelect = 'none';
   });
-  window.addEventListener('mousemove', function (e) {
-    if (!dragging) return;
-    var w = Math.min(480, Math.max(200, e.clientX));
-    root.style.setProperty('--navw', w + 'px');
-    localStorage.setItem(WIDTH_KEY, String(w));
+  handle.addEventListener('pointermove', function (e) {
+    if (dragging) setWidth(e.clientX);
   });
-  window.addEventListener('mouseup', function () {
+  handle.addEventListener('pointerup', function (e) {
     if (!dragging) return;
     dragging = false;
-    document.body.style.cursor = '';
-    document.body.style.userSelect = '';
+    body.classList.remove('resizing');
+    try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
   });
+  handle.addEventListener('pointercancel', function () {
+    dragging = false;
+    body.classList.remove('resizing');
+  });
+
+  // keyboard resize
+  handle.addEventListener('keydown', function (e) {
+    var w = currentWidth(), step = e.shiftKey ? 40 : 12;
+    if (e.key === 'ArrowLeft') { setWidth(w - step); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setWidth(w + step); e.preventDefault(); }
+  });
+
+  // keep other tabs in sync
+  window.addEventListener('storage', function (e) {
+    if (e.key === WIDTH_KEY && e.newValue) {
+      var w = parseInt(e.newValue, 10);
+      if (w >= MIN_W && w <= MAX_W) {
+        root.style.setProperty('--navw', w + 'px');
+        handle.setAttribute('aria-valuenow', String(w));
+      }
+    }
+    if (e.key === OFF_KEY && !isNarrow()) {
+      body.classList.toggle('nav-off', e.newValue === '1');
+      syncToggle();
+    }
+  });
+
+  // anchor targets: focus them so keyboard and screen readers follow
+  function focusHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) el.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', focusHash);
+  focusHash();
+
+  // scroll spy: highlight the section you are reading
+  var anchors = [].slice.call(sidebar.querySelectorAll('a.anchor'));
+  if (anchors.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible[en.target.id] = en.isIntersecting;
+        if (en.isIntersecting) {
+          anchors.forEach(function (a) { a.classList.remove('current'); });
+          var a = byId[en.target.id];
+          if (a) a.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+    [].slice.call(document.querySelectorAll('main h2[id], main h3[id]')).forEach(function (h) { io.observe(h); });
+  }
 })();
 </script>
 

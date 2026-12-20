@@ -38,7 +38,6 @@ spinip check cloudflare --yml
 preset: "cloudflare"
 source: "scan"
 probed: 60
-resolved: 24
 baseline: { ip: "104.17.9.19", tls_ms: 244.10, ttfb_ms: 249.87, mbps: 1.02, colo: "MIA", http: 200 }
 rows:
   - { rank: 1, ip: "104.16.86.19", tls_ms: 12.55, ttfb_ms: 15.30, mbps: 6.11, colo: "SIN", http: 200 }

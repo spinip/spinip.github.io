@@ -2,10 +2,10 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>博客 — SpinIP</title>
 <meta name="description" content="从一台机器测量 CDN 边缘的场景指南，以及背后的设计与结算笔记。" />
-<link rel="canonical" href="https://spinip.github.io/zh/blog/index/" />
+<link rel="canonical" href="https://spinip.github.io/zh/blog/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
 
@@ -13,10 +13,11 @@
 <meta property="og:site_name" content="SpinIP" />
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:locale:alternate" content="en_US" />
-<meta property="og:url" content="https://spinip.github.io/zh/blog/index/" />
+<meta property="og:url" content="https://spinip.github.io/zh/blog/" />
 <meta property="og:title" content="博客 — SpinIP" />
 <meta property="og:description" content="从一台机器测量 CDN 边缘的场景指南，以及背后的设计与结算笔记。" />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+<meta property="og:image:alt" content="SpinIP" />
 
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="博客 — SpinIP" />
@@ -25,14 +26,20 @@
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
 <link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
-<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/index/" />
-<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/index/" />
-<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/index/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/zh/blog/" />
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://spinip.github.io/#app",
+      "name": "SpinIP",
+      "url": "https://spinip.github.io/"
+    },
     {
       "@type": "Blog",
       "@id": "https://spinip.github.io/zh/blog/#blog",
@@ -46,66 +53,111 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/#post",
           "headline": "你的速度是一条路径，不是一个平均值",
           "description": "CDN 调度器为百万用户的平均值优化，而你的机器只走一条路径。从自己的椅子上看到域名的完整候选池，量一遍，钉住赢家。",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/zh/blog/2026-12-20-traffic-follows-billing/#post",
           "headline": "流量跟着账单走，不跟着地图走",
           "description": "CDN 在你的城市有机房，你的包却跨了大洋。路由跟着结算价格走；扫厂商公布的全部网段，能找到本地互联的那一段。",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/zh/blog/2026-12-20-traffic-follows-billing/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-traffic-follows-billing/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
-          "headline": "计量网络：几 MB 排完全部候选",
+          "@id": "https://spinip.github.io/zh/blog/2026-12-20-metered-links-few-mb/#post",
+          "headline": "计量网络：几 MB 排完整个候选池",
           "description": "在 Starlink 和按 GB 计费的热点上，一次完整的边缘排名只花常量级几 MB 线上流量，与链路速度无关。而距离类的问题本来就该由握手和首字节决定。",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/zh/blog/2026-12-20-metered-links-few-mb/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-metered-links-few-mb/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/#post",
           "headline": "先按层归因，再挪流量",
           "description": "一个机架、一个依赖、状态页全绿：给每个停住的候选标上 tcp / tls / http，每一层都指向不同的下一步——是马上换路，还是停下来读答案。",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/zh/blog/2026-12-20-faster-game-downloads/#post",
           "headline": "游戏与模型下载提速",
           "description": "启动器和模型站都从 CDN 下载，但从不告诉你分到了哪个边缘。找到域名、用它自己的 SNI 赛马、钉住赢家，随时可撤。",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/zh/blog/2026-12-20-faster-game-downloads/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-faster-game-downloads/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/zh/blog/2026-12-20-designing-for-one-machine/#post",
           "headline": "为单机设计（设计笔记）",
           "description": "写在代码之前的设计笔记：一个计量测量模式、一个永不弯折事实的厂商偏好、按层的失败归因。",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/zh/blog/2026-12-20-designing-for-one-machine/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-designing-for-one-machine/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/#post",
           "headline": "计量表说了什么（结算笔记）",
           "description": "代码之后的结算笔记：--lite 对着真实网卡计数器、--prefer 对着真实 DNS 应答、状态码变得可见——与设计笔记逐条对账。",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/zh/blog/2026-12-20-pin-what-you-measured/#post",
           "headline": "钉住你测过的东西",
           "description": "可访问性的保证从哪里来，钉住又花掉了什么，以及让这笔交易站得住的构造规则：测过的 SNI 就是钉住的 hostname。",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/zh/blog/2026-12-20-pin-what-you-measured/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-pin-what-you-measured/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         },
         {
           "@type": "BlogPosting",
+          "@id": "https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/#post",
           "headline": "八家 CDN，一道准入线",
           "description": "SpinIP 怎么挑它实测的厂商：只用官方源、四条硬检查，以及每家厂商如何通过或没通过的台账。",
           "datePublished": "2026-12-20",
-          "url": "https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/"
+          "dateModified": "2026-12-20",
+          "url": "https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/",
+          "author": {
+            "@id": "https://spinip.github.io/#app"
+          }
         }
       ]
     }
@@ -117,32 +169,34 @@
 </head>
 <body>
 
-<div class="top">
-  <button class="iconbtn" id="navtoggle" aria-label="展开或收起侧栏" title="展开或收起侧栏">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="top">
+  <button class="iconbtn" id="navtoggle" aria-expanded="true" aria-controls="sidebar" aria-label="展开或收起侧栏" title="展开或收起侧栏">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
       <path d="M3 6h18M3 12h18M3 18h18" />
     </svg>
   </button>
   <a class="brand" href="/zh/">SpinIP</a>
-  <nav>
+  <nav aria-label="主导航">
     <a href="/zh/">首页</a>
-    <a href="/zh/blog/">博客</a>
+    <a href="/zh/blog/" aria-current="page">博客</a>
   </nav>
-  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub — SpinIP repository" rel="noopener">
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
       <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
     </svg>
   </a>
-  <a class="langswitch" href="https://spinip.github.io/blog/index/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
-</div>
+  <a class="langswitch" href="https://spinip.github.io/blog/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+</header>
 
 <div class="layout">
-<aside class="sidebar" id="sidebar">
-  <nav class="side-nav">
+<aside class="sidebar" id="sidebar" aria-label="侧栏目录">
+  <nav class="side-nav" aria-label="侧栏目录">
     <h3>场景指南</h3>
     <a class="item" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值</a>
     <a class="item" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走</a>
-    <a class="item" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选</a>
+    <a class="item" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完整个候选池</a>
     <a class="item" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量</a>
     <a class="item" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速</a>
     <h3>设计与结算</h3>
@@ -158,13 +212,16 @@
   <div class="ad">
     <div class="slot" id="adslot" data-ad-slot="carbon"></div>
   </div>
-  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" tabindex="0"
+       aria-label="拖动调整侧栏宽度（左右方向键也可）" aria-valuemin="200" aria-valuemax="480" aria-valuenow="272"></div>
 </aside>
 
-<main>
+<div class="overlay" id="overlay" hidden></div>
+
+<main id="main" tabindex="-1">
 <article class="prose">
   <h1>博客</h1>
-  <p class="meta">9 posts · Speed-pin the fastest edge IPs to your /etc/hosts.</p>
+  <p class="meta">9 篇文章 · 把最快的边缘 IP 钉进你的 /etc/hosts。</p>
   <p class="groupname">场景指南</p>
   <ul class="postlist">
     <li>
@@ -181,7 +238,7 @@
     </li>
     <li>
       <div class="post">
-        <h2><a href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选</a></h2>
+        <h2><a href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完整个候选池</a></h2>
         <p>在 Starlink 和按 GB 计费的热点上，一次完整的边缘排名只花常量级几 MB 线上流量，与链路速度无关。而距离类的问题本来就该由握手和首字节决定。</p>
       </div>
     </li>
@@ -230,48 +287,158 @@
 </div>
 
 <footer>
-  <p><a href="/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/blog/index/" hreflang="en" lang="en">English</a></p>
+  <p><a href="/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip" rel="noopener">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/blog/" hreflang="en" lang="en">English</a></p>
 </footer>
 
 <script>
 (function () {
   var root = document.documentElement, body = document.body;
   var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+  var MIN_W = 200, MAX_W = 480, NARROW = '(max-width: 920px)';
 
-  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
-  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
-  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
 
   var toggle = document.getElementById('navtoggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var handle = document.getElementById('navresize');
+  var isNarrow = function () { return window.matchMedia(NARROW).matches; };
+
+  function currentWidth() {
+    var w = parseInt(get(WIDTH_KEY) || '', 10);
+    if (w >= MIN_W && w <= MAX_W) root.style.setProperty('--navw', w + 'px');
+    var applied = parseInt(root.style.getPropertyValue('--navw') || '', 10);
+    return applied || 272;
+  }
+
+  function syncToggle() {
+    var open = isNarrow()
+      ? body.classList.contains('nav-open')
+      : !body.classList.contains('nav-off');
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function setWidth(w) {
+    w = Math.min(MAX_W, Math.max(MIN_W, w));
+    root.style.setProperty('--navw', w + 'px');
+    set(WIDTH_KEY, String(w));
+    handle.setAttribute('aria-valuenow', String(w));
+  }
+
+  currentWidth();
+  if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
+  syncToggle();
+
   toggle.addEventListener('click', function () {
-    if (window.matchMedia('(max-width: 920px)').matches) {
-      body.classList.toggle('nav-open');
+    if (isNarrow()) {
+      var open = body.classList.toggle('nav-open');
+      body.classList.remove('nav-off');
+      overlay.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      syncToggle();
+      if (open) {
+        var first = sidebar.querySelector('a');
+        if (first) first.focus();
+      } else {
+        toggle.focus();
+      }
       return;
     }
-    body.classList.toggle('nav-off');
-    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+    var off = body.classList.toggle('nav-off');
+    set(OFF_KEY, off ? '1' : '0');
+    syncToggle();
   });
 
-  var handle = document.getElementById('navresize');
+  overlay.addEventListener('click', function () {
+    body.classList.remove('nav-open');
+    overlay.hidden = true;
+    document.documentElement.style.overflow = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+      body.classList.remove('nav-open');
+      overlay.hidden = true;
+      document.documentElement.style.overflow = '';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+
+  // drag to resize (pointer events: mouse, pen and touch)
   var dragging = false;
-  handle.addEventListener('mousedown', function (e) {
+  handle.addEventListener('pointerdown', function (e) {
     dragging = true;
+    body.classList.add('resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
     e.preventDefault();
-    document.body.style.cursor = 'col-resize';
-    document.body.style.userSelect = 'none';
   });
-  window.addEventListener('mousemove', function (e) {
-    if (!dragging) return;
-    var w = Math.min(480, Math.max(200, e.clientX));
-    root.style.setProperty('--navw', w + 'px');
-    localStorage.setItem(WIDTH_KEY, String(w));
+  handle.addEventListener('pointermove', function (e) {
+    if (dragging) setWidth(e.clientX);
   });
-  window.addEventListener('mouseup', function () {
+  handle.addEventListener('pointerup', function (e) {
     if (!dragging) return;
     dragging = false;
-    document.body.style.cursor = '';
-    document.body.style.userSelect = '';
+    body.classList.remove('resizing');
+    try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
   });
+  handle.addEventListener('pointercancel', function () {
+    dragging = false;
+    body.classList.remove('resizing');
+  });
+
+  // keyboard resize
+  handle.addEventListener('keydown', function (e) {
+    var w = currentWidth(), step = e.shiftKey ? 40 : 12;
+    if (e.key === 'ArrowLeft') { setWidth(w - step); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setWidth(w + step); e.preventDefault(); }
+  });
+
+  // keep other tabs in sync
+  window.addEventListener('storage', function (e) {
+    if (e.key === WIDTH_KEY && e.newValue) {
+      var w = parseInt(e.newValue, 10);
+      if (w >= MIN_W && w <= MAX_W) {
+        root.style.setProperty('--navw', w + 'px');
+        handle.setAttribute('aria-valuenow', String(w));
+      }
+    }
+    if (e.key === OFF_KEY && !isNarrow()) {
+      body.classList.toggle('nav-off', e.newValue === '1');
+      syncToggle();
+    }
+  });
+
+  // anchor targets: focus them so keyboard and screen readers follow
+  function focusHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) el.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', focusHash);
+  focusHash();
+
+  // scroll spy: highlight the section you are reading
+  var anchors = [].slice.call(sidebar.querySelectorAll('a.anchor'));
+  if (anchors.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible[en.target.id] = en.isIntersecting;
+        if (en.isIntersecting) {
+          anchors.forEach(function (a) { a.classList.remove('current'); });
+          var a = byId[en.target.id];
+          if (a) a.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+    [].slice.call(document.querySelectorAll('main h2[id], main h3[id]')).forEach(function (h) { io.observe(h); });
+  }
 })();
 </script>
 

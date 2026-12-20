@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>计量表说了什么（结算笔记） — SpinIP</title>
 <meta name="description" content="代码之后的结算笔记：--lite 对着真实网卡计数器、--prefer 对着真实 DNS 应答、状态码变得可见——与设计笔记逐条对账。" />
 <link rel="canonical" href="https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/" />
@@ -17,6 +17,7 @@
 <meta property="og:title" content="计量表说了什么（结算笔记） — SpinIP" />
 <meta property="og:description" content="代码之后的结算笔记：--lite 对着真实网卡计数器、--prefer 对着真实 DNS 应答、状态码变得可见——与设计笔记逐条对账。" />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+<meta property="og:image:alt" content="SpinIP" />
 
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="计量表说了什么（结算笔记） — SpinIP" />
@@ -34,18 +35,41 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://spinip.github.io/#app",
+      "name": "SpinIP",
+      "url": "https://spinip.github.io/"
+    },
+    {
       "@type": "BlogPosting",
       "@id": "https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/#post",
       "headline": "计量表说了什么（结算笔记）",
       "description": "代码之后的结算笔记：--lite 对着真实网卡计数器、--prefer 对着真实 DNS 应答、状态码变得可见——与设计笔记逐条对账。",
       "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
       "inLanguage": "zh",
       "url": "https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/",
+      "author": {
+        "@id": "https://spinip.github.io/#app"
+      },
       "publisher": {
         "@id": "https://spinip.github.io/#app"
       },
+      "isPartOf": {
+        "@id": "https://spinip.github.io/zh/blog/#blog"
+      },
       "mainEntityOfPage": {
         "@id": "https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/#post"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://spinip.github.io/zh/blog/#blog",
+      "url": "https://spinip.github.io/zh/blog/",
+      "name": "SpinIP 博客",
+      "inLanguage": "zh",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
       }
     },
     {
@@ -55,7 +79,7 @@
           "@type": "ListItem",
           "position": 1,
           "name": "SpinIP",
-          "item": "https://spinip.github.io/"
+          "item": "https://spinip.github.io/zh/"
         },
         {
           "@type": "ListItem",
@@ -66,7 +90,8 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "计量表说了什么（结算笔记）"
+          "name": "计量表说了什么（结算笔记）",
+          "item": "https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/"
         }
       ]
     }
@@ -78,32 +103,47 @@
 </head>
 <body>
 
-<div class="top">
-  <button class="iconbtn" id="navtoggle" aria-label="展开或收起侧栏" title="展开或收起侧栏">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="top">
+  <button class="iconbtn" id="navtoggle" aria-expanded="true" aria-controls="sidebar" aria-label="展开或收起侧栏" title="展开或收起侧栏">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
       <path d="M3 6h18M3 12h18M3 18h18" />
     </svg>
   </button>
   <a class="brand" href="/zh/">SpinIP</a>
-  <nav>
+  <nav aria-label="主导航">
     <a href="/zh/">首页</a>
-    <a href="/zh/blog/">博客</a>
+    <a href="/zh/blog/" aria-current="page">博客</a>
   </nav>
-  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub — SpinIP repository" rel="noopener">
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
       <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
     </svg>
   </a>
   <a class="langswitch" href="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
-</div>
+</header>
 
 <div class="layout">
-<aside class="sidebar" id="sidebar">
-  <nav class="side-nav">
+<aside class="sidebar" id="sidebar" aria-label="侧栏目录">
+  <nav class="side-nav" aria-label="侧栏目录">
+    <h3>本页</h3>
+    <a class="item anchor" href="#落地了什么">落地了什么</a>
+    <a class="item anchor" href="#流量表">流量表</a>
+    <a class="item anchor" href="#dns-表">DNS 表</a>
+    <a class="item anchor" href="#状态码表">状态码表</a>
+    <a class="item anchor" href="#验证晃出来的那处改进">验证晃出来的那处改进</a>
+    <a class="item anchor" href="#与设计的出入上账">与设计的出入，上账</a>
+    <a class="item anchor" href="#前置步骤配方形式">前置步骤，配方形式</a>
+    <a class="item anchor" href="#faq">FAQ</a>
+    <a class="item anchor" href="#lite-的排名够可信能拿来-apply-吗">lite 的排名够可信，能拿来 apply 吗？</a>
+    <a class="item anchor" href="#为什么---prefer-不许和预设一起用">为什么 --prefer 不许和预设一起用？</a>
+    <a class="item anchor" href="#旧的缓存还有效吗">旧的缓存还有效吗？</a>
+    <a class="item anchor" href="#接着读">接着读</a>
     <h3>场景指南</h3>
     <a class="item" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值</a>
     <a class="item" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走</a>
-    <a class="item" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选</a>
+    <a class="item" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完整个候选池</a>
     <a class="item" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量</a>
     <a class="item" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速</a>
     <h3>设计与结算</h3>
@@ -119,53 +159,57 @@
   <div class="ad">
     <div class="slot" id="adslot" data-ad-slot="carbon"></div>
   </div>
-  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" tabindex="0"
+       aria-label="拖动调整侧栏宽度（左右方向键也可）" aria-valuemin="200" aria-valuemax="480" aria-valuenow="272"></div>
 </aside>
 
-<main>
+<div class="overlay" id="overlay" hidden></div>
+
+<main id="main" tabindex="-1">
 <article class="prose">
+  <p class="crumbs"><a href="/zh/">SpinIP</a> › <a href="/zh/blog/">博客</a> › 计量表说了什么（结算笔记）</p>
   <h1>计量表说了什么（结算笔记）</h1>
   <p class="meta">2026-12-20</p>
 <p><a href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计</a>把四个网络上了账，并在写代码之前承诺了设计。这是那份契约的另一半：落地了什么、测量实际说了什么、成品在哪些地方与设计有出入，以及新的验证从旧代码里晃出来的那处改进。这个系列保留台账，正是为了这两篇能对着读。</p>
-<h2 id="落地了什么">落地了什么</h2>
+<h2 id="落地了什么" tabindex="-1">落地了什么</h2>
 <ul>
 <li><strong><code>--lite</code></strong> 用真的 <code>Range: bytes=0-65535</code> 头把每次 L3 下载封顶在头 64 KiB；DNS 基线用同样的封顶测；lite 结果有自己的 <code>@lite</code> 缓存命名空间，突发速率与两秒窗口的测量永不互相覆盖。</li>
 <li><strong><code>--prefer &lt;provider&gt;</code></strong> 在漏斗之前把域名测试的候选池过滤到某个厂商的 CIDR，在 note 里说明（<code>prefer cloudflare: kept 2/6 candidates</code>），偏好没匹配上任何东西时退回完整候选池——而 <code>on</code>/<code>cdn</code> 依然按完整候选池回答。</li>
 <li><strong>每一行排名都带 HTTP 状态码</strong>，域名测试里停住的候选按层归因：<code>tcp</code>（L1 窗口内无应答）、<code>tls</code>（握手被拒或超时——证书不覆盖 SNI 会被单独点名）、<code>http</code>（握手正常，没有首字节）。</li>
 <li>README 里的 <a href="https://github.com/spinip/spinip#cicd-pre-step">CI/CD 前置步骤</a>配方：在重度下载之前先把构建 runner 的边缘钉好。</li>
 </ul>
-<h2 id="流量表">流量表</h2>
-<p>设计笔记说一次 lite 扫描应该&quot;远低于 2 MB&quot;。载荷算术同意：约 60 次 TLS 握手，每次证书链 3–5 KB，加上 15 次封顶 64 KB 的下载，大约 1.3 MB 应用字节。但表不数载荷——表数线上流量。对着接口计数器在真实 <code>spinip check cloudflare --lite --force</code> 前后取快照，实测<strong>下行 2.8 MB + 上行 0.7 MB</strong>：TCP/IP 头部、TLS 记录开销、ACK 与重传全都搭了便车。</p>
-<p>两个结论。第一，帮助文本现在承诺&quot;线上几 MB&quot;——按量付费的用户预算的是线上字节，文档该说他的单位。第二，同一条链路、同一分钟的完整扫描搬了 3.5 MB 下行 + 1.1 MB 上行——多不了多少——因为那会儿本地边缘一般。这恰恰是最不该下的结论：完整扫描的花费是<em>没有上限</em>的（两三个 20 MB/s 的候选就能推到 100–300 MB），而 lite 的花费是一个<em>不随链路速度移动的天花板</em>。安静晚上的表低估了这个模式的全部意义：不是&quot;少一点流量&quot;，而是&quot;不管你的管子多快，预算恒定&quot;。</p>
-<h2 id="dns-表">DNS 表</h2>
+<h2 id="流量表" tabindex="-1">流量表</h2>
+<p>设计笔记说一次 lite 扫描应该&quot;远低于 2 MB&quot;。载荷算术同意：约 60 次 TLS 握手，每次证书链 3–5 KiB，加上 15 次封顶 64 KB 的下载，大约 1.3 MB 应用字节。但表不数载荷——表数线上流量。对着接口计数器在真实 <code>spinip check cloudflare --lite --force</code> 前后取快照，实测<strong>下行 2.8 MB + 上行 0.7 MB</strong>：TCP/IP 头部、TLS 记录开销、ACK 与重传全都搭了便车。</p>
+<p>两个结论。第一，帮助文本现在承诺&quot;线上几 MB&quot;——按量付费的用户预算的是线上字节，文档该说他的单位。第二，同一条链路、同一分钟的完整扫描搬了 3.5 MB 下行 + 1.1 MB 上行——多不了多少——因为那会儿本地边缘一般。这恰恰是最不该下的结论：完整扫描的花费是<em>没有上限</em>的（两三个 20 MB/s 的候选就能推到 100–300 MB），而 lite 的花费是一个<em>不随链路速度移动的天花板</em>。安静晚上的表低估了这个模式的全部意义：不是&quot;少一点流量&quot;，而是&quot;不管你的链路多快，预算恒定&quot;。</p>
+<h2 id="dns-表" tabindex="-1">DNS 表</h2>
 <p><code>spinip test cdn.jsdelivr.net</code> 走带 EDNS-client-subnet 提示的 DoH 解析，这一轮看到两个族共六个候选——两个 Cloudflare、四个 Fastly——而本地解析器的默认答案落在 Fastly 那一族。<code>--prefer cloudflare</code> 留下 2/6，赛的就是这两个。输出对发生的事保持诚实：<code>probed: 2, resolved: 6</code>，note 点名过滤器，而 <code>on: [&quot;cloudflare&quot;, &quot;fastly&quot;]</code> 与未过滤那次完全一致——成员关系这个问题的答案仍然覆盖这个域名实际拥有的每个候选，因为关于域名的事实不向偏好弯腰。</p>
-<h2 id="状态码表">状态码表</h2>
+<h2 id="状态码表" tabindex="-1">状态码表</h2>
 <p>jsDelivr 的每一行都回来 <code>http: 301</code>——根路径会重定向。这一批之前，这个事实是看不见的：行里只显示 <code>mbps: 0.00</code>，排名安静地退回按握手延迟排——那是对的，只是没有机会说明。现在状态码把&quot;他们重定向 <code>/</code>&quot;直接说出来，吞吐列也可以按重定向下的真实含义来读：一个小响应体的突发速率，四舍五入显示，同分时用 TLS 延迟分先后。这是这一批里值班那一半在干活——它不替你决定任何事，只是不再扔掉早就解析出来的状态行。</p>
 <p>失败归因的初次登场很安静：所有候选都有应答的一轮，failures 块直接不存在——这个&quot;没有&quot;本身就是答案。这个块在坏日子里才显出价值：DNS 默认 1800 毫秒或者没有应答，兄弟候选 15 毫秒，每个停住的候选都标着观察到它的那一层。</p>
-<h2 id="验证晃出来的那处改进">验证晃出来的那处改进</h2>
+<h2 id="验证晃出来的那处改进" tabindex="-1">验证晃出来的那处改进</h2>
 <p>对 <code>--prefer</code> 做压测时，大约每十次运行有一次以 panic 结束——在 jsDelivr 上，从不在 github.com 上。调用栈的尽头是 DoH 解析器的 HTTP 客户端：它从一个已经关闭的 socket 里读响应体——<code>httpsGet</code> 在读完 header 后关了流，然后才读 body，而这只在响应超出 TLS 客户端缓冲时才会碰到那个文件描述符。大的 jsDelivr 应答（长 CNAME 链、ECS 展开）越过了这条线；干净的 github.com 应答从来没越过。</p>
 <p>在 macOS 上，把已关闭的描述符交还给读取方，read 系统调用会返回 <code>EBADF</code>，而 Zig 的 threaded IO 后端把它当作程序错误——debug 构建里是硬 panic，release 构建里更隐蔽：数据悄悄不对。修复就是其他探针函数早就在用的先读后关顺序。给台账留两条教训：<em>文件描述符的生命周期即使在单线程里也是正确性问题</em>，以及<em>与载荷大小相关的偶发崩溃很少真的是偶发</em>——它是一条盖着面具的缓冲边界。</p>
-<h2 id="与设计的出入上账">与设计的出入，上账</h2>
+<h2 id="与设计的出入上账" tabindex="-1">与设计的出入，上账</h2>
 <ol>
 <li><strong>流量的承诺换了单位。</strong> &quot;远低于 2 MB&quot;（载荷算术）变成&quot;线上几 MB&quot;（计量口径）。同一次物理扫描；文档现在数的是你的账单数的那个东西。</li>
 <li><strong>其余的没砍。</strong> 漏斗前过滤、按完整池回答成员关系、在预设旁解析期拒绝 <code>--prefer</code>、同封顶基线、<code>@lite</code> 命名空间——全部按设计落地。分阶段的项目（BGP 均匀采样、OS 计量自动识别、出口触发重扫、策展下载预设）仍然分阶段，各有设计笔记给出的理由。</li>
 <li>**一项计划外条目：**上面那处先读后关的修复，由这一批自己的验证晃出来——这正是&quot;写完压力测试再宣布做完&quot;的理由。</li>
 </ol>
-<h2 id="前置步骤配方形式">前置步骤，配方形式</h2>
+<h2 id="前置步骤配方形式" tabindex="-1">前置步骤，配方形式</h2>
 <p>那个依赖在等厂商 DNS TTL 追上来时抖动的 CI runner，现在有两行答案。重度下载之前：</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># .github/workflows/ci.yml — 在大下载之前先钉边缘</span></span>
 <span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">curl -fsSL https://spinip.github.io/install.sh | sh</span></span>
 <span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span><span style="color:#6A737D">   # 在 npm install / docker pull 之前</span></span>
 <span class="line"></span></code></pre>
 <p><code>apply</code> 是幂等且增量的：钉住仍然健康的 runner，每个厂商只花一次握手，不写 hosts，所以 sudo 那步在真有变化之前都是空转。等厂商的调度追上来，下一次运行会自己重新测量并重新钉——或者 TTL 那个延迟从此不再是你的问题，因为你的表从头到尾就没跟着那个坏答案走。</p>
-<h2 id="faq">FAQ</h2>
-<p><strong>lite 的排名够可信，能拿来 <code>apply</code> 吗？</strong>
-对漂移类问题——这个模式存在的理由——决定权在握手和首字节，它们不受封顶影响。lite 下的吞吐是标了窗口的突发速率；如果你钉 IP 专门为了在非计量链路上把持续下载速度拉到最高，那就为那个决定跑完整窗口。</p>
-<p><strong>为什么 <code>--prefer</code> 不许和预设一起用？</strong>
-具名预设本身<em>就是</em>一个厂商——按厂商过滤一场单厂商的比赛，是个空操作外面挂了个 flag。解析阶段拒绝，好过默默空转。</p>
-<p><strong>旧的缓存还有效吗？</strong>
-有效。新的 <code>http</code> 字段默认是 0，旧条目解析成&quot;没看到状态&quot;；lite 写进带后缀的键（<code>preset_cloudflare_lite.json</code>），那些键此前根本不存在。没有迁移，也没有影响。</p>
-<h2 id="接着读">接着读</h2>
+<h2 id="faq" tabindex="-1">FAQ</h2>
+<h3 id="lite-的排名够可信能拿来-apply-吗" tabindex="-1">lite 的排名够可信，能拿来 <code>apply</code> 吗？</h3>
+<p>对漂移类问题——这个模式存在的理由——决定权在握手和首字节，它们不受封顶影响。lite 下的吞吐是标了窗口的突发速率；如果你钉 IP 专门为了在非计量链路上把持续下载速度拉到最高，那就为那个决定跑完整窗口。</p>
+<h3 id="为什么---prefer-不许和预设一起用" tabindex="-1">为什么 <code>--prefer</code> 不许和预设一起用？</h3>
+<p>具名预设本身<em>就是</em>一个厂商——按厂商过滤一场单厂商的比赛，是个空操作外面挂了个 flag。解析阶段拒绝，好过默默空转。</p>
+<h3 id="旧的缓存还有效吗" tabindex="-1">旧的缓存还有效吗？</h3>
+<p>有效。新的 <code>http</code> 字段默认是 0，旧条目解析成&quot;没看到状态&quot;；lite 写进自己的缓存键（<code>preset:cloudflare@lite</code>，落盘为 <code>preset_cloudflare_lite.json</code>），那些键此前根本不存在。没有迁移，也没有影响。</p>
+<h2 id="接着读" tabindex="-1">接着读</h2>
 <ul>
 <li><a href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计</a>——这篇要结清的那些决策。</li>
 <li><a href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络</a>——这些表量的是那个模式。</li>
@@ -174,53 +218,168 @@
   <a href="https://spinip.github.io/zh/">试试 SpinIP —— 把最快的边缘 IP 钉进 /etc/hosts</a>
 </div>
 
+  <nav class="postnav" aria-label="继续读">
+  <a class="back" href="/zh/blog/">← 返回博客</a>
+  <a href="/zh/blog/2026-12-20-designing-for-one-machine/"><span class="k">上一篇</span>为单机设计（设计笔记）</a>
+  <a href="/zh/blog/2026-12-20-pin-what-you-measured/"><span class="k">下一篇</span>钉住你测过的东西</a>
+  </nav>
 </article>
 </main>
 </div>
 
 <footer>
-  <p><a href="/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" hreflang="en" lang="en">English</a></p>
+  <p><a href="/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip" rel="noopener">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/blog/2026-12-20-what-the-meters-said/" hreflang="en" lang="en">English</a></p>
 </footer>
 
 <script>
 (function () {
   var root = document.documentElement, body = document.body;
   var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+  var MIN_W = 200, MAX_W = 480, NARROW = '(max-width: 920px)';
 
-  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
-  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
-  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
 
   var toggle = document.getElementById('navtoggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var handle = document.getElementById('navresize');
+  var isNarrow = function () { return window.matchMedia(NARROW).matches; };
+
+  function currentWidth() {
+    var w = parseInt(get(WIDTH_KEY) || '', 10);
+    if (w >= MIN_W && w <= MAX_W) root.style.setProperty('--navw', w + 'px');
+    var applied = parseInt(root.style.getPropertyValue('--navw') || '', 10);
+    return applied || 272;
+  }
+
+  function syncToggle() {
+    var open = isNarrow()
+      ? body.classList.contains('nav-open')
+      : !body.classList.contains('nav-off');
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function setWidth(w) {
+    w = Math.min(MAX_W, Math.max(MIN_W, w));
+    root.style.setProperty('--navw', w + 'px');
+    set(WIDTH_KEY, String(w));
+    handle.setAttribute('aria-valuenow', String(w));
+  }
+
+  currentWidth();
+  if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
+  syncToggle();
+
   toggle.addEventListener('click', function () {
-    if (window.matchMedia('(max-width: 920px)').matches) {
-      body.classList.toggle('nav-open');
+    if (isNarrow()) {
+      var open = body.classList.toggle('nav-open');
+      body.classList.remove('nav-off');
+      overlay.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      syncToggle();
+      if (open) {
+        var first = sidebar.querySelector('a');
+        if (first) first.focus();
+      } else {
+        toggle.focus();
+      }
       return;
     }
-    body.classList.toggle('nav-off');
-    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+    var off = body.classList.toggle('nav-off');
+    set(OFF_KEY, off ? '1' : '0');
+    syncToggle();
   });
 
-  var handle = document.getElementById('navresize');
+  overlay.addEventListener('click', function () {
+    body.classList.remove('nav-open');
+    overlay.hidden = true;
+    document.documentElement.style.overflow = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+      body.classList.remove('nav-open');
+      overlay.hidden = true;
+      document.documentElement.style.overflow = '';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+
+  // drag to resize (pointer events: mouse, pen and touch)
   var dragging = false;
-  handle.addEventListener('mousedown', function (e) {
+  handle.addEventListener('pointerdown', function (e) {
     dragging = true;
+    body.classList.add('resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
     e.preventDefault();
-    document.body.style.cursor = 'col-resize';
-    document.body.style.userSelect = 'none';
   });
-  window.addEventListener('mousemove', function (e) {
-    if (!dragging) return;
-    var w = Math.min(480, Math.max(200, e.clientX));
-    root.style.setProperty('--navw', w + 'px');
-    localStorage.setItem(WIDTH_KEY, String(w));
+  handle.addEventListener('pointermove', function (e) {
+    if (dragging) setWidth(e.clientX);
   });
-  window.addEventListener('mouseup', function () {
+  handle.addEventListener('pointerup', function (e) {
     if (!dragging) return;
     dragging = false;
-    document.body.style.cursor = '';
-    document.body.style.userSelect = '';
+    body.classList.remove('resizing');
+    try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
   });
+  handle.addEventListener('pointercancel', function () {
+    dragging = false;
+    body.classList.remove('resizing');
+  });
+
+  // keyboard resize
+  handle.addEventListener('keydown', function (e) {
+    var w = currentWidth(), step = e.shiftKey ? 40 : 12;
+    if (e.key === 'ArrowLeft') { setWidth(w - step); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setWidth(w + step); e.preventDefault(); }
+  });
+
+  // keep other tabs in sync
+  window.addEventListener('storage', function (e) {
+    if (e.key === WIDTH_KEY && e.newValue) {
+      var w = parseInt(e.newValue, 10);
+      if (w >= MIN_W && w <= MAX_W) {
+        root.style.setProperty('--navw', w + 'px');
+        handle.setAttribute('aria-valuenow', String(w));
+      }
+    }
+    if (e.key === OFF_KEY && !isNarrow()) {
+      body.classList.toggle('nav-off', e.newValue === '1');
+      syncToggle();
+    }
+  });
+
+  // anchor targets: focus them so keyboard and screen readers follow
+  function focusHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) el.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', focusHash);
+  focusHash();
+
+  // scroll spy: highlight the section you are reading
+  var anchors = [].slice.call(sidebar.querySelectorAll('a.anchor'));
+  if (anchors.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible[en.target.id] = en.isIntersecting;
+        if (en.isIntersecting) {
+          anchors.forEach(function (a) { a.classList.remove('current'); });
+          var a = byId[en.target.id];
+          if (a) a.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+    [].slice.call(document.querySelectorAll('main h2[id], main h3[id]')).forEach(function (h) { io.observe(h); });
+  }
 })();
 </script>
 

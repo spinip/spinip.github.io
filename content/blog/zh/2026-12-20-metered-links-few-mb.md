@@ -1,5 +1,5 @@
 ---
-title: "计量网络：几 MB 排完全部候选"
+title: "计量网络：几 MB 排完整个候选池"
 desc: "在 Starlink 和按 GB 计费的热点上，一次完整的边缘排名只花常量级几 MB 线上流量，与链路速度无关。而距离类的问题本来就该由握手和首字节决定。"
 date: 2026-12-20
 group: guides
@@ -32,7 +32,6 @@ spinip check cloudflare --lite --force --yml
 preset: "cloudflare"
 source: "scan"
 probed: 15
-resolved: 15
 baseline: { ip: "104.17.9.19", tls_ms: 244.10, ttfb_ms: 249.87, mbps: 1.02, colo: "MIA", http: 200 }
 rows:
   - { rank: 1, ip: "104.16.86.19", tls_ms: 12.55, ttfb_ms: 15.30, mbps: 6.11, colo: "SIN", http: 200 }
@@ -40,20 +39,20 @@ rows:
   # 这里的 mbps 是头 64 KiB 的突发速率；漂移的结论在 tls_ms/ttfb_ms 里
 ```
 
-## 计量表说了什么
+## 线上流量表说了什么
 
 我们对着真实网卡计数器跑了这次测量，因为按量付费的用户付的是线上字节，不是载荷算术：
 
 - 一次完整的 lite 扫描实测**下行 2.8 MB + 上行 0.7 MB 线上流量**——TCP/IP 头部、TLS 记录、ACK 与重传全都在里面。
 - 同一分钟的完整扫描搬了 3.5 MB 下行——多不了多少，*因为那会儿本地边缘一般*。这个对比其实偏袒了完整模式：它的花费没有上限（两三个 20 MB/s 的候选就能把扫描推到 100–300 MB），而 lite 的花费是一个不随链路速度移动的天花板。
-- 所以文档承诺的是"线上几 MB"——你的账单用的单位，价格不随你的管子变。
+- 所以文档承诺的是"线上几 MB"——你的账单用的单位，价格不随你的链路变。
 
 ## 漂移的例行做法
 
 距离漂移是周期性的事，所以检查应该便宜到可以反复跑。当握手感觉很远——或者你的出口变了（分流 VPN 带走了一部分路由，GeoDNS 的应答把你挪了位）——就从真正重要的那台机器上重跑一次 lite 扫描，赢家变了就重新钉：
 
 ```bash
-spinip check cloudflare --lite   # 缓存里的赢家瞬时回放；--force 重新扫
+spinip check cloudflare --lite   # 重新实测候选；--force 忽略缓存
 sudo spinip apply                # 只重钉发生变化的部分
 ```
 
