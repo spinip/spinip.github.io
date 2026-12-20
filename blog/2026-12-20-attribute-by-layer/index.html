@@ -135,15 +135,6 @@
 <div class="layout">
 <aside class="sidebar" id="sidebar" aria-label="Sidebar">
   <nav class="side-nav" aria-label="Sidebar">
-  <div class="outline-panel">
-    <p class="panelhead">On this page</p>
-    <a class="item anchor" href="#the-measurement">The measurement</a>
-    <a class="item anchor" href="#reading-the-failures-block">Reading the failures block</a>
-    <a class="item anchor" href="#then-move-the-traffic">Then move the traffic</a>
-    <a class="item anchor" href="#the-ci-variant">The CI variant</a>
-    <a class="item anchor" href="#what-you-get">What you get</a>
-    <a class="item anchor" href="#keep-reading">Keep reading</a>
-  </div>
   <nav class="side-nav">
     <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
     <a class="item lvl1 current" href="/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>Blog</a>
@@ -267,6 +258,18 @@
   </nav>
 </article>
 </main>
+
+<aside class="outline-col" aria-label="On this page">
+  <div class="outline-panel">
+    <p class="panelhead">On this page</p>
+      <a class="item anchor" href="#the-measurement">The measurement</a>
+      <a class="item anchor" href="#reading-the-failures-block">Reading the failures block</a>
+      <a class="item anchor" href="#then-move-the-traffic">Then move the traffic</a>
+      <a class="item anchor" href="#the-ci-variant">The CI variant</a>
+      <a class="item anchor" href="#what-you-get">What you get</a>
+      <a class="item anchor" href="#keep-reading">Keep reading</a>
+  </div>
+</aside>
 </div>
 
 <footer>
@@ -445,7 +448,7 @@
   var sideNav = sidebar.querySelector('.side-nav');
 
   // scroll spy: highlight the section you are reading
-  var anchors = [].slice.call(sidebar.querySelectorAll('a.anchor'));
+  var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
   if (anchors.length && 'IntersectionObserver' in window) {
     var byId = {};
     anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });

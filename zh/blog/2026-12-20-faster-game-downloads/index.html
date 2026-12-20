@@ -135,17 +135,6 @@
 <div class="layout">
 <aside class="sidebar" id="sidebar" aria-label="侧栏目录">
   <nav class="side-nav" aria-label="侧栏目录">
-  <div class="outline-panel">
-    <p class="panelhead">本页</p>
-    <a class="item anchor" href="#1-找到下载域名">1 —— 找到下载域名</a>
-    <a class="item anchor" href="#2-确认这个域名由-cdn-支撑">2 —— 确认这个域名由 CDN 支撑</a>
-    <a class="item anchor" href="#3-用它自己的边缘赛马">3 —— 用它自己的边缘赛马</a>
-    <a class="item anchor" href="#4-钉住赢家">4 —— 钉住赢家</a>
-    <a class="item anchor" href="#5-把诊断留下来">5 —— 把诊断留下来</a>
-    <a class="item anchor" href="#策展的启动器预设">策展的启动器预设</a>
-    <a class="item anchor" href="#你拿到什么">你拿到什么</a>
-    <a class="item anchor" href="#接着读">接着读</a>
-  </div>
   <nav class="side-nav">
     <a class="item lvl1" href="/zh/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>首页</a>
     <a class="item lvl1 current" href="/zh/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>博客</a>
@@ -235,6 +224,20 @@
   </nav>
 </article>
 </main>
+
+<aside class="outline-col" aria-label="本页">
+  <div class="outline-panel">
+    <p class="panelhead">本页</p>
+      <a class="item anchor" href="#1-找到下载域名">1 —— 找到下载域名</a>
+      <a class="item anchor" href="#2-确认这个域名由-cdn-支撑">2 —— 确认这个域名由 CDN 支撑</a>
+      <a class="item anchor" href="#3-用它自己的边缘赛马">3 —— 用它自己的边缘赛马</a>
+      <a class="item anchor" href="#4-钉住赢家">4 —— 钉住赢家</a>
+      <a class="item anchor" href="#5-把诊断留下来">5 —— 把诊断留下来</a>
+      <a class="item anchor" href="#策展的启动器预设">策展的启动器预设</a>
+      <a class="item anchor" href="#你拿到什么">你拿到什么</a>
+      <a class="item anchor" href="#接着读">接着读</a>
+  </div>
+</aside>
 </div>
 
 <footer>
@@ -413,7 +416,7 @@
   var sideNav = sidebar.querySelector('.side-nav');
 
   // scroll spy: highlight the section you are reading
-  var anchors = [].slice.call(sidebar.querySelectorAll('a.anchor'));
+  var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
   if (anchors.length && 'IntersectionObserver' in window) {
     var byId = {};
     anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });

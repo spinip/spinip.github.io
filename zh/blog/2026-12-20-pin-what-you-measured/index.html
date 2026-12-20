@@ -135,20 +135,6 @@
 <div class="layout">
 <aside class="sidebar" id="sidebar" aria-label="侧栏目录">
   <nav class="side-nav" aria-label="侧栏目录">
-  <div class="outline-panel">
-    <p class="panelhead">本页</p>
-    <a class="item anchor" href="#起点是这个问题">起点是这个问题</a>
-    <a class="item anchor" href="#保证通常在哪里">保证通常在哪里</a>
-    <a class="item anchor" href="#钉住交易掉的是什么">钉住交易掉的是什么</a>
-    <a class="item anchor" href="#spinip-的构造规则钉的就是你测过的">SpinIP 的构造规则：钉的就是你测过的</a>
-    <a class="item anchor" href="#只有你手动复用-ip-时分层才重要">只有你手动复用 IP 时，分层才重要</a>
-    <a class="item anchor" href="#当-spinip-钉你自己的域名写在案上的设计">当 SpinIP 钉你自己的域名——写在案上的设计</a>
-    <a class="item anchor" href="#faq">FAQ</a>
-    <a class="item anchor sub" href="#不钉是不是更安全">不钉是不是更安全？</a>
-    <a class="item anchor sub" href="#钉住会让某个站点不可达吗">钉住会让某个站点不可达吗？</a>
-    <a class="item anchor sub" href="#这个工具会钉它没测过的东西吗">这个工具会钉它没测过的东西吗？</a>
-    <a class="item anchor" href="#接着读">接着读</a>
-  </div>
   <nav class="side-nav">
     <a class="item lvl1" href="/zh/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>首页</a>
     <a class="item lvl1 current" href="/zh/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>博客</a>
@@ -258,6 +244,23 @@
   </nav>
 </article>
 </main>
+
+<aside class="outline-col" aria-label="本页">
+  <div class="outline-panel">
+    <p class="panelhead">本页</p>
+      <a class="item anchor" href="#起点是这个问题">起点是这个问题</a>
+      <a class="item anchor" href="#保证通常在哪里">保证通常在哪里</a>
+      <a class="item anchor" href="#钉住交易掉的是什么">钉住交易掉的是什么</a>
+      <a class="item anchor" href="#spinip-的构造规则钉的就是你测过的">SpinIP 的构造规则：钉的就是你测过的</a>
+      <a class="item anchor" href="#只有你手动复用-ip-时分层才重要">只有你手动复用 IP 时，分层才重要</a>
+      <a class="item anchor" href="#当-spinip-钉你自己的域名写在案上的设计">当 SpinIP 钉你自己的域名——写在案上的设计</a>
+      <a class="item anchor" href="#faq">FAQ</a>
+      <a class="item anchor sub" href="#不钉是不是更安全">不钉是不是更安全？</a>
+      <a class="item anchor sub" href="#钉住会让某个站点不可达吗">钉住会让某个站点不可达吗？</a>
+      <a class="item anchor sub" href="#这个工具会钉它没测过的东西吗">这个工具会钉它没测过的东西吗？</a>
+      <a class="item anchor" href="#接着读">接着读</a>
+  </div>
+</aside>
 </div>
 
 <footer>
@@ -436,7 +439,7 @@
   var sideNav = sidebar.querySelector('.side-nav');
 
   // scroll spy: highlight the section you are reading
-  var anchors = [].slice.call(sidebar.querySelectorAll('a.anchor'));
+  var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
   if (anchors.length && 'IntersectionObserver' in window) {
     var byId = {};
     anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });

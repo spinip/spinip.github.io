@@ -135,21 +135,6 @@
 <div class="layout">
 <aside class="sidebar" id="sidebar" aria-label="Sidebar">
   <nav class="side-nav" aria-label="Sidebar">
-  <div class="outline-panel">
-    <p class="panelhead">On this page</p>
-    <a class="item anchor" href="#what-shipped">What shipped</a>
-    <a class="item anchor" href="#the-traffic-meter">The traffic meter</a>
-    <a class="item anchor" href="#the-dns-meter">The DNS meter</a>
-    <a class="item anchor" href="#the-status-meter">The status meter</a>
-    <a class="item anchor" href="#the-improvement-the-testing-surfaced">The improvement the testing surfaced</a>
-    <a class="item anchor" href="#deviations-from-the-design-on-the-record">Deviations from the design, on the record</a>
-    <a class="item anchor" href="#the-pre-step-as-a-recipe">The pre-step, as a recipe</a>
-    <a class="item anchor" href="#faq">FAQ</a>
-    <a class="item anchor sub" href="#is-a-lite-ranking-trustworthy-enough-to-apply-from">Is a lite ranking trustworthy enough to apply from?</a>
-    <a class="item anchor sub" href="#why-does---prefer-refuse-to-run-next-to-a-preset">Why does --prefer refuse to run next to a preset?</a>
-    <a class="item anchor sub" href="#are-the-old-caches-still-valid">Are the old caches still valid?</a>
-    <a class="item anchor" href="#keep-reading">Keep reading</a>
-  </div>
   <nav class="side-nav">
     <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
     <a class="item lvl1 current" href="/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>Blog</a>
@@ -240,6 +225,24 @@
   </nav>
 </article>
 </main>
+
+<aside class="outline-col" aria-label="On this page">
+  <div class="outline-panel">
+    <p class="panelhead">On this page</p>
+      <a class="item anchor" href="#what-shipped">What shipped</a>
+      <a class="item anchor" href="#the-traffic-meter">The traffic meter</a>
+      <a class="item anchor" href="#the-dns-meter">The DNS meter</a>
+      <a class="item anchor" href="#the-status-meter">The status meter</a>
+      <a class="item anchor" href="#the-improvement-the-testing-surfaced">The improvement the testing surfaced</a>
+      <a class="item anchor" href="#deviations-from-the-design-on-the-record">Deviations from the design, on the record</a>
+      <a class="item anchor" href="#the-pre-step-as-a-recipe">The pre-step, as a recipe</a>
+      <a class="item anchor" href="#faq">FAQ</a>
+      <a class="item anchor sub" href="#is-a-lite-ranking-trustworthy-enough-to-apply-from">Is a lite ranking trustworthy enough to apply from?</a>
+      <a class="item anchor sub" href="#why-does---prefer-refuse-to-run-next-to-a-preset">Why does --prefer refuse to run next to a preset?</a>
+      <a class="item anchor sub" href="#are-the-old-caches-still-valid">Are the old caches still valid?</a>
+      <a class="item anchor" href="#keep-reading">Keep reading</a>
+  </div>
+</aside>
 </div>
 
 <footer>
@@ -418,7 +421,7 @@
   var sideNav = sidebar.querySelector('.side-nav');
 
   // scroll spy: highlight the section you are reading
-  var anchors = [].slice.call(sidebar.querySelectorAll('a.anchor'));
+  var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
   if (anchors.length && 'IntersectionObserver' in window) {
     var byId = {};
     anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });

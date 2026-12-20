@@ -155,27 +155,15 @@ const ICONS = {
 const CHEV = '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /**
- * The sidebar has two independent regions:
- *   - an outline panel (the current page's sections), fixed height, own scroll
- *   - the nav tree (pages + collapsible groups), own scroll
- * Their shapes never change between pages, so clicking a menu entry never
- * moves the menu.
+ * The left sidebar is the site nav tree only (mod-style: pages + collapsible
+ * groups). Its shape never changes between pages, so clicking a menu entry
+ * never moves the menu. The page outline lives in the right column.
  */
-function sidebarHtml(lang, currentStem, currentPath, outline) {
+function sidebarHtml(lang, currentStem, currentPath) {
   const dir = LANGS[lang].dir;
   const homeHref = dir ? '/zh/' : '/';
   const blogHref = dir ? '/zh/blog/' : '/blog/';
 
-  // region 1: the outline of the current page
-  const o = [];
-  o.push(`  <div class="outline-panel">`);
-  o.push(`    <p class="panelhead">${esc(lang === 'zh' ? '本页' : 'On this page')}</p>`);
-  for (const h of outline || []) {
-    o.push(`    <a class="item anchor${h.level === 3 ? ' sub' : ''}" href="#${h.id}">${esc(h.text)}</a>`);
-  }
-  o.push(`  </div>`);
-
-  // region 2: the nav tree
   const n = [];
   const homeCur = currentPath === homeHref;
   n.push(`    <a class="item lvl1${homeCur ? ' current' : ''}" href="${homeHref}">${ICONS.home}${lang === 'zh' ? '首页' : 'Home'}</a>`);
@@ -183,7 +171,6 @@ function sidebarHtml(lang, currentStem, currentPath, outline) {
   n.push(`    <a class="item lvl1${blogCur ? ' current' : ''}" href="${blogHref}">${ICONS.list}${lang === 'zh' ? '博客' : 'Blog'}</a>`);
   for (const g of site.groups) {
     const items = posts[lang].filter((x) => x.group === g.id);
-    const hasCurrent = items.some((p) => p.stem === currentStem);
     n.push(`    <button class="item group" data-group="${g.id}" aria-expanded="true">${CHEV}<span>${esc(g[lang])}</span></button>`);
     for (const p of items) {
       const cur = p.stem === currentStem;
@@ -195,10 +182,16 @@ function sidebarHtml(lang, currentStem, currentPath, outline) {
   for (const l of site.project[lang]) {
     n.push(`    <a class="item lvl1 ext" href="${l.href}">${esc(l.label)}</a>`);
   }
-  o.push(`  <nav class="side-nav">`);
-  o.push(...n);
-  o.push(`  </nav>`);
-  return o.join('\n');
+  return `  <nav class="side-nav">\n${n.join('\n')}\n  </nav>`;
+}
+
+/** The right column: the outline of the current page. */
+function outlineHtml(outline) {
+  const out = [];
+  for (const h of outline || []) {
+    out.push(`      <a class="item anchor${h.level === 3 ? ' sub' : ''}" href="#${h.id}">${esc(h.text)}</a>`);
+  }
+  return out.join('\n');
 }
 
 function navHtml(lang, currentHref) {
@@ -231,7 +224,9 @@ function page({ lang, stem, title, desc, body, jsonld, ogType, canonical, altCan
     ogLocaleAlt: LANGS[L.alt].ogLocale,
     jsonld,
     body,
-    sidebar: sidebarHtml(lang, stem, currentPath, sidebarOutline),
+    sidebar: sidebarHtml(lang, stem, currentPath),
+    outline: outlineHtml(sidebarOutline),
+    outlineTitle: lang === 'zh' ? '本页' : 'On this page',
     product: site.product[lang],
     nav: navHtml(lang, currentHref),
     site: SITE,

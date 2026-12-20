@@ -83,6 +83,13 @@
 <main id="main" tabindex="-1">
 {{body}}
 </main>
+
+<aside class="outline-col" aria-label="{{outlineTitle}}">
+  <div class="outline-panel">
+    <p class="panelhead">{{outlineTitle}}</p>
+{{outline}}
+  </div>
+</aside>
 </div>
 
 <footer>
@@ -261,7 +268,7 @@
   var sideNav = sidebar.querySelector('.side-nav');
 
   // scroll spy: highlight the section you are reading
-  var anchors = [].slice.call(sidebar.querySelectorAll('a.anchor'));
+  var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
   if (anchors.length && 'IntersectionObserver' in window) {
     var byId = {};
     anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
