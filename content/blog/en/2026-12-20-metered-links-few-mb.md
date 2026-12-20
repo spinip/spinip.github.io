@@ -1,9 +1,15 @@
 ---
-title: "On a metered link, rank every edge for the price of a few photos"
-desc: "Starlink, hotspots, per-GB plans: a full edge ranking costs a constant few MB on the wire, whatever your link speed. The columns that decide distance questions are measured at full fidelity."
+title: "On a metered link, rank every edge for 3.5 MB — whatever your link speed"
+desc: "Starlink, hotspots, per-GB plans: a full edge ranking costs a constant few MB on the wire. The numbers that decide your case are measured at full fidelity."
 date: 2026-12-20
 group: guides
 order: 3
+persona: |
+  初级：按流量计费的用户，怕跑一次测速烧掉流量
+  高级：想确认 lite 与完整模式的口径差在哪
+goal: "让读者用 --lite 跑一次，看到线上字节的真实账单"
+audience_now: "计量网络用户"
+value: "一次完整排名只花 3.5 MB 线上流量"
 ---
 
 On a metered link, "which server is fastest" comes with a price tag. SpinIP ranks every edge for a constant few MB — and the numbers that decide your case cost nothing.
@@ -47,7 +53,7 @@ sudo spinip apply                # re-pin only what changed
 
 Drift is a recurring event, so the check has to be cheap enough to repeat. `apply` is incremental: a winner that still verifies costs one handshake and no hosts write.
 
-## What you walk away with
+## What you keep
 
 - The whole ranking at a constant price.
 - The columns that decide distance questions, at full fidelity.

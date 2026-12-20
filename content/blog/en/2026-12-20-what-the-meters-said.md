@@ -1,9 +1,15 @@
 ---
-title: "What the meters said when we shipped it"
-desc: "The design promised a few MB and a filtered race. Here is what the interface counters, the DNS answers and the status codes actually said — including the one thing we had to change after measuring."
+title: "What the meters said when we shipped — we promised 2 MB, measured 3.5 MB"
+desc: "The design promised a few MB and a filtered race. Here is what the interface counters, the DNS answers and the status codes actually said."
 date: 2026-12-20
 group: notes
 order: 8
+persona: |
+  初级：想知道我们说话算不算数
+  高级：要核对承诺与实测的差
+goal: "让读者看到我们量过、并且按量改口"
+audience_now: "技术读者"
+value: "承诺按账单的单位写，量完就改"
 ---
 
 The design promised a few MB and a filtered race. Here is what the interface counters, the DNS answers and the status codes actually said — including the one thing we changed after measuring. ([The design notes are here.](/blog/2026-12-20-designing-for-one-machine/))

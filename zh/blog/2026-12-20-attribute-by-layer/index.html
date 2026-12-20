@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>十秒判断：慢的是你，还是他们 — SpinIP</title>
-<meta name="description" content="一个机架、一个依赖、状态页全绿。SpinIP 给每个停住的候选标上 tcp / tls / http，每一层指向不同的下一步；然后把流量挪走，随时能挪回来。" />
+<title>慢的是你，还是他们？一条命令，十秒见分晓 —— 默认答案 1800ms，兄弟候选 15ms — SpinIP</title>
+<meta name="description" content="一个机架、一个依赖、状态页全绿。SpinIP 给每个停住的候选标上 tcp / tls / http，每一层指向不同的下一步。" />
 <link rel="canonical" href="https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
@@ -14,14 +14,14 @@
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:locale:alternate" content="en_US" />
 <meta property="og:url" content="https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/" />
-<meta property="og:title" content="十秒判断：慢的是你，还是他们 — SpinIP" />
-<meta property="og:description" content="一个机架、一个依赖、状态页全绿。SpinIP 给每个停住的候选标上 tcp / tls / http，每一层指向不同的下一步；然后把流量挪走，随时能挪回来。" />
+<meta property="og:title" content="慢的是你，还是他们？一条命令，十秒见分晓 —— 默认答案 1800ms，兄弟候选 15ms — SpinIP" />
+<meta property="og:description" content="一个机架、一个依赖、状态页全绿。SpinIP 给每个停住的候选标上 tcp / tls / http，每一层指向不同的下一步。" />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
 <meta property="og:image:alt" content="SpinIP" />
 
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="十秒判断：慢的是你，还是他们 — SpinIP" />
-<meta name="twitter:description" content="一个机架、一个依赖、状态页全绿。SpinIP 给每个停住的候选标上 tcp / tls / http，每一层指向不同的下一步；然后把流量挪走，随时能挪回来。" />
+<meta name="twitter:title" content="慢的是你，还是他们？一条命令，十秒见分晓 —— 默认答案 1800ms，兄弟候选 15ms — SpinIP" />
+<meta name="twitter:description" content="一个机架、一个依赖、状态页全绿。SpinIP 给每个停住的候选标上 tcp / tls / http，每一层指向不同的下一步。" />
 
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
@@ -43,8 +43,8 @@
     {
       "@type": "BlogPosting",
       "@id": "https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/#post",
-      "headline": "十秒判断：慢的是你，还是他们",
-      "description": "一个机架、一个依赖、状态页全绿。SpinIP 给每个停住的候选标上 tcp / tls / http，每一层指向不同的下一步；然后把流量挪走，随时能挪回来。",
+      "headline": "慢的是你，还是他们？一条命令，十秒见分晓 —— 默认答案 1800ms，兄弟候选 15ms",
+      "description": "一个机架、一个依赖、状态页全绿。SpinIP 给每个停住的候选标上 tcp / tls / http，每一层指向不同的下一步。",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
       "inLanguage": "zh",
@@ -90,7 +90,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "十秒判断：慢的是你，还是他们",
+          "name": "慢的是你，还是他们？一条命令，十秒见分晓 —— 默认答案 1800ms，兄弟候选 15ms",
           "item": "https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/"
         }
       ]
@@ -138,15 +138,15 @@
     <a class="item lvl1" href="/zh/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>首页</a>
     <a class="item lvl1 current" href="/zh/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>博客</a>
     <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>场景指南</span></button>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-your-path-not-the-average/">CDN 对别人快，对你不一定 —— 把最快的那台钉给你自己</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-traffic-follows-billing/">你的流量在绕远路 —— 换一段地址，让它走本地</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-metered-links-few-mb/">按流量计费的网络：花几张照片的流量，排完所有候选</a>
-    <a class="item lvl2 current" href="/zh/blog/2026-12-20-attribute-by-layer/">十秒判断：慢的是你，还是他们</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏更新，跑出你带宽该有的速度</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-faster-model-downloads/">模型下载跑满带宽 —— 字节其实就在你旁边</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-your-path-not-the-average/">下载慢？把最快的那台 CDN 边缘钉给这台机器 —— 带宽 6.8 倍、握手快 1.7 倍（实测）</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-traffic-follows-billing/">同城有机房，流量却跨洋 —— 换一段地址，延迟 244ms → 12ms</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-metered-links-few-mb/">按流量计费？花 3.5 MB 排完所有候选 —— 不管你的链路多快</a>
+    <a class="item lvl2 current" href="/zh/blog/2026-12-20-attribute-by-layer/">慢的是你，还是他们？一条命令，十秒见分晓 —— 默认答案 1800ms，兄弟候选 15ms</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏更新跑满带宽 —— 这几个下载域名，一条命令直接测</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-faster-model-downloads/">模型下载跑满带宽 —— Hugging Face 的下载域名，一条命令直接测</a>
     <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>设计与结算</span></button>
     <a class="item lvl2" href="/zh/blog/2026-12-20-designing-for-one-machine/">为什么做了计量模式、厂商过滤和分层归因</a>
-    <a class="item lvl2" href="/zh/blog/2026-12-20-what-the-meters-said/">交付那天，计量表说了什么</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-what-the-meters-said/">交付那天，计量表说了什么 —— 承诺 2MB，实测 3.5MB</a>
     <a class="item lvl2" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则</a>
     <a class="item lvl2" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线 —— 为什么只有这八家</a>
     <div class="sep"></div>
@@ -166,12 +166,10 @@
 
 <main id="main" tabindex="-1">
 <article class="prose">
-  <p class="crumbs"><a href="/zh/">SpinIP</a> › <a href="/zh/blog/">博客</a> › 十秒判断：慢的是你，还是他们</p>
-  <h1>十秒判断：慢的是你，还是他们</h1>
+  <p class="crumbs"><a href="/zh/">SpinIP</a> › <a href="/zh/blog/">博客</a> › 慢的是你，还是他们？一条命令，十秒见分晓 —— 默认答案 1800ms，兄弟候选 15ms</p>
+  <h1>慢的是你，还是他们？一条命令，十秒见分晓 —— 默认答案 1800ms，兄弟候选 15ms</h1>
   <p class="meta">2026-12-20</p>
-<p>全绿，只有一台机器还在等。厂商状态页正常，你的监控正常，而恰好一个机架——或一个办公室，或一个 CI 池——卡在恰好那一个依赖上。</p>
-<p>你早知道为什么这种时候总要折腾很久：厂商的 DNS 要几分钟才会把出问题的节点摘出去；而你手上的工具只会回答&quot;超时了&quot;，这等于什么都没说——你不知道问题在你这边还是他们那边。</p>
-<p>SpinIP 用一条命令、几秒钟给你答案。</p>
+<p>全绿，只有一台机器还在等。一条命令，几秒钟告诉你慢的是你这边还是他们那边。</p>
 <h2 id="一张表每一行都带着层" tabindex="-1">一张表，每一行都带着层</h2>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#79B8FF"> --yml</span></span>
 <span class="line"></span></code></pre>
@@ -233,7 +231,7 @@
 <span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span><span style="color:#6A737D">   # 在 npm install / docker pull 之前</span></span>
 <span class="line"></span></code></pre>
 <p><code>apply</code> 幂等：钉住仍然健康的 runner，每个厂商只花一次握手，不写 hosts，所以提权那一步在真有变化之前都是空转。</p>
-<h2 id="你拿到什么" tabindex="-1">你拿到什么</h2>
+<h2 id="这张表给你什么" tabindex="-1">这张表给你什么</h2>
 <ul>
 <li>一条命令，输出是一张带归因的表：基线、活下来的候选、每个停住的候选和它停在哪一层。</li>
 <li>&quot;是我们还是他们&quot;有证据地回答，而状态页还在慢慢追。</li>
@@ -246,8 +244,8 @@
 
   <nav class="postnav" aria-label="继续读">
   <a class="back" href="/zh/blog/">← 返回博客</a>
-  <a href="/zh/blog/2026-12-20-metered-links-few-mb/"><span class="k">上一篇</span>按流量计费的网络：花几张照片的流量，排完所有候选</a>
-  <a href="/zh/blog/2026-12-20-faster-game-downloads/"><span class="k">下一篇</span>游戏更新，跑出你带宽该有的速度</a>
+  <a href="/zh/blog/2026-12-20-metered-links-few-mb/"><span class="k">上一篇</span>按流量计费？花 3.5 MB 排完所有候选 —— 不管你的链路多快</a>
+  <a href="/zh/blog/2026-12-20-faster-game-downloads/"><span class="k">下一篇</span>游戏更新跑满带宽 —— 这几个下载域名，一条命令直接测</a>
   </nav>
 </article>
 </main>
@@ -259,7 +257,7 @@
       <a class="item anchor" href="#每个失败都告诉你下一步做什么">每个失败都告诉你下一步做什么</a>
       <a class="item anchor" href="#现在就把流量挪走想回随时回">现在就把流量挪走，想回随时回</a>
       <a class="item anchor" href="#ci-版本两行">CI 版本，两行</a>
-      <a class="item anchor" href="#你拿到什么">你拿到什么</a>
+      <a class="item anchor" href="#这张表给你什么">这张表给你什么</a>
   </div>
 </aside>
 </div>

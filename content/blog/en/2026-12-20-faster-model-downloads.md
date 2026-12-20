@@ -1,54 +1,36 @@
 ---
-title: "Pull models at full speed — the bytes are already near you"
-desc: "Model hubs serve their weights from CDN edges, and the CLI never says which one you got. Find the host, race its edges with its own SNI, pin the winner — one measurement fixes your whole download queue."
+title: "Model downloads at full bandwidth — Hugging Face's download hosts, one command each"
+desc: "The hub's CLI never says which edge you got. Here are the download hosts we measured, what serves them, and the one command that ranks each of them from your machine."
 date: 2026-12-20
 group: guides
 order: 6
+persona: |
+  初级：拉模型的人，只知道慢
+  高级：ML 平台 / 运维，关心整个下载队列
+goal: "让读者照着表跑一次 spinip test，把模型站的下载主机钉住"
+audience_now: "拉模型的人"
+value: "测一次，后面排队的下载全都受益"
 ---
 
 A 30 GB checkpoint should land in minutes on a datacentre link. Instead it crawls, you kill it, you retry, and it crawls again — same edge, same path.
 
-One measurement fixes it, and because every model on that hub rides the same domain, it fixes your whole queue.
+You do not have to find out which host your pull uses: these are the download hosts we measured, and each one takes a single command.
 
-## Find the host the pull is actually using
+## One command per host, and you see the whole pool
 
-Start the download, then look at the connections it opened:
-
-```bash
-# macOS / Linux, while the pull runs
-sudo lsof -i -nP | grep ESTAB
-```
-
-```powershell
-# Windows
-Get-NetTCPConnection -State Established | Select-Object RemoteAddress, OwningProcess
-```
-
-Hub CLIs (`hf download`, `git lfs`, `ollama pull`, container pulls) usually separate metadata from bytes. Pick the host carrying the volume.
-
-## Confirm it is CDN-backed, and see who serves it
+| hub | download host (measured) | candidates | served by |
+|---|---|---|---|
+| Hugging Face | `transfer.xethub.hf.co` | 16 | CloudFront |
+| Hugging Face | `cdn-lfs-us-1.hf.co` | 16 | CloudFront |
+| Hugging Face | `cdn-lfs.huggingface.co` | 4 | not identified |
 
 ```bash
-curl -sI https://<download-host>/ | head -20
+spinip test transfer.xethub.hf.co
 ```
 
-```bash
-spinip test <download-host> --yml
-```
+Every candidate is measured with the domain's own SNI — a host that answers fast for some other hostname says nothing about this one, because a certificate that does not cover the SNI gets refused at the handshake.
 
-```yaml
-on: ["cloudflare", "fastly"]
-```
-
-That `on` line answers over the full pool — which providers serve this domain at all — not over the one family your resolver handed you.
-
-## Race the domain's own edges, once
-
-```bash
-spinip test <download-host>
-```
-
-Every candidate is measured with the domain's own SNI. That detail decides the whole measurement: a host that answers fast for some other hostname says nothing about this one, because a certificate that does not cover the SNI gets refused at the handshake.
+Candidate counts are from one machine on one day; yours will differ.
 
 ## Pin the winner, then pull
 
@@ -56,7 +38,7 @@ Every candidate is measured with the domain's own SNI. That detail decides the w
 sudo spinip apply
 ```
 
-Every subsequent pull from that domain starts from the edge your machine measured fastest. The pin lives between SpinIP's markers in `/etc/hosts`, and `spinip clean` returns everything to DNS in one command.
+Every later pull from that domain starts at the edge your machine measured fastest. The pin lives between SpinIP's markers in `/etc/hosts`, and `spinip clean` returns everything to DNS in one command.
 
 ## Why this pays off more here than anywhere else
 
@@ -64,13 +46,23 @@ Every subsequent pull from that domain starts from the edge your machine measure
 - **One domain serves your whole queue.** Measure once, and every checkpoint behind that host benefits.
 - **Re-check after a move.** Hubs change CDN branches and ranges; `spinip check` is one handshake per host while pins stay healthy.
 
-## What you walk away with
+## Your hub is not in the table?
+
+Start the pull and look at the connections it opened:
+
+```bash
+sudo lsof -i -nP | grep ESTAB
+```
+
+Pick the host carrying the traffic volume, then `spinip test <that host>`.
+
+## What changes for you
 
 - Weights arriving at the speed your line can actually do.
 - A diagnosis that names the cause — a branch change, a range that started routing across an ocean, an edge family that changed hands — instead of "the hub is slow today".
 - A one-command way back.
 
-Related: [game launchers have the same problem, with a different workflow](/blog/2026-12-20-faster-game-downloads/).
+Related: [game launchers have the same problem, with their own table](/blog/2026-12-20-faster-game-downloads/).
 
 <div class="more">
   <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>

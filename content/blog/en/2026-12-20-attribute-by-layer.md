@@ -1,9 +1,15 @@
 ---
-title: "Know in ten seconds whether the slow part is you or them"
-desc: "One rack, one dependency, the status page green. SpinIP labels every candidate that stopped — tcp, tls or http — and each layer points at a different next step. Then move the traffic, reversibly."
+title: "Slow: you or them? One command, ten seconds — 1800 ms default vs 15 ms siblings"
+desc: "One rack, one dependency, the status page green. SpinIP labels every candidate that stopped — tcp, tls or http — and each layer points at a different next step."
 date: 2026-12-20
 group: guides
 order: 4
+persona: |
+  初级：值班的人，只想快点知道该找谁
+  高级：SRE，想看归因口径与失败分层
+goal: "让读者在下次排障时先跑 spinip test，看 failures 块"
+audience_now: "值班 / SRE"
+value: "十秒知道慢的是你这边还是他们那边"
 ---
 
 Everything is green and one machine is still waiting. One command tells you, in seconds, whether the slow part is your side or theirs.
@@ -64,7 +70,7 @@ spinip clean         # when the vendor's DNS catches up, return to it
 
 `apply` is idempotent: a runner whose pins still verify costs one handshake per provider and no hosts write, so the privileged step stays a no-op until something actually changes.
 
-## What you walk away with
+## What the table gives you
 
 - An attributed table in one command: baseline, survivors, and every candidate that stopped, with its layer.
 - The "us or them" question answered by evidence, while the status pages catch up.

@@ -1,9 +1,15 @@
 ---
 title: "What a pin can and cannot break — and the rule that keeps it safe"
-desc: "Pinning rewrites /etc/hosts, so it deserves a straight answer about risk. Here is where the accessibility guarantee comes from, what a pin spends on it, and the construction rule that keeps the spend close to zero."
+desc: "Pinning rewrites /etc/hosts, so it deserves a straight answer about risk. Here is where the guarantee comes from, what a pin spends on it, and the rule that keeps the spend near zero."
 date: 2026-12-20
 group: notes
 order: 9
+persona: |
+  初级：担心把网络搞坏的人
+  高级：要评估这个工具能不能进生产
+goal: "让读者放心把它用在生产机器上"
+audience_now: "谨慎的运维"
+value: "钉住只花掉 DNS 的保证，换来实测速度，且可一条命令撤销"
 ---
 
 A tool that writes to `/etc/hosts` earns exactly one question before anything else: *can this take a site away from me?* Here is the straight answer, and the rule that makes it boring.

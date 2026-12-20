@@ -1,9 +1,15 @@
 ---
-title: "Your packets cross an ocean for no reason — pick the range that stays local"
-desc: "The CDN has a datacenter in your city and your traffic still arrives from another continent. Scan the provider's whole published space with real handshakes and pin the range that is peered next to you."
+title: "Your traffic crosses an ocean for no reason — switch ranges, 244 ms → 12 ms"
+desc: "The CDN has a datacenter in your city and your packets still arrive from another continent. Ask every address the provider announces and pin the range that stays local."
 date: 2026-12-20
 group: guides
 order: 2
+persona: |
+  初级：知道慢、但不知道为什么的人
+  高级：懂 BGP 与互联，想知道哪段地址在本地互联
+goal: "让读者跑一次 spinip check cloudflare，把本地互联的那段钉住"
+audience_now: "跨洋绕路的用户"
+value: "延迟从 244ms 降到 12ms"
 ---
 
 The CDN has a datacenter in your city and your traffic still arrives from another continent. SpinIP asks every address the provider announces and finds the range that stays local.
@@ -37,7 +43,7 @@ spinip check         # one handshake per host to verify
 spinip clean         # back to DNS whenever you want
 ```
 
-## What you walk away with
+## What this buys you
 
 - The locally-peered range your default answer was never handing you.
 - The same benefit for every domain that rides that range.

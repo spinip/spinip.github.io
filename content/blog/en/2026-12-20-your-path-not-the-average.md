@@ -1,9 +1,15 @@
 ---
-title: "Your CDN is fast for everyone but you — pin the edge that's fast for your machine"
-desc: "The edge your resolver handed you is one of many. See the whole candidate pool from your own chair, measure it with real traffic, and pin the winner. About a minute, no daemon."
+title: "Slow downloads? Pin the fastest CDN edge to this machine — 6.8× bandwidth, 1.7× faster handshakes (measured)"
+desc: "You were handed one edge out of many, and it is the slow one. SpinIP shows the whole candidate pool, measures it from your chair, and pins the winner."
 date: 2026-12-20
 group: guides
 order: 1
+persona: |
+  初级：下载慢的人，不懂 DNS，只知道慢
+  高级：运维 / 折腾党，想知道它到底走哪台边缘
+goal: "让读者现在就跑一次 spinip test，把最快的那台钉住"
+audience_now: "下载慢的人"
+value: "同一个下载，带宽 6.8 倍、握手快 1.7 倍"
 ---
 
 Some sites load instantly for your friends and crawl for you. SpinIP shows you every edge that domain actually has, measures them from your machine with real traffic, and pins the fastest one.
@@ -30,6 +36,19 @@ rows:
 ```
 
 `baseline` is what DNS gave you, measured the same way as everything else. The rows are what else was on offer. The gap between them is what you have been paying for nothing.
+
+Here is the same thing on a real machine, pinned against the DNS default:
+
+```text
+cloudflare — top 15 edge IPs · cached · 8m ago
+  ├─ ⚡ best 172.64.38.246      197ms    5.0MB/s SIN
+  ├─ alt    162.159.0.139      133ms    7.6MB/s SIN
+  ├─ alt    172.64.149.89      321ms   10.9MB/s SIN
+  └─ 🌐 dns 172.66.0.218       339ms    0.7MB/s SJC
+  ⚡ pinned vs dns default · tls 1.7× faster (197 vs 339 ms) · bandwidth 6.8× more (5.0 vs 0.7 MB/s)
+```
+
+Your numbers will differ — that is the point. You are measuring your own path.
 
 ## Keep the family you want, still let measurement decide
 

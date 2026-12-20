@@ -1,9 +1,15 @@
 ---
 title: "Why we built a metered mode, a provider filter and layer attribution"
-desc: "Three features, three real networks that needed them. The reasoning is on record before the code, so you can check the implementation against it — and see what we deliberately left out."
+desc: "Three features, three real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out."
 date: 2026-12-20
 group: notes
 order: 7
+persona: |
+  初级：想知道这工具为什么长这样
+  高级：要核对我们有没有按设计落地
+goal: "让读者相信我们的设计是提前想清楚的"
+audience_now: "技术读者"
+value: "设计写在代码之前，可逐条核对"
 ---
 
 Every CDN scheduler optimizes an average; a single machine lives on one path. This batch was built for four networks that live in that gap:

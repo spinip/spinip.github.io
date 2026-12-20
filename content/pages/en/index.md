@@ -4,8 +4,8 @@ desc: "SpinIP measures which CDN edge is fastest from your own machine — TCP c
 ---
 
 <div class="hero">
-  <h1>Every CDN optimizes the average.<br /><span class="accent">Your machine gets its own path.</span></h1>
-  <p class="sub">SpinIP measures every candidate edge from where you sit — TCP connect, a TLS handshake with the domain's own SNI, an HTTP download — and pins the winner into <code>/etc/hosts</code>. It runs once and exits; the only privileged step is the write.</p>
+  <h1>Slow downloads? Pin the fastest CDN edge to this machine.<br /><span class="accent">6.8× bandwidth, 1.7× faster handshakes — measured.</span></h1>
+  <p class="sub">One command measures every edge this domain actually has, from your chair, and writes the fastest one into <code>/etc/hosts</code>. It runs once and exits, and one command puts everything back.</p>
   <div class="installbox">
     <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
     <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="Copied">Copy</button>

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Why we built a metered mode, a provider filter and layer attribution — SpinIP</title>
-<meta name="description" content="Three features, three real networks that needed them. The reasoning is on record before the code, so you can check the implementation against it — and see what we deliberately left out." />
+<meta name="description" content="Three features, three real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out." />
 <link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
@@ -15,13 +15,13 @@
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta property="og:url" content="https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/" />
 <meta property="og:title" content="Why we built a metered mode, a provider filter and layer attribution — SpinIP" />
-<meta property="og:description" content="Three features, three real networks that needed them. The reasoning is on record before the code, so you can check the implementation against it — and see what we deliberately left out." />
+<meta property="og:description" content="Three features, three real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out." />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
 <meta property="og:image:alt" content="SpinIP" />
 
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Why we built a metered mode, a provider filter and layer attribution — SpinIP" />
-<meta name="twitter:description" content="Three features, three real networks that needed them. The reasoning is on record before the code, so you can check the implementation against it — and see what we deliberately left out." />
+<meta name="twitter:description" content="Three features, three real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out." />
 
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
@@ -44,7 +44,7 @@
       "@type": "BlogPosting",
       "@id": "https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/#post",
       "headline": "Why we built a metered mode, a provider filter and layer attribution",
-      "description": "Three features, three real networks that needed them. The reasoning is on record before the code, so you can check the implementation against it — and see what we deliberately left out.",
+      "description": "Three features, three real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out.",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
       "inLanguage": "en",
@@ -138,15 +138,15 @@
     <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
     <a class="item lvl1 current" href="/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>Blog</a>
     <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Field guides</span></button>
-    <a class="item lvl2" href="/blog/2026-12-20-your-path-not-the-average/">Your CDN is fast for everyone but you — pin the edge that's fast for your machine</a>
-    <a class="item lvl2" href="/blog/2026-12-20-traffic-follows-billing/">Your packets cross an ocean for no reason — pick the range that stays local</a>
-    <a class="item lvl2" href="/blog/2026-12-20-metered-links-few-mb/">On a metered link, rank every edge for the price of a few photos</a>
-    <a class="item lvl2" href="/blog/2026-12-20-attribute-by-layer/">Know in ten seconds whether the slow part is you or them</a>
-    <a class="item lvl2" href="/blog/2026-12-20-faster-game-downloads/">Game updates at the speed your line can actually do</a>
-    <a class="item lvl2" href="/blog/2026-12-20-faster-model-downloads/">Pull models at full speed — the bytes are already near you</a>
+    <a class="item lvl2" href="/blog/2026-12-20-your-path-not-the-average/">Slow downloads? Pin the fastest CDN edge to this machine — 6.8× bandwidth, 1.7× faster handshakes (measured)</a>
+    <a class="item lvl2" href="/blog/2026-12-20-traffic-follows-billing/">Your traffic crosses an ocean for no reason — switch ranges, 244 ms → 12 ms</a>
+    <a class="item lvl2" href="/blog/2026-12-20-metered-links-few-mb/">On a metered link, rank every edge for 3.5 MB — whatever your link speed</a>
+    <a class="item lvl2" href="/blog/2026-12-20-attribute-by-layer/">Slow: you or them? One command, ten seconds — 1800 ms default vs 15 ms siblings</a>
+    <a class="item lvl2" href="/blog/2026-12-20-faster-game-downloads/">Game updates at full bandwidth — these download hosts, one command each</a>
+    <a class="item lvl2" href="/blog/2026-12-20-faster-model-downloads/">Model downloads at full bandwidth — Hugging Face's download hosts, one command each</a>
     <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Design &amp; ship notes</span></button>
     <a class="item lvl2 current" href="/blog/2026-12-20-designing-for-one-machine/">Why we built a metered mode, a provider filter and layer attribution</a>
-    <a class="item lvl2" href="/blog/2026-12-20-what-the-meters-said/">What the meters said when we shipped it</a>
+    <a class="item lvl2" href="/blog/2026-12-20-what-the-meters-said/">What the meters said when we shipped — we promised 2 MB, measured 3.5 MB</a>
     <a class="item lvl2" href="/blog/2026-12-20-pin-what-you-measured/">What a pin can and cannot break — and the rule that keeps it safe</a>
     <a class="item lvl2" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar — why only these eight</a>
     <div class="sep"></div>
@@ -209,8 +209,8 @@ When you are pinning and throughput is the point. Daily drift checks on a metere
 
   <nav class="postnav" aria-label="Keep reading">
   <a class="back" href="/blog/">← Back to the blog</a>
-  <a href="/blog/2026-12-20-faster-model-downloads/"><span class="k">Previous</span>Pull models at full speed — the bytes are already near you</a>
-  <a href="/blog/2026-12-20-what-the-meters-said/"><span class="k">Next</span>What the meters said when we shipped it</a>
+  <a href="/blog/2026-12-20-faster-model-downloads/"><span class="k">Previous</span>Model downloads at full bandwidth — Hugging Face's download hosts, one command each</a>
+  <a href="/blog/2026-12-20-what-the-meters-said/"><span class="k">Next</span>What the meters said when we shipped — we promised 2 MB, measured 3.5 MB</a>
   </nav>
 </article>
 </main>

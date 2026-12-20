@@ -1,9 +1,15 @@
 ---
 title: "Eight CDNs, one admission bar — why only these eight"
-desc: "SpinIP writes winners into /etc/hosts, so the candidate list has to come from the provider itself. Four hard checks decide who gets in — and the ledger says, for every provider that did not, exactly why."
+desc: "SpinIP writes winners into /etc/hosts, so the candidate list has to come from the provider itself. Four hard checks decide who gets in — and the ledger says, for everyone who did not, exactly why."
 date: 2026-12-20
 group: notes
 order: 10
+persona: |
+  初级：想知道这工具扫的地址可不可信
+  高级：要评估供应链与数据来源
+goal: "让读者相信我们扫的地址清单是可信的"
+audience_now: "谨慎的运维"
+value: "候选清单只来自厂商自己的源，四道检查可复核"
 ---
 
 If a tool redirects your traffic, the list of addresses it scans is the whole trust story. SpinIP takes that list from one place only: the provider's own published feed — third-party aggregators drift, corrections lag for weeks, nobody is accountable.
