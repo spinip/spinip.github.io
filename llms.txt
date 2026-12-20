@@ -11,7 +11,7 @@ Intended for lawful network connectivity testing, operations monitoring, and eva
 
 - [Landing page](https://spinip.github.io/): this site (English)
 - [Chinese landing page](https://spinip.github.io/zh/): 中文版
-- [Blog](https://spinip.github.io/blog/): field notes from benchmarking CDN edges — feed admission bar, probe-host hunts, honest failure ledger
+- [Blog](https://spinip.github.io/blog/): field notes from benchmarking CDN edges — feed admission bar, probe-host hunts, honest failure ledger; why schedulers go blind to one machine and the --lite / --prefer / failure-attribution design: https://spinip.github.io/blog/2026-12-20-where-schedulers-go-blind/
 - [Chinese blog](https://spinip.github.io/zh/blog/): 博客中文版
 - [Source code](https://github.com/spinip/spinip): Zig CLI, MIT licensed
 - [Releases](https://github.com/spinip/spinip/releases): static binaries for macOS / Linux / Windows on amd64 / arm64

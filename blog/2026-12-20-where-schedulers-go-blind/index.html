@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Where schedulers go blind — SpinIP Blog</title>
+<meta name="description" content="Four networks where multi-CDN steering picks the wrong edge for one machine — blind spots and lag, settlement detours, metered links, single-PoP failures — and the design of the SpinIP batch built for them: --lite, --prefer, failure attribution." />
+<link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-where-schedulers-go-blind/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://spinip.github.io/blog/2026-12-20-where-schedulers-go-blind/" />
+<meta property="og:title" content="Where schedulers go blind — SpinIP Blog" />
+<meta property="og:description" content="Four networks where multi-CDN steering picks the wrong edge for one machine — and the design of the batch SpinIP is building for them." />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+<meta property="article:published_time" content="2026-12-20T00:00:00+00:00" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Where schedulers go blind — SpinIP Blog" />
+<meta name="twitter:description" content="Four networks where multi-CDN steering picks the wrong edge for one machine — and the design of the batch SpinIP is building for them." />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-20-where-schedulers-go-blind/" />
+<link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/blog/2026-12-20-where-schedulers-go-blind/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-20-where-schedulers-go-blind/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/blog/2026-12-20-where-schedulers-go-blind/#post",
+      "headline": "Where schedulers go blind",
+      "description": "Four networks where multi-CDN steering picks the wrong edge for one machine, and the design of the SpinIP batch built for them: --lite, --prefer, failure attribution.",
+      "datePublished": "2026-12-20",
+      "inLanguage": "en",
+      "url": "https://spinip.github.io/blog/2026-12-20-where-schedulers-go-blind/",
+      "publisher": { "@id": "https://spinip.github.io/#app" },
+      "mainEntityOfPage": { "@id": "https://spinip.github.io/blog/2026-12-20-where-schedulers-go-blind/#post" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SpinIP", "item": "https://spinip.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://spinip.github.io/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Where schedulers go blind" }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --ink: #101828;
+    --muted: #475467;
+    --line: #e4e7ec;
+    --accent: #16a34a;
+    --accent-dark: #15803d;
+    --code-bg: #0b1220;
+    --code-ink: #d1fae5;
+    --maxw: 760px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.75 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+  }
+  a { color: var(--accent-dark); }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .top {
+    background: #0b1220;
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .top a { color: #94a3b8; font-size: 14px; text-decoration: none; }
+  .top a:hover { color: #fff; }
+  .top .brand { color: #fff; font-weight: 600; font-size: 15px; }
+  .top .switch {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    padding: 4px 12px;
+  }
+  .top .switch:hover { border-color: rgba(255, 255, 255, 0.4); }
+  main { max-width: var(--maxw); margin: 0 auto; padding: 48px 24px 24px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+  h1 { font-size: 32px; line-height: 1.25; letter-spacing: -0.4px; margin: 0 0 12px; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 8px; }
+  article h2 { font-size: 23px; margin: 40px 0 14px; letter-spacing: -0.3px; }
+  article h3 { font-size: 18px; margin: 30px 0 10px; }
+  article p { margin: 0 0 16px; }
+  article li { margin: 0 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 20px; }
+  th, td { text-align: left; padding: 10px 12px; vertical-align: top; }
+  tbody tr:nth-child(odd) { background: #f8fafc; }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    border-radius: 10px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  pre .c { color: #64748b; }
+  .faq dt { font-weight: 600; margin-top: 18px; }
+  .faq dd { margin: 6px 0 0 0; color: var(--muted); }
+  .note { color: var(--muted); font-size: 15px; }
+  .more { margin: 40px 0 0; }
+  .more a {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+  .more a:hover { background: var(--accent-dark); }
+  footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+    padding: 28px 24px 40px;
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="brand" href="https://spinip.github.io/">SpinIP</a>
+  <a class="switch" href="/zh/blog/2026-12-20-where-schedulers-go-blind/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</div>
+
+<main>
+<article>
+  <h1>Where schedulers go blind</h1>
+  <p class="lede">Four networks where multi-CDN steering picks the wrong edge for one machine — and the design, on the record, of the batch SpinIP is building for them.</p>
+  <p class="meta">2026-12-20 · 9 min read · design notes before the code</p>
+
+  <p>Every CDN scheduler — GSLB, smart DNS, traffic steering, whatever the vendor calls it — optimizes an <em>average</em>. Health probes sit on backbone nodes; decisions roll up thousands of users; demotion waits out DNS TTLs. But a single machine does not experience the average. It experiences one path: one ISP, one last mile, one BGP table. When that path is the worst case, the scheduler is looking somewhere else entirely.</p>
+  <p>This post records four such networks — real, common, and each invisible to the machinery that is supposed to handle them — and the design of the SpinIP batch they motivated: a metered mode, a provider preference, and failure attribution. The code lands next; the reasoning is committed first.</p>
+
+  <h2>1. The blind spot, and the lag</h2>
+  <p>Global health probes live in well-connected exchange points. If one small broadband ISP — or one cheap VPS — has a degraded path to one CDN in one city, no backbone probe will ever see it. From the scheduler's chair, that CDN is 100% healthy in that region. The machines behind that ISP disagree, loudly.</p>
+  <p>Even a real regional failure takes time to matter: telemetry must accumulate, the demotion algorithm must fire, and old DNS answers must expire — routinely several minutes, sometimes more. A CI runner that pulls containers on every commit does not have several minutes. It has a timeout.</p>
+  <p>And health is not the only weight. Multi-CDN platforms steer by commercial terms too: sponsored quotas, contractual tiers. When one provider's cheap quota is running out, traffic gets steered to the provider with quota left — regardless of which one is actually faster from your seat.</p>
+  <p>We see all three in one measurement, on <code>cdn.jsdelivr.net</code>: resolving with EDNS-client-subnet hints from different regions returns <em>both</em> Cloudflare and Fastly answers — the domain is genuinely multi-CDN — while the local default resolver hands out exactly one family. If your path to that family flaps, an ordinary client retries the same address until its timeout. The alternative edges were one DoH query away the whole time.</p>
+
+  <h2>2. The settlement detour</h2>
+  <p>Internet traffic does not follow geography; it follows billing. The handful of Tier-1 networks exchange traffic with each other for free, and everyone else pays them for transit. In regions where local cross-border capacity is expensive, a small ISP's cheapest move is a dedicated haul to a far exchange — Miami for parts of South America, Frankfurt or Singapore for parts of Asia and the Middle East — where everything international is handed to a cheap Tier-1 at once.</p>
+  <p>The result from your desk: the CDN has a datacenter in your city, your packets still cross an ocean, and no amount of DNS cleverness changes that — DNS picks <em>which edge</em>, not <em>which route</em>.</p>
+  <p>CDNs play the same game in reverse. Anycast means BGP decides which datacenter your packets reach, and BGP announcements are a knob a CDN can turn — stretching paths for some ranges, keeping others local. Which is the opening: <strong>different IP ranges of the same provider can be steered differently</strong>. The range your resolver hands out may be hauled abroad while an unadvertised sibling range is peered at your local IX. Scanning the provider's whole published space and racing real handshakes finds the locally-peered ranges by construction.</p>
+  <p>Honesty about limits: this works where the provider spreads service across many anycast ranges — Cloudflare being the canonical case. A provider that concentrates on a few ranges offers few alternate routes; if those are locked behind a physical haul, changing IP within the range buys little. The measurement says so instead of pretending.</p>
+
+  <h2>3. The metered link</h2>
+  <p>Starlink and phone hotspots share a constraint SpinIP's defaults quietly violate: bytes cost money. The L1 TCP probe is bytes-free; the L2 TLS handshake costs a few KB per candidate; but L3 — the two-second full-speed download that measures throughput — is the budget. Fifteen finalists, several of them genuinely fast, and one scan can move on the order of a hundred MB or more. On a per-GB plan that is not a rounding error.</p>
+  <p>But look at what the metered user actually needs. Satellite ground-station drift does not shrink <em>bandwidth</em> — it adds <em>distance</em>: the 40 ms handshake that becomes 250 ms when your traffic lands on another continent's ground station. TLS handshake latency and time-to-first-byte separate 40 ms from 250 ms with total clarity. The two-second download is only there to rank throughput, which the drift case does not need.</p>
+  <p>So the design is a measurement mode, not an amputation:</p>
+  <ul>
+    <li><strong><code>--lite</code> caps L3 at the first 64 KB</strong>, requested with a real <code>Range</code> header and cut off the moment the cap arrives. Worst case per candidate: 64 KB. A whole scan drops to well under 2 MB.</li>
+    <li><strong>The baseline is capped identically.</strong> Comparing a 64 KB burst against a two-second window is not a comparison; both sides of every verdict get the same treatment.</li>
+    <li><strong>Lite measurements live in their own cache namespace.</strong> A 64 KB burst rate and a two-second sustained rate are different measurements of the same edge; letting them overwrite each other would make rankings jitter for no physical reason.</li>
+    <li><strong>Throughput stays, labeled by its window.</strong> 64 KB over its elapsed time is still a real number — a burst rate. It is noisier than a sustained window and the docs say so; ranking remains primarily by handshake and TTFB, which is exactly what the drift case calls for.</li>
+  </ul>
+
+  <h2>4. The single-PoP failure</h2>
+  <p>The nastiest production incidents look like hauntings: the third-party status page is green, global monitors are green, and exactly one rack, one office, or one CI pool times out on exactly one dependency. Cause: one point of presence degraded — fiber cut, congestion, hardware — while the CDN's own removal of that PoP from DNS waits out its detection and TTL lag, minutes at best.</p>
+  <p>What the on-call engineer needs is not speed; it is <em>triage in seconds</em>. Which layer failed? Is it our egress or their edge? And if it is their edge, can traffic be moved <em>now</em>, before the vendor's DNS catches up?</p>
+  <p>SpinIP's shape already fits — read-only <code>check</code>, reversible <code>apply</code>, marker-block writes, <code>clean</code> to retreat — but its output answered "who is fastest", not "who died and how". The batch adds the missing half:</p>
+  <ul>
+    <li><strong>HTTP status on every measured row.</strong> The status line is already transitively parsed for headers; it will simply stop being thrown away.</li>
+    <li><strong>Dead candidates attributed by layer</strong>, for domain tests where the candidate pool is small and every member matters: failed L1 = <code>tcp dead</code>; survived L1 but failed TLS = <code>tls refused</code>, with cert-does-not-cover-SNI called out from the rest; handshake fine but no useful answer = <code>http failed</code>. "Node timed out" and "edge refused this SNI" stop being the same silent absence.</li>
+  </ul>
+  <p>That turns the jsDelivr-style question — "is it us or them?" — into one command whose answer is a table: the DNS default at 1800 ms or dead, sibling candidates on the same provider at 15 ms, each with its layer and status attached.</p>
+
+  <h2>The design decisions, on the record</h2>
+  <ol>
+    <li><strong><code>--lite</code> is a mode of measurement, not a flag on behavior.</strong> Same funnel, same ranking keys, same verbs; only the download window changes. This keeps one code path honest about what it measured, instead of two products that disagree.</li>
+    <li><strong><code>--prefer &lt;provider&gt;</strong> filters candidates <em>before</em> the funnel, not results after it.</strong> Preference decides who enters the race; measurement still decides who wins it. If the preferred provider has no candidates in today's DNS answers, SpinIP falls back to ranking everyone and says so in the note — the resolver only gave what it gave. And the "who serves this domain" answer (<code>via</code>/<code>on</code>) is still computed over the full pool: facts about the domain must not bend to your preference. <code>--prefer</code> applies to domain tests; with named presets it is rejected at parse time (a preset already <em>is</em> a provider).</li>
+    <li><strong>Attribution reports layers, never guesses.</strong> Each failure is labeled with the layer that observed it and the reason that layer can defend — TCP unreachable, TLS refused, certificate mismatch, HTTP failed. Nothing downstream is invented from upstream silence.</li>
+    <li><strong>What is deliberately not in this batch</strong>, each staged with its reason: BGP-prefix-uniform sampling (research, measurable but not rushed); OS metered-connection auto-detection (needs per-OS plumbing; a flag is honest enough for now); rescans triggered by egress-IP change (service-mode work); curated download-domain presets (every domain must be individually verified for CDN ownership and switchability first — an unverified preset would be a lie with our name on it).</li>
+  </ol>
+
+  <section class="faq">
+  <h2>FAQ</h2>
+  <dl>
+    <dt>Does <code>--lite</code> change who wins?</dt>
+    <dd>It can, slightly, in throughput ordering — a 64 KB burst rate is noisier than a two-second window. Handshake and TTFB ordering is unaffected, and drift-class problems (the reason the mode exists) are decided by exactly those columns. Lite and full measurements never share a cache entry, so a mode switch never silently rewrites history.</dd>
+    <dt>Can <code>--prefer</code> pin me to a worse provider?</dt>
+    <dd>It can restrict the race to a provider that loses — that is what a preference means. It cannot hide that fact: the dns-default baseline is still measured, the verdict line still compares, and if the preferred provider has zero candidates the run falls back to the full pool and says why.</dd>
+    <dt>Why report failure layers instead of retrying harder?</dt>
+    <dd>Because the failure is information. A TCP-dead candidate and an SNI-refused edge imply opposite next actions — one is a routing problem, the other is a configuration boundary. Retrying blurs them; attribution hands the decision to the person who can make it.</dd>
+    <dt>When is the full two-second window worth the bytes?</dt>
+    <dd>When you are pinning and throughput is the point — an unmetered link preparing an <code>apply</code>, or a one-off deep measurement. Daily drift checks on a metered link are exactly what <code>--lite</code> is for.</dd>
+  </dl>
+  </section>
+
+  <div class="more">
+    <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
+  </div>
+</article>
+</main>
+
+<footer>
+  <p><a href="https://spinip.github.io/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="/zh/blog/2026-12-20-where-schedulers-go-blind/" hreflang="zh" lang="zh">中文</a></p>
+</footer>
+
+</body>
+</html>
