@@ -136,6 +136,15 @@
 <aside class="sidebar" id="sidebar" aria-label="Sidebar">
   <nav class="side-nav" aria-label="Sidebar">
     <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
+    <a class="item anchor lvl2" href="/#what-you-get">What you get</a>
+    <a class="item anchor lvl2" href="/#how-it-measures">How it measures</a>
+    <a class="item anchor lvl2" href="/#the-ci-pre-step">The CI pre-step</a>
+    <a class="item anchor lvl2" href="/#faq">FAQ</a>
+    <a class="item anchor lvl2" href="/#does-it-need-root">Does it need root?</a>
+    <a class="item anchor lvl2" href="/#is-anything-left-running">Is anything left running?</a>
+    <a class="item anchor lvl2" href="/#which-providers-can-it-benchmark">Which providers can it benchmark?</a>
+    <a class="item anchor lvl2" href="/#what-does-a-pin-change">What does a pin change?</a>
+    <a class="item anchor lvl2" href="/#where-do-i-read-the-field-guides">Where do I read the field guides?</a>
     <a class="item lvl1 current" href="/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>Blog</a>
     <p class="grouplabel">Field guides</p>
     <a class="item lvl2 current" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a>
@@ -277,6 +286,20 @@
   if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
   syncToggle();
 
+  // remember where the clicked entry sits, so the next page can put it back
+  if (sideNav) {
+    sideNav.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a.item') : null;
+      if (!a || a.classList.contains('anchor')) return;
+      try {
+        sessionStorage.setItem('spinip-nav-click', JSON.stringify({
+          href: a.getAttribute('href'),
+          y: a.getBoundingClientRect().top,
+        }));
+      } catch (e) {}
+    });
+  }
+
   toggle.addEventListener('click', function () {
     if (isNarrow()) {
       var open = body.classList.toggle('nav-open');
@@ -379,9 +402,25 @@
   window.addEventListener('hashchange', focusHash);
   focusHash();
 
+  // The tree expands the current node, so entries can shift between pages.
+  // Put the entry the reader clicked back where their eye left it.
+  var sideNav = sidebar.querySelector('.side-nav');
+  try {
+    var raw = sessionStorage.getItem('spinip-nav-click');
+    if (raw && sideNav) {
+      var data = JSON.parse(raw);
+      var target = sideNav.querySelector('a.item[href="' + data.href + '"]');
+      if (target) {
+        var delta = target.getBoundingClientRect().top - data.y;
+        if (Math.abs(delta) > 1) sideNav.scrollTop += delta;
+      }
+      sessionStorage.removeItem('spinip-nav-click');
+    }
+  } catch (e) {}
+
   // open the tree around the current item: the reader's eye stays put
   var currentItem = sidebar.querySelector('a.item.current');
-  if (currentItem && currentItem.scrollIntoView) {
+  if (currentItem && currentItem.scrollIntoView && !(sideNav && sideNav.scrollTop)) {
     try { currentItem.scrollIntoView({ block: 'nearest' }); } catch (e) {}
   }
 

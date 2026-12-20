@@ -136,6 +136,15 @@
 <aside class="sidebar" id="sidebar" aria-label="侧栏目录">
   <nav class="side-nav" aria-label="侧栏目录">
     <a class="item lvl1" href="/zh/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>首页</a>
+    <a class="item anchor lvl2" href="/zh/#你拿到什么">你拿到什么</a>
+    <a class="item anchor lvl2" href="/zh/#怎么测">怎么测</a>
+    <a class="item anchor lvl2" href="/zh/#ci-前置步骤">CI 前置步骤</a>
+    <a class="item anchor lvl2" href="/zh/#faq">FAQ</a>
+    <a class="item anchor lvl2" href="/zh/#需要-root-吗">需要 root 吗？</a>
+    <a class="item anchor lvl2" href="/zh/#会有东西留在后台吗">会有东西留在后台吗？</a>
+    <a class="item anchor lvl2" href="/zh/#能测哪些厂商">能测哪些厂商？</a>
+    <a class="item anchor lvl2" href="/zh/#钉住改变了什么">钉住改变了什么？</a>
+    <a class="item anchor lvl2" href="/zh/#场景指南在哪读">场景指南在哪读？</a>
     <a class="item lvl1 current" href="/zh/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>博客</a>
     <p class="grouplabel">场景指南</p>
     <a class="item lvl2" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值</a>
@@ -282,6 +291,20 @@
   if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
   syncToggle();
 
+  // remember where the clicked entry sits, so the next page can put it back
+  if (sideNav) {
+    sideNav.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a.item') : null;
+      if (!a || a.classList.contains('anchor')) return;
+      try {
+        sessionStorage.setItem('spinip-nav-click', JSON.stringify({
+          href: a.getAttribute('href'),
+          y: a.getBoundingClientRect().top,
+        }));
+      } catch (e) {}
+    });
+  }
+
   toggle.addEventListener('click', function () {
     if (isNarrow()) {
       var open = body.classList.toggle('nav-open');
@@ -384,9 +407,25 @@
   window.addEventListener('hashchange', focusHash);
   focusHash();
 
+  // The tree expands the current node, so entries can shift between pages.
+  // Put the entry the reader clicked back where their eye left it.
+  var sideNav = sidebar.querySelector('.side-nav');
+  try {
+    var raw = sessionStorage.getItem('spinip-nav-click');
+    if (raw && sideNav) {
+      var data = JSON.parse(raw);
+      var target = sideNav.querySelector('a.item[href="' + data.href + '"]');
+      if (target) {
+        var delta = target.getBoundingClientRect().top - data.y;
+        if (Math.abs(delta) > 1) sideNav.scrollTop += delta;
+      }
+      sessionStorage.removeItem('spinip-nav-click');
+    }
+  } catch (e) {}
+
   // open the tree around the current item: the reader's eye stays put
   var currentItem = sidebar.querySelector('a.item.current');
-  if (currentItem && currentItem.scrollIntoView) {
+  if (currentItem && currentItem.scrollIntoView && !(sideNav && sideNav.scrollTop)) {
     try { currentItem.scrollIntoView({ block: 'nearest' }); } catch (e) {}
   }
 

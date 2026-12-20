@@ -129,6 +129,20 @@
   if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
   syncToggle();
 
+  // remember where the clicked entry sits, so the next page can put it back
+  if (sideNav) {
+    sideNav.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a.item') : null;
+      if (!a || a.classList.contains('anchor')) return;
+      try {
+        sessionStorage.setItem('spinip-nav-click', JSON.stringify({
+          href: a.getAttribute('href'),
+          y: a.getBoundingClientRect().top,
+        }));
+      } catch (e) {}
+    });
+  }
+
   toggle.addEventListener('click', function () {
     if (isNarrow()) {
       var open = body.classList.toggle('nav-open');
@@ -231,9 +245,25 @@
   window.addEventListener('hashchange', focusHash);
   focusHash();
 
+  // The tree expands the current node, so entries can shift between pages.
+  // Put the entry the reader clicked back where their eye left it.
+  var sideNav = sidebar.querySelector('.side-nav');
+  try {
+    var raw = sessionStorage.getItem('spinip-nav-click');
+    if (raw && sideNav) {
+      var data = JSON.parse(raw);
+      var target = sideNav.querySelector('a.item[href="' + data.href + '"]');
+      if (target) {
+        var delta = target.getBoundingClientRect().top - data.y;
+        if (Math.abs(delta) > 1) sideNav.scrollTop += delta;
+      }
+      sessionStorage.removeItem('spinip-nav-click');
+    }
+  } catch (e) {}
+
   // open the tree around the current item: the reader's eye stays put
   var currentItem = sidebar.querySelector('a.item.current');
-  if (currentItem && currentItem.scrollIntoView) {
+  if (currentItem && currentItem.scrollIntoView && !(sideNav && sideNav.scrollTop)) {
     try { currentItem.scrollIntoView({ block: 'nearest' }); } catch (e) {}
   }
 

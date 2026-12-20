@@ -161,9 +161,11 @@ function sidebarHtml(lang, currentStem, currentPath, landingOutline) {
   // the tree: pages -> groups -> articles -> (the current article's sections)
   const homeCur = currentPath === homeHref;
   out.push(`    <a class="item lvl1${homeCur ? ' current' : ''}" href="${homeHref}">${ICONS.home}${lang === 'zh' ? '首页' : 'Home'}</a>`);
-  if (homeCur && landingOutline) {
+  // the homepage's sections always hang under Home, so the tree above the
+  // articles never changes shape when you move between pages
+  if (landingOutline) {
     for (const h of landingOutline) {
-      out.push(`    <a class="item anchor lvl2" href="#${h.id}">${esc(h.text)}</a>`);
+      out.push(`    <a class="item anchor lvl2" href="${homeHref}#${h.id}">${esc(h.text)}</a>`);
     }
   }
 
@@ -476,6 +478,7 @@ function write(rel, content) {
 
 for (const lang of ['en', 'zh']) {
   const L = LANGS[lang];
+  loadPage(lang); // the landing outline is part of the sidebar tree on every page
   for (const p of posts[lang]) {
     write(`${L.dir}/blog/${p.stem}/index.html`, articlePage(lang, p));
   }
