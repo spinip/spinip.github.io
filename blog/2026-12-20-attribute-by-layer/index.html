@@ -135,7 +135,6 @@
 <div class="layout">
 <aside class="sidebar" id="sidebar" aria-label="Sidebar">
   <nav class="side-nav" aria-label="Sidebar">
-  <nav class="side-nav">
     <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
     <a class="item lvl1 current" href="/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>Blog</a>
     <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Field guides</span></button>
@@ -154,7 +153,6 @@
     <a class="item lvl1 ext" href="https://github.com/spinip/spinip">GitHub</a>
     <a class="item lvl1 ext" href="https://github.com/spinip/spinip/releases">Releases</a>
     <a class="item lvl1 ext" href="/install.sh">Install script</a>
-  </nav>
   </nav>
   <div class="ad">
     <div class="slot" id="adslot" data-ad-slot="carbon"></div>
@@ -446,6 +444,23 @@
   focusHash();
 
   var sideNav = sidebar.querySelector('.side-nav');
+
+  // keep the reader's place in the sidebar across pages (the tree shape is
+  // constant, so the same scrollTop puts every entry at the same y)
+  var SCROLL_KEY = 'spinip-nav-scroll';
+  if (sideNav) {
+    try {
+      var savedScroll = parseInt(sessionStorage.getItem(SCROLL_KEY) || '0', 10);
+      if (savedScroll > 0) sideNav.scrollTop = savedScroll;
+    } catch (e) {}
+    var scrollTimer = null;
+    sideNav.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        try { sessionStorage.setItem(SCROLL_KEY, String(sideNav.scrollTop)); } catch (e) {}
+      }, 120);
+    });
+  }
 
   // scroll spy: highlight the section you are reading
   var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));

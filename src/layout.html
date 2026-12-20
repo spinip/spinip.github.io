@@ -267,6 +267,23 @@
 
   var sideNav = sidebar.querySelector('.side-nav');
 
+  // keep the reader's place in the sidebar across pages (the tree shape is
+  // constant, so the same scrollTop puts every entry at the same y)
+  var SCROLL_KEY = 'spinip-nav-scroll';
+  if (sideNav) {
+    try {
+      var savedScroll = parseInt(sessionStorage.getItem(SCROLL_KEY) || '0', 10);
+      if (savedScroll > 0) sideNav.scrollTop = savedScroll;
+    } catch (e) {}
+    var scrollTimer = null;
+    sideNav.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        try { sessionStorage.setItem(SCROLL_KEY, String(sideNav.scrollTop)); } catch (e) {}
+      }, 120);
+    });
+  }
+
   // scroll spy: highlight the section you are reading
   var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
   if (anchors.length && 'IntersectionObserver' in window) {

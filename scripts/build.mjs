@@ -182,7 +182,7 @@ function sidebarHtml(lang, currentStem, currentPath) {
   for (const l of site.project[lang]) {
     n.push(`    <a class="item lvl1 ext" href="${l.href}">${esc(l.label)}</a>`);
   }
-  return `  <nav class="side-nav">\n${n.join('\n')}\n  </nav>`;
+  return n.join('\n'); // the layout already wraps this in <nav class="side-nav">
 }
 
 /** The right column: the outline of the current page. */
