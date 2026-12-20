@@ -147,10 +147,10 @@ function homeUrl(lang) {
   return `${SITE}${LANGS[lang].dir}/`;
 }
 
-function sidebarHtml(lang, currentStem, outline) {
+function sidebarHtml(lang, currentStem, outline, outlineLabel) {
   const out = [];
   if (outline && outline.length) {
-    out.push(`    <h3>${esc(lang === 'zh' ? '本页' : 'On this page')}</h3>`);
+    out.push(`    <h3>${esc(outlineLabel || (lang === 'zh' ? '本页' : 'On this page'))}</h3>`);
     for (const h of outline) {
       out.push(`    <a class="item anchor" href="#${h.id}">${esc(h.text)}</a>`);
     }
@@ -182,7 +182,7 @@ function fill(tpl, vars) {
   return tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : ''));
 }
 
-function page({ lang, stem, title, desc, body, jsonld, ogType, outline, canonical, altCanonical, currentHref, navw }) {
+function page({ lang, stem, title, desc, body, jsonld, ogType, outline, outlineLabel, canonical, altCanonical, currentHref, navw }) {
   const L = LANGS[lang];
   const altUrl = altCanonical || urlFor(L.alt, stem);
   const sw = site.switch[lang];
@@ -199,7 +199,8 @@ function page({ lang, stem, title, desc, body, jsonld, ogType, outline, canonica
     ogLocaleAlt: LANGS[L.alt].ogLocale,
     jsonld,
     body,
-    sidebar: sidebarHtml(lang, stem, outline),
+    sidebar: sidebarHtml(lang, stem, outline, outlineLabel),
+    product: site.product[lang],
     nav: navHtml(lang, currentHref),
     site: SITE,
     repo: site.repo,
@@ -242,6 +243,7 @@ ${items
       <div class="post">
         <h2><a href="${L.dir}/blog/${p.stem}/">${esc(p.title)}</a></h2>
         <p>${esc(p.desc)}</p>
+        <span class="chip">${esc(p.date)}</span>
       </div>
     </li>`,
   )
@@ -401,10 +403,7 @@ function landingPage(lang) {
   const L = LANGS[lang];
   const url = homeUrl(lang);
   const body = `<article class="prose landing">
-  <h1>${esc(p.title)}</h1>
 ${p.html}
-  <h2>${esc(lang === 'zh' ? '站内文章' : 'From the blog')}</h2>
-${postListHtml(lang, null)}
 </article>`;
   const ld = {
     '@context': 'https://schema.org',
@@ -430,6 +429,7 @@ ${postListHtml(lang, null)}
     jsonld: jsonLd(ld),
     ogType: 'website',
     outline: p.outline,
+    outlineLabel: lang === 'zh' ? '概览' : 'Overview',
     canonical: url,
     altCanonical: homeUrl(L.alt),
     currentHref: L.dir ? '/zh/' : '/',

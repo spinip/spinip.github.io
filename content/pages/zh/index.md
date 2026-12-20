@@ -3,27 +3,17 @@ title: "把最快的边缘 IP 钉进你的 /etc/hosts"
 desc: "SpinIP 从你自己的机器上测出哪个 CDN 边缘最快 —— TCP 连接、带域名自己 SNI 的 TLS 握手、一次 HTTP 下载 —— 再把赢家钉进 /etc/hosts。零驻留，单个静态二进制。"
 ---
 
-SpinIP 从**你自己的机器**上测出哪个 CDN 边缘最快——TCP 连接、带域名自己 SNI 的 TLS 握手、一次 HTTP 下载——再把赢家钉进 `/etc/hosts`，写在它自己的标记块之间。它跑一次就退出；唯一需要提权的是那一次写入。
-
-## 安装
-
-```bash
-curl -fsSL https://spinip.github.io/install.sh | sh
-```
-
-<div class="cards">
-  <div class="card">
-    <h3>macOS &amp; Linux</h3>
-    <p>装到 <code>~/.local/bin</code>（用 <code>SPINIP_INSTALL_DIR</code> 可改）。每个产物都带一份 <code>.sha256</code> 边车文件，安装器解包前先校验。</p>
+<div class="hero">
+  <h1>每个 CDN 都在为平均值优化。<br /><span class="accent">你的机器，走自己的那条路。</span></h1>
+  <p class="sub">SpinIP 从你坐着的位置实测每一个候选边缘——TCP 连接、带域名自己 SNI 的 TLS 握手、一次 HTTP 下载——把赢家钉进 <code>/etc/hosts</code>。跑一次就退出；唯一需要提权的是那一次写入。</p>
+  <div class="installbox">
+    <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
+    <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="已复制">复制</button>
   </div>
-  <div class="card">
-    <h3>Windows</h3>
-    <p>从 <a href="https://github.com/spinip/spinip/releases">Releases</a> 下载 <code>.zip</code>，加进你的 <code>PATH</code>。</p>
-  </div>
-  <div class="card">
-    <h3>从源码构建</h3>
-    <p>Zig 0.17.1，约 95% 标准库：</p>
-    <p><code>git clone https://github.com/spinip/spinip &amp;&amp; cd spinip &amp;&amp; zig build -Doptimize=ReleaseFast</code></p>
+  <div class="hero-points">
+    <div class="point"><span class="ic">●</span> 八个 CDN 预设，全部来自官方源；别的域名按名字测</div>
+    <div class="point"><span class="ic">●</span> 计量网络：常量级几 MB 排完全部候选</div>
+    <div class="point"><span class="ic">●</span> 没有应答的候选按层归因：tcp、tls、http</div>
   </div>
 </div>
 
@@ -77,6 +67,6 @@ spinip clean                  # 全部交还给 DNS
 
 DNS 替你挑的边缘，可能正好是你网络上的慢的那个。钉住是拿这份 DNS 保证换实测速度——而 `spinip clean` 随时把保证还回来。
 
-### 还能读到什么？
+### 场景指南在哪读？
 
-[场景指南](/zh/blog/)里有五篇场景指南：多 CDN 调度、结算绕路、计量网络、按层归因，以及游戏与模型下载提速。
+左边栏就是全部文章：五篇场景指南（多 CDN 调度、结算绕路、计量网络、按层归因、游戏与模型下载提速），以及背后的设计与结算笔记。

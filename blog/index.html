@@ -177,7 +177,15 @@
       <path d="M3 6h18M3 12h18M3 18h18" />
     </svg>
   </button>
-  <a class="brand" href="/">SpinIP</a>
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="#fb9b3d" />
+      <path d="M12 4.5 6.5 14h4l-1 5.5L17 10h-4.2z" fill="#17151d" />
+    </svg>
+    <span>SpinIP</span>
+    <span class="slash">/</span>
+    <span class="product">Edge Pinner</span>
+  </a>
   <nav aria-label="Main">
     <a href="/">Home</a>
     <a href="/blog/" aria-current="page">Blog</a>
@@ -228,30 +236,35 @@
       <div class="post">
         <h2><a href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a></h2>
         <p>A CDN scheduler optimizes the average over millions of users; your machine sits on one path. See the domain's full candidate pool from your own chair, measure it, and pin the winner.</p>
+        <span class="chip">2026-12-20</span>
       </div>
     </li>
     <li>
       <div class="post">
         <h2><a href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography</a></h2>
         <p>The CDN has a datacenter in your city and your packets still cross an ocean. Routes follow pricing; scanning the provider's whole published space finds the locally-peered sibling range.</p>
+        <span class="chip">2026-12-20</span>
       </div>
     </li>
     <li>
       <div class="post">
         <h2><a href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB</a></h2>
         <p>On Starlink and per-GB hotspots, a full edge ranking costs a constant few MB on the wire, whatever the link speed. Handshake and TTFB decide distance-class questions anyway.</p>
+        <span class="chip">2026-12-20</span>
       </div>
     </li>
     <li>
       <div class="post">
         <h2><a href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic</a></h2>
         <p>One rack, one dependency, the status page green: label each candidate that stopped tcp / tls / http and each layer points at a different next step — move now, or stop and read.</p>
+        <span class="chip">2026-12-20</span>
       </div>
     </li>
     <li>
       <div class="post">
         <h2><a href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads</a></h2>
         <p>Launchers and model hubs download from CDNs but never say which edge you got. Find the domain, race its edges with its own SNI, pin the winner, revert anytime.</p>
+        <span class="chip">2026-12-20</span>
       </div>
     </li>
   </ul>
@@ -261,24 +274,28 @@
       <div class="post">
         <h2><a href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine</a></h2>
         <p>Design notes, on the record before the code: a metered measurement mode, a provider preference that never bends facts, and failure attribution by layer.</p>
+        <span class="chip">2026-12-20</span>
       </div>
     </li>
     <li>
       <div class="post">
         <h2><a href="/blog/2026-12-20-what-the-meters-said/">What the meters said</a></h2>
         <p>Ship notes after the code: --lite against real interface counters, --prefer against real DNS answers, statuses made visible — settled against the design post line by line.</p>
+        <span class="chip">2026-12-20</span>
       </div>
     </li>
     <li>
       <div class="post">
         <h2><a href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured</a></h2>
         <p>Where the accessibility guarantee comes from, what a pin spends on it, and the construction rule that keeps the trade honest: the measured SNI is the pinned hostname.</p>
+        <span class="chip">2026-12-20</span>
       </div>
     </li>
     <li>
       <div class="post">
         <h2><a href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar</a></h2>
         <p>How SpinIP picks the providers it benchmarks: official feeds only, four hard checks, and a ledger of how each provider met them.</p>
+        <span class="chip">2026-12-20</span>
       </div>
     </li>
   </ul>
@@ -410,6 +427,17 @@
       body.classList.toggle('nav-off', e.newValue === '1');
       syncToggle();
     }
+  });
+
+  // copy buttons: the install one-liner
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy');
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var old = btn.textContent;
+    btn.textContent = btn.getAttribute('data-copied') || 'Copied';
+    setTimeout(function () { btn.textContent = old; }, 1600);
   });
 
   // anchor targets: focus them so keyboard and screen readers follow

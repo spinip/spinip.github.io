@@ -3,27 +3,17 @@ title: "Speed-pin the fastest edge IPs to your /etc/hosts"
 desc: "SpinIP measures which CDN edge is fastest from your own machine — TCP connect, a TLS handshake with the domain's own SNI, an HTTP download — and pins the winners into /etc/hosts. Zero daemon, one static binary."
 ---
 
-SpinIP measures which CDN edge is fastest **from your own machine** — TCP connect, a TLS handshake with the domain's own SNI, an HTTP download — and pins the winners into `/etc/hosts` between its own markers. It runs once and exits; the only privileged step is the write.
-
-## Install
-
-```bash
-curl -fsSL https://spinip.github.io/install.sh | sh
-```
-
-<div class="cards">
-  <div class="card">
-    <h3>macOS &amp; Linux</h3>
-    <p>Installs to <code>~/.local/bin</code> (override with <code>SPINIP_INSTALL_DIR</code>). Every asset ships with a <code>.sha256</code> sidecar and the installer verifies it before unpacking.</p>
+<div class="hero">
+  <h1>Every CDN optimizes the average.<br /><span class="accent">Your machine gets its own path.</span></h1>
+  <p class="sub">SpinIP measures every candidate edge from where you sit — TCP connect, a TLS handshake with the domain's own SNI, an HTTP download — and pins the winner into <code>/etc/hosts</code>. It runs once and exits; the only privileged step is the write.</p>
+  <div class="installbox">
+    <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
+    <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="Copied">Copy</button>
   </div>
-  <div class="card">
-    <h3>Windows</h3>
-    <p>Download the <code>.zip</code> from <a href="https://github.com/spinip/spinip/releases">Releases</a> and add it to your <code>PATH</code>.</p>
-  </div>
-  <div class="card">
-    <h3>From source</h3>
-    <p>Zig 0.17.1, about 95% standard library:</p>
-    <p><code>git clone https://github.com/spinip/spinip &amp;&amp; cd spinip &amp;&amp; zig build -Doptimize=ReleaseFast</code></p>
+  <div class="hero-points">
+    <div class="point"><span class="ic">●</span> Eight CDN presets from official feeds — any domain by name</div>
+    <div class="point"><span class="ic">●</span> Metered links: the whole ranking for a constant few MB</div>
+    <div class="point"><span class="ic">●</span> Candidates that stop are attributed by layer: tcp, tls, http</div>
   </div>
 </div>
 
@@ -77,6 +67,6 @@ Eight presets, all from official unauthenticated feeds: Cloudflare, Fastly, Clou
 
 The edge DNS picks for you can be the slow one from your network. A pin trades that DNS guarantee for measured speed — and `spinip clean` gives the guarantee back, any time.
 
-### Where can I read more?
+### Where do I read the field guides?
 
-The [field guides](/blog/) walk through five field guides: multi-CDN steering seen from one machine, settlement detours, metered links, failure attribution by layer, and faster launcher and model downloads.
+The left sidebar carries every article: five field guides (multi-CDN steering seen from one machine, settlement detours, metered links, failure attribution by layer, faster launcher and model downloads) plus the design and ship notes behind them.

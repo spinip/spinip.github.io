@@ -111,7 +111,15 @@
       <path d="M3 6h18M3 12h18M3 18h18" />
     </svg>
   </button>
-  <a class="brand" href="/">SpinIP</a>
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="#fb9b3d" />
+      <path d="M12 4.5 6.5 14h4l-1 5.5L17 10h-4.2z" fill="#17151d" />
+    </svg>
+    <span>SpinIP</span>
+    <span class="slash">/</span>
+    <span class="product">Edge Pinner</span>
+  </a>
   <nav aria-label="Main">
     <a href="/">Home</a>
     <a href="/blog/" aria-current="page">Blog</a>
@@ -346,6 +354,17 @@
       body.classList.toggle('nav-off', e.newValue === '1');
       syncToggle();
     }
+  });
+
+  // copy buttons: the install one-liner
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy');
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var old = btn.textContent;
+    btn.textContent = btn.getAttribute('data-copied') || 'Copied';
+    setTimeout(function () { btn.textContent = old; }, 1600);
   });
 
   // anchor targets: focus them so keyboard and screen readers follow

@@ -85,5 +85,9 @@
   "ad": {
     "enabled": false,
     "slot": "carbon"
+  },
+  "product": {
+    "en": "Edge Pinner",
+    "zh": "边缘钉子"
   }
 }
