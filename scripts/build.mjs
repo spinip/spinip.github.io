@@ -152,43 +152,53 @@ const ICONS = {
   list: '<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>',
 };
 
-function sidebarHtml(lang, currentStem, currentPath, landingOutline) {
-  const out = [];
+const CHEV = '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/**
+ * The sidebar has two independent regions:
+ *   - an outline panel (the current page's sections), fixed height, own scroll
+ *   - the nav tree (pages + collapsible groups), own scroll
+ * Their shapes never change between pages, so clicking a menu entry never
+ * moves the menu.
+ */
+function sidebarHtml(lang, currentStem, currentPath, outline) {
   const dir = LANGS[lang].dir;
   const homeHref = dir ? '/zh/' : '/';
   const blogHref = dir ? '/zh/blog/' : '/blog/';
 
-  // the tree: pages -> groups -> articles -> (the current article's sections)
+  // region 1: the outline of the current page
+  const o = [];
+  o.push(`  <div class="outline-panel">`);
+  o.push(`    <p class="panelhead">${esc(lang === 'zh' ? '本页' : 'On this page')}</p>`);
+  for (const h of outline || []) {
+    o.push(`    <a class="item anchor${h.level === 3 ? ' sub' : ''}" href="#${h.id}">${esc(h.text)}</a>`);
+  }
+  o.push(`  </div>`);
+
+  // region 2: the nav tree
+  const n = [];
   const homeCur = currentPath === homeHref;
-  out.push(`    <a class="item lvl1${homeCur ? ' current' : ''}" href="${homeHref}">${ICONS.home}${lang === 'zh' ? '首页' : 'Home'}</a>`);
-  // the homepage's sections always hang under Home, so the tree above the
-  // articles never changes shape when you move between pages
-  if (landingOutline) {
-    for (const h of landingOutline) {
-      out.push(`    <a class="item anchor lvl2" href="${homeHref}#${h.id}">${esc(h.text)}</a>`);
-    }
-  }
-
+  n.push(`    <a class="item lvl1${homeCur ? ' current' : ''}" href="${homeHref}">${ICONS.home}${lang === 'zh' ? '首页' : 'Home'}</a>`);
   const blogCur = currentPath === blogHref;
-  out.push(`    <a class="item lvl1${blogCur ? ' current' : ''}" href="${blogHref}">${ICONS.list}${lang === 'zh' ? '博客' : 'Blog'}</a>`);
+  n.push(`    <a class="item lvl1${blogCur ? ' current' : ''}" href="${blogHref}">${ICONS.list}${lang === 'zh' ? '博客' : 'Blog'}</a>`);
   for (const g of site.groups) {
-    out.push(`    <p class="grouplabel">${esc(g[lang])}</p>`);
-    for (const p of posts[lang].filter((x) => x.group === g.id)) {
+    const items = posts[lang].filter((x) => x.group === g.id);
+    const hasCurrent = items.some((p) => p.stem === currentStem);
+    n.push(`    <button class="item group" data-group="${g.id}" aria-expanded="true">${CHEV}<span>${esc(g[lang])}</span></button>`);
+    for (const p of items) {
       const cur = p.stem === currentStem;
-      out.push(`    <a class="item lvl2${cur ? ' current' : ''}" href="${dir}/blog/${p.stem}/">${esc(p.title)}</a>`);
-      if (cur) {
-        for (const h of p.outline) {
-          out.push(`    <a class="item anchor lvl3" href="#${h.id}">${esc(h.text)}</a>`);
-        }
-      }
+      n.push(`    <a class="item lvl2${cur ? ' current' : ''}" href="${dir}/blog/${p.stem}/">${esc(p.title)}</a>`);
     }
   }
-
-  out.push(`    <p class="grouplabel">${esc(lang === 'zh' ? '项目' : 'Project')}</p>`);
+  n.push(`    <div class="sep"></div>`);
+  n.push(`    <p class="grouplabel">${esc(lang === 'zh' ? '项目' : 'Project')}</p>`);
   for (const l of site.project[lang]) {
-    out.push(`    <a class="item lvl1 ext" href="${l.href}">${esc(l.label)}</a>`);
+    n.push(`    <a class="item lvl1 ext" href="${l.href}">${esc(l.label)}</a>`);
   }
-  return out.join('\n');
+  o.push(`  <nav class="side-nav">`);
+  o.push(...n);
+  o.push(`  </nav>`);
+  return o.join('\n');
 }
 
 function navHtml(lang, currentHref) {
@@ -204,7 +214,7 @@ function fill(tpl, vars) {
   return tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : ''));
 }
 
-function page({ lang, stem, title, desc, body, jsonld, ogType, canonical, altCanonical, currentHref, currentPath, navw, landingOutline }) {
+function page({ lang, stem, title, desc, body, jsonld, ogType, canonical, altCanonical, currentHref, currentPath, navw, sidebarOutline }) {
   const L = LANGS[lang];
   const altUrl = altCanonical || urlFor(L.alt, stem);
   const sw = site.switch[lang];
@@ -221,7 +231,7 @@ function page({ lang, stem, title, desc, body, jsonld, ogType, canonical, altCan
     ogLocaleAlt: LANGS[L.alt].ogLocale,
     jsonld,
     body,
-    sidebar: sidebarHtml(lang, stem, currentPath, landingOutline),
+    sidebar: sidebarHtml(lang, stem, currentPath, sidebarOutline),
     product: site.product[lang],
     nav: navHtml(lang, currentHref),
     site: SITE,
@@ -351,10 +361,9 @@ ${nav.join('\n')}
     body,
     jsonld: jsonLd(ld),
     ogType: 'article',
-    outline: p.outline,
     currentHref: L.dir ? '/zh/blog/' : '/blog/',
     currentPath: L.dir ? '/zh/blog/' : '/blog/',
-    landingOutline: landings[lang],
+    sidebarOutline: p.outline,
   });
 }
 
@@ -362,6 +371,7 @@ ${nav.join('\n')}
 
 function indexPage(lang) {
   const L = LANGS[lang];
+  const indexOutline = site.groups.map((g) => ({ id: 'group-' + g.id, text: g[lang], level: 2 }));
   const title = lang === 'zh' ? '博客' : 'Blog';
   const desc =
     lang === 'zh'
@@ -409,7 +419,7 @@ ${postListHtml(lang, null)}
     altCanonical: blogUrl(L.alt),
     currentHref: L.dir ? '/zh/blog/' : '/blog/',
     currentPath: L.dir ? '/zh/blog/' : '/blog/',
-    landingOutline: landings[lang],
+    sidebarOutline: indexOutline,
   });
 }
 
@@ -464,7 +474,7 @@ ${p.html}
     altCanonical: homeUrl(L.alt),
     currentHref: L.dir ? '/zh/' : '/',
     currentPath: L.dir ? '/zh/' : '/',
-    landingOutline: landings[lang],
+    sidebarOutline: p.outline,
   });
 }
 

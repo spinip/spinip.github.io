@@ -135,40 +135,37 @@
 <div class="layout">
 <aside class="sidebar" id="sidebar" aria-label="Sidebar">
   <nav class="side-nav" aria-label="Sidebar">
+  <div class="outline-panel">
+    <p class="panelhead">On this page</p>
+    <a class="item anchor" href="#what-drift-changes-precisely">What drift changes, precisely</a>
+    <a class="item anchor" href="#--lite-a-mode-of-measurement">--lite: a mode of measurement</a>
+    <a class="item anchor" href="#the-measurement">The measurement</a>
+    <a class="item anchor" href="#what-the-wire-said">What the wire said</a>
+    <a class="item anchor" href="#the-drift-workflow">The drift workflow</a>
+    <a class="item anchor" href="#can-i-pin-from-a-lite-ranking">Can I pin from a lite ranking?</a>
+    <a class="item anchor" href="#what-you-get">What you get</a>
+    <a class="item anchor" href="#keep-reading">Keep reading</a>
+  </div>
+  <nav class="side-nav">
     <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
-    <a class="item anchor lvl2" href="/#what-you-get">What you get</a>
-    <a class="item anchor lvl2" href="/#how-it-measures">How it measures</a>
-    <a class="item anchor lvl2" href="/#the-ci-pre-step">The CI pre-step</a>
-    <a class="item anchor lvl2" href="/#faq">FAQ</a>
-    <a class="item anchor lvl2" href="/#does-it-need-root">Does it need root?</a>
-    <a class="item anchor lvl2" href="/#is-anything-left-running">Is anything left running?</a>
-    <a class="item anchor lvl2" href="/#which-providers-can-it-benchmark">Which providers can it benchmark?</a>
-    <a class="item anchor lvl2" href="/#what-does-a-pin-change">What does a pin change?</a>
-    <a class="item anchor lvl2" href="/#where-do-i-read-the-field-guides">Where do I read the field guides?</a>
     <a class="item lvl1 current" href="/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>Blog</a>
-    <p class="grouplabel">Field guides</p>
+    <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Field guides</span></button>
     <a class="item lvl2" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a>
     <a class="item lvl2" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography</a>
     <a class="item lvl2 current" href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB</a>
-    <a class="item anchor lvl3" href="#what-drift-changes-precisely">What drift changes, precisely</a>
-    <a class="item anchor lvl3" href="#--lite-a-mode-of-measurement">--lite: a mode of measurement</a>
-    <a class="item anchor lvl3" href="#the-measurement">The measurement</a>
-    <a class="item anchor lvl3" href="#what-the-wire-said">What the wire said</a>
-    <a class="item anchor lvl3" href="#the-drift-workflow">The drift workflow</a>
-    <a class="item anchor lvl3" href="#can-i-pin-from-a-lite-ranking">Can I pin from a lite ranking?</a>
-    <a class="item anchor lvl3" href="#what-you-get">What you get</a>
-    <a class="item anchor lvl3" href="#keep-reading">Keep reading</a>
     <a class="item lvl2" href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic</a>
     <a class="item lvl2" href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads</a>
-    <p class="grouplabel">Design &amp; ship notes</p>
+    <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Design &amp; ship notes</span></button>
     <a class="item lvl2" href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine</a>
     <a class="item lvl2" href="/blog/2026-12-20-what-the-meters-said/">What the meters said</a>
     <a class="item lvl2" href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured</a>
     <a class="item lvl2" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar</a>
+    <div class="sep"></div>
     <p class="grouplabel">Project</p>
     <a class="item lvl1 ext" href="https://github.com/spinip/spinip">GitHub</a>
     <a class="item lvl1 ext" href="https://github.com/spinip/spinip/releases">Releases</a>
     <a class="item lvl1 ext" href="/install.sh">Install script</a>
+  </nav>
   </nav>
   <div class="ad">
     <div class="slot" id="adslot" data-ad-slot="carbon"></div>
@@ -291,19 +288,32 @@
   if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
   syncToggle();
 
-  // remember where the clicked entry sits, so the next page can put it back
-  if (sideNav) {
-    sideNav.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a.item') : null;
-      if (!a || a.classList.contains('anchor')) return;
-      try {
-        sessionStorage.setItem('spinip-nav-click', JSON.stringify({
-          href: a.getAttribute('href'),
-          y: a.getBoundingClientRect().top,
-        }));
-      } catch (e) {}
-    });
+  // collapsible groups in the sidebar (mod-style): a chevron row per category
+  var GROUP_KEY = 'spinip-groups';
+  var groupRows = [].slice.call(sidebar.querySelectorAll('button.group'));
+  function setGroup(btn, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    var el = btn.nextElementSibling;
+    while (el && !el.classList.contains('group') && !el.classList.contains('sep') && !el.classList.contains('grouplabel')) {
+      el.hidden = !open;
+      el = el.nextElementSibling;
+    }
   }
+  var groupState = {};
+  try { groupState = JSON.parse(localStorage.getItem(GROUP_KEY) || '{}') || {}; } catch (e) {}
+  groupRows.forEach(function (btn) {
+    var id = btn.getAttribute('data-group');
+    var open = groupState[id] !== false;
+    // the group that holds the current article stays open
+    if (btn.nextElementSibling && btn.nextElementSibling.classList.contains('current')) open = true;
+    setGroup(btn, open);
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('aria-expanded') !== 'true';
+      setGroup(btn, next);
+      groupState[id] = next;
+      try { localStorage.setItem(GROUP_KEY, JSON.stringify(groupState)); } catch (e) {}
+    });
+  });
 
   toggle.addEventListener('click', function () {
     if (isNarrow()) {
@@ -407,27 +417,7 @@
   window.addEventListener('hashchange', focusHash);
   focusHash();
 
-  // The tree expands the current node, so entries can shift between pages.
-  // Put the entry the reader clicked back where their eye left it.
   var sideNav = sidebar.querySelector('.side-nav');
-  try {
-    var raw = sessionStorage.getItem('spinip-nav-click');
-    if (raw && sideNav) {
-      var data = JSON.parse(raw);
-      var target = sideNav.querySelector('a.item[href="' + data.href + '"]');
-      if (target) {
-        var delta = target.getBoundingClientRect().top - data.y;
-        if (Math.abs(delta) > 1) sideNav.scrollTop += delta;
-      }
-      sessionStorage.removeItem('spinip-nav-click');
-    }
-  } catch (e) {}
-
-  // open the tree around the current item: the reader's eye stays put
-  var currentItem = sidebar.querySelector('a.item.current');
-  if (currentItem && currentItem.scrollIntoView && !(sideNav && sideNav.scrollTop)) {
-    try { currentItem.scrollIntoView({ block: 'nearest' }); } catch (e) {}
-  }
 
   // scroll spy: highlight the section you are reading
   var anchors = [].slice.call(sidebar.querySelectorAll('a.anchor'));

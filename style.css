@@ -142,7 +142,7 @@ body.resizing { cursor: col-resize; user-select: none; }
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 14px 12px 20px;
+  padding: 10px 12px 20px;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -175,18 +175,58 @@ body.resizing { cursor: col-resize; user-select: none; }
 .side-nav a.item.anchor.current { color: var(--accent-ink); background: var(--surface-2); font-weight: 600; }
 .side-nav .ext { color: var(--muted); }
 
-/* the tree: pages -> groups -> articles -> the current article's sections */
+/* the sidebar is two regions with fixed shapes: the outline panel on top,
+   the nav tree below. Neither changes size between pages, so the menu never
+   shifts when you click through it. */
+.outline-panel {
+  flex: 0 0 auto;
+  height: 172px;
+  overflow-y: auto;
+  /* fade the cut-off line so it reads as "more below", not as broken */
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 20px), transparent 100%);
+  padding: 12px 12px 10px;
+  border-bottom: 1px solid rgba(23, 21, 29, 0.07);
+  -webkit-overflow-scrolling: touch;
+}
+.outline-panel .panelhead {
+  font-size: 12px;
+  color: var(--faint);
+  font-weight: 600;
+  margin: 0 10px 6px;
+}
+.outline-panel a.item { font-size: 13px; padding: 4px 10px; color: var(--muted); }
+.outline-panel a.item.sub { padding-left: 22px; font-size: 12.5px; }
+.outline-panel a.item.current { color: var(--accent-ink); background: var(--surface-2); font-weight: 600; }
+
 .side-nav a.lvl1 { padding-left: 10px; }
-.side-nav a.lvl2 { padding-left: 24px; font-size: 13.5px; }
-.side-nav a.lvl3 { padding-left: 36px; }
+.side-nav a.lvl2 { padding-left: 26px; font-size: 13.5px; border-left: 1px solid rgba(23, 21, 29, 0.08); margin-left: 17px; }
 .side-nav .grouplabel {
   font-size: 12px;
   color: var(--faint);
   font-weight: 600;
-  margin: 14px 10px 4px 24px;
+  margin: 14px 10px 4px 10px;
 }
-.side-nav a.lvl2, .side-nav a.lvl3 { border-left: 1px solid rgba(23, 21, 29, 0.08); margin-left: 15px; }
-.side-nav a.lvl3 { font-size: 13px; }
+.side-nav .sep { height: 1px; background: rgba(23, 21, 29, 0.08); margin: 16px 10px 6px; }
+
+.side-nav button.group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 8px 10px;
+  margin: 16px 0 2px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--faint);
+  cursor: pointer;
+  text-align: left;
+}
+.side-nav button.group:hover { color: var(--ink); }
+.side-nav button.group .chev { width: 13px; height: 13px; flex: none; transition: transform .15s ease; }
+.side-nav button.group[aria-expanded="true"] .chev { transform: rotate(90deg); }
 .side-nav .badge {
   margin-left: auto;
   font-size: 11px;
