@@ -4,7 +4,6 @@ desc: "Launchers and model hubs download from CDNs but never say which edge you 
 date: 2026-12-20
 group: guides
 order: 5
-sub: "launchers, CDNs, and the edge you were handed"
 ---
 
 Game launchers and model hubs put their bytes behind multi-homed endpoints: Steam, Epic, Riot and Hugging Face all fetch from CDNs. The launcher picks a server, shows you a speed, and offers no opinion about whether the edge it gave you is a good one for your line. Usually it is fine. On the evenings it is not, more patience is not the fix either — the bytes are typically waiting at another edge of the same domain, and finding that out takes minutes.

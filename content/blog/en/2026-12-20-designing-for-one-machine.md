@@ -4,7 +4,6 @@ desc: "Design notes, on the record before the code: a metered measurement mode, 
 date: 2026-12-20
 group: notes
 order: 6
-sub: "design notes, on the record before the code"
 ---
 
 Every CDN scheduler — GSLB, smart DNS, traffic steering, whatever the vendor calls it — optimizes an *average*. Health probes sit on backbone nodes; decisions roll up thousands of users; demotion waits out DNS TTLs. A single machine does not experience the average. It experiences one path: one ISP, one last mile, one BGP table.

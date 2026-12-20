@@ -4,7 +4,6 @@ desc: "On Starlink and per-GB hotspots, a full edge ranking costs a constant few
 date: 2026-12-20
 group: guides
 order: 3
-sub: "Starlink, hotspots, per-GB plans"
 ---
 
 On a metered link — Starlink in much of the world, a phone hotspot, a per-GB cellular plan — the question *which edge is fastest* comes with a budget. SpinIP's default throughput stage is sized for unmetered links: it downloads flat-out for two seconds per finalist, and a genuinely fast finalist can move tens of MB in that window. A scan with several fast finalists can pass a hundred MB. That is the right default for its usual audience, and an expensive one for yours.

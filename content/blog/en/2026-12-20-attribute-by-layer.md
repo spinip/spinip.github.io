@@ -4,7 +4,6 @@ desc: "One rack, one dependency, the status page green: label each candidate tha
 date: 2026-12-20
 group: guides
 order: 4
-sub: "one dependency, one rack, one answer"
 ---
 
 The situation every on-call knows: the third-party status page is green, the global monitors are green, and exactly one rack — or one office, or one CI pool — is waiting on exactly one dependency. One point of presence is having a rough hour. The CDN's own DNS will rotate that PoP out after its detection accumulates and the TTLs expire: minutes, at best. That choreography is right for the global average, and it runs on a different clock than you.

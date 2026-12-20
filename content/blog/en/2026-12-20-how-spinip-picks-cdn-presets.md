@@ -4,7 +4,6 @@ desc: "How SpinIP picks the providers it benchmarks: official feeds only, four h
 date: 2026-12-20
 group: notes
 order: 9
-sub: "how the provider list was chosen"
 ---
 
 ## Why only official feeds

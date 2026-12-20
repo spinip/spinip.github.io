@@ -4,7 +4,6 @@ desc: "The CDN has a datacenter in your city and your packets still cross an oce
 date: 2026-12-20
 group: guides
 order: 2
-sub: "routing, settlement, and the sibling range next door"
 ---
 
 On a map, your packets should take the short way. On the internet, routes follow pricing. The handful of Tier-1 networks hand traffic to each other for free; everyone else pays for transit. In regions where local cross-border capacity is expensive, a smaller ISP's economical move is a dedicated haul to a far exchange — Miami for parts of South America, Frankfurt or Singapore for parts of Asia and the Middle East — where everything international meets a cheap Tier-1 at once.

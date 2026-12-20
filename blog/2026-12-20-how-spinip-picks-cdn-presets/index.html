@@ -101,16 +101,16 @@
 <aside class="sidebar" id="sidebar">
   <nav class="side-nav">
     <h3>Field guides</h3>
-    <a class="item" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average<span class="sub">multi-CDN steering, seen from one chair</span></a>
-    <a class="item" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography<span class="sub">routing, settlement, and the sibling range next door</span></a>
-    <a class="item" href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB<span class="sub">Starlink, hotspots, per-GB plans</span></a>
-    <a class="item" href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic<span class="sub">one dependency, one rack, one answer</span></a>
-    <a class="item" href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads<span class="sub">launchers, CDNs, and the edge you were handed</span></a>
+    <a class="item" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a>
+    <a class="item" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography</a>
+    <a class="item" href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB</a>
+    <a class="item" href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic</a>
+    <a class="item" href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads</a>
     <h3>Design &amp; ship notes</h3>
-    <a class="item" href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine<span class="sub">design notes, on the record before the code</span></a>
-    <a class="item" href="/blog/2026-12-20-what-the-meters-said/">What the meters said<span class="sub">ship notes, settled against the design</span></a>
-    <a class="item" href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured<span class="sub">what a pin does and does not change</span></a>
-    <a class="item current" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar<span class="sub">how the provider list was chosen</span></a>
+    <a class="item" href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine</a>
+    <a class="item" href="/blog/2026-12-20-what-the-meters-said/">What the meters said</a>
+    <a class="item" href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured</a>
+    <a class="item current" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar</a>
     <h3>Project</h3>
     <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
     <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
@@ -125,7 +125,7 @@
 <main>
 <article class="prose">
   <h1>Eight CDNs, one admission bar</h1>
-  <p class="meta">2026-12-20 · how the provider list was chosen</p>
+  <p class="meta">2026-12-20</p>
 <h2 id="why-only-official-feeds">Why only official feeds</h2>
 <p>SpinIP writes its winners into <code>/etc/hosts</code>. Whatever pool it scans, you are redirecting real traffic onto it — so the candidate list has to come from the provider itself, never from a third-party aggregator repo. Aggregators drift: ranges go stale, corrections lag for weeks, nobody is accountable. A provider's own published feed is the only source with a maintenance promise behind it.</p>
 <p>That shrinks the world fast. Most CDNs never publish their edge ranges at all. And of the ones that do, not every feed is usable.</p>

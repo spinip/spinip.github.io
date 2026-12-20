@@ -4,7 +4,6 @@ desc: "Where the accessibility guarantee comes from, what a pin spends on it, an
 date: 2026-12-20
 group: notes
 order: 8
-sub: "what a pin does and does not change"
 ---
 
 First, what SpinIP does: it benchmarks CDN edge IPs with real traffic — TCP, TLS with SNI, an HTTP download — and writes the winners into `/etc/hosts` between its own markers. This post is about the safety model around that write: where the guarantee comes from, what a pin spends on it, and the rules that keep the spend close to zero.

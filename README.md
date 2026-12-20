@@ -9,10 +9,12 @@ SpinIP landing page and blog — https://spinip.github.io
 ## The blog is written in Markdown
 
 ```
-content/blog/en/<date>-<slug>.md    #  English source
-content/blog/zh/<date>-<slug>.md    #  Chinese source, same slug -> hreflang pair
+content/blog/en/<date>-<slug>.md    #  English article source
+content/blog/zh/<date>-<slug>.md    #  Chinese article source, same slug -> hreflang pair
+content/pages/en/index.md           #  landing page source
+content/pages/zh/index.md
 src/layout.html                     #  the chrome every page wears (placeholders)
-src/style.css                       #  sidebar, top bar, prose
+src/style.css                       #  sidebar, top bar, prose, cards
 src/site.json                       #  nav, groups, repo URL, ad slot
 src/llms.txt                        #  hand-written, copied to the site root on build
 scripts/build.mjs                   #  the only producer of the pages
@@ -38,13 +40,13 @@ desc: "One sentence, used for the meta description, og:description and the index
 date: 2026-12-20
 group: guides        # guides | notes  (sidebar group)
 order: 1             # order inside the group
-sub: "multi-CDN steering, seen from one chair"   # the line under the title in the sidebar
 ---
 ```
 
 The sidebar is the article switcher: it lists every post by group, and the
 title carries the scenario, so the sidebar alone tells you what the site
-covers. The ad slot is reserved at the bottom-left of the sidebar
+covers. The landing page adds an "On this page" group, generated from the
+headings in its source. The ad slot is reserved at the bottom-left of the sidebar
 (`ad.slot` in `src/site.json`); it stays collapsed until it is filled.
 
 Related: [spinip/spinip](https://github.com/spinip/spinip) (product) · [spinip/mneme](https://github.com/spinip/mneme) (private master notes)

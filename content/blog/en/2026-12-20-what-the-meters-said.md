@@ -4,7 +4,6 @@ desc: "Ship notes after the code: --lite against real interface counters, --pref
 date: 2026-12-20
 group: notes
 order: 7
-sub: "ship notes, settled against the design"
 ---
 
 [Designing for one machine](/blog/2026-12-20-designing-for-one-machine/) put four networks on record and committed to a design before writing the code. This is the other half of that contract: what landed, what the measurements actually said, where the shipped thing deviates from the designed thing, and the improvement the new testing shook out of old code. The series keeps a ledger precisely so these two posts can be read against each other.

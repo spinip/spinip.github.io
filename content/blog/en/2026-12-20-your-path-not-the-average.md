@@ -4,7 +4,6 @@ desc: "A CDN scheduler optimizes the average over millions of users; your machin
 date: 2026-12-20
 group: guides
 order: 1
-sub: "multi-CDN steering, seen from one chair"
 ---
 
 A CDN scheduler has a big job: keep content fast for millions of users at once, across thousands of networks, and move traffic away from trouble before most of it notices. It does that job with health probes on well-connected backbone nodes, decisions rolled up across whole regions, and the patience of DNS TTLs. For the fleet of all users, that machinery is the right design.

@@ -101,16 +101,16 @@
 <aside class="sidebar" id="sidebar">
   <nav class="side-nav">
     <h3>Field guides</h3>
-    <a class="item" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average<span class="sub">multi-CDN steering, seen from one chair</span></a>
-    <a class="item" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography<span class="sub">routing, settlement, and the sibling range next door</span></a>
-    <a class="item" href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB<span class="sub">Starlink, hotspots, per-GB plans</span></a>
-    <a class="item" href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic<span class="sub">one dependency, one rack, one answer</span></a>
-    <a class="item" href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads<span class="sub">launchers, CDNs, and the edge you were handed</span></a>
+    <a class="item" href="/blog/2026-12-20-your-path-not-the-average/">Your speed is one path, not an average</a>
+    <a class="item" href="/blog/2026-12-20-traffic-follows-billing/">Traffic follows billing, not geography</a>
+    <a class="item" href="/blog/2026-12-20-metered-links-few-mb/">Metered links: a full ranking for a few MB</a>
+    <a class="item" href="/blog/2026-12-20-attribute-by-layer/">Attribute by layer, then move the traffic</a>
+    <a class="item" href="/blog/2026-12-20-faster-game-downloads/">Faster game and model downloads</a>
     <h3>Design &amp; ship notes</h3>
-    <a class="item current" href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine<span class="sub">design notes, on the record before the code</span></a>
-    <a class="item" href="/blog/2026-12-20-what-the-meters-said/">What the meters said<span class="sub">ship notes, settled against the design</span></a>
-    <a class="item" href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured<span class="sub">what a pin does and does not change</span></a>
-    <a class="item" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar<span class="sub">how the provider list was chosen</span></a>
+    <a class="item current" href="/blog/2026-12-20-designing-for-one-machine/">Designing for one machine</a>
+    <a class="item" href="/blog/2026-12-20-what-the-meters-said/">What the meters said</a>
+    <a class="item" href="/blog/2026-12-20-pin-what-you-measured/">Pin what you measured</a>
+    <a class="item" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar</a>
     <h3>Project</h3>
     <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
     <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
@@ -125,7 +125,7 @@
 <main>
 <article class="prose">
   <h1>Designing for one machine</h1>
-  <p class="meta">2026-12-20 · design notes, on the record before the code</p>
+  <p class="meta">2026-12-20</p>
 <p>Every CDN scheduler — GSLB, smart DNS, traffic steering, whatever the vendor calls it — optimizes an <em>average</em>. Health probes sit on backbone nodes; decisions roll up thousands of users; demotion waits out DNS TTLs. A single machine does not experience the average. It experiences one path: one ISP, one last mile, one BGP table.</p>
 <p>Four common networks sit in the gap between the two, and this batch was designed for them. The scenarios have their own field guides, where the stories and the measurements live:</p>
 <ol>

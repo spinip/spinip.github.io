@@ -94,7 +94,6 @@ function loadPosts(lang) {
         date: isoDate(data.date),
         group: data.group || 'notes',
         order: Number(data.order ?? 100),
-        sub: data.sub || '',
         html: md.render(content),
       };
     })
@@ -117,14 +116,19 @@ function urlFor(lang, stem) {
   return `${SITE}${LANGS[lang].dir}/blog/${stem}/`;
 }
 
-function sidebarHtml(lang, currentStem) {
+function sidebarHtml(lang, currentStem, outline) {
   const out = [];
+  if (outline && outline.length) {
+    out.push(`    <h3>${esc(lang === 'zh' ? '本页' : 'On this page')}</h3>`);
+    for (const h of outline) {
+      out.push(`    <a class="item anchor" href="#${h.id}">${esc(h.text)}</a>`);
+    }
+  }
   for (const g of site.groups) {
     out.push(`    <h3>${esc(g[lang])}</h3>`);
     for (const p of posts[lang].filter((x) => x.group === g.id)) {
       const cur = p.stem === currentStem ? ' current' : '';
-      const sub = p.sub ? `<span class="sub">${esc(p.sub)}</span>` : '';
-      out.push(`    <a class="item${cur}" href="${LANGS[lang].dir}/blog/${p.stem}/">${esc(p.title)}${sub}</a>`);
+      out.push(`    <a class="item${cur}" href="${LANGS[lang].dir}/blog/${p.stem}/">${esc(p.title)}</a>`);
     }
   }
   out.push('    <h3>' + esc(lang === 'zh' ? '项目' : 'Project') + '</h3>');
@@ -142,25 +146,24 @@ function fill(tpl, vars) {
   return tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : ''));
 }
 
-function page({ lang, stem, title, desc, body, jsonld, ogType }) {
+function page({ lang, stem, title, desc, body, jsonld, ogType, outline, canonical, altCanonical }) {
   const L = LANGS[lang];
-  const altStem = stem;
-  const altUrl = urlFor(L.alt, altStem);
+  const altUrl = altCanonical || urlFor(L.alt, stem);
   const sw = site.switch[lang];
   const vars = {
     htmlLang: L.htmlLang,
     title: esc(title),
     desc: esc(desc),
-    canonical: urlFor(lang, stem),
+    canonical: canonical || urlFor(lang, stem),
     altCanonical: altUrl,
     altHtmlLang: LANGS[L.alt].htmlLang,
-    xDefaultCanonical: urlFor('en', stem),
+    xDefaultCanonical: canonical || urlFor('en', stem),
     ogType,
     ogLocale: L.ogLocale,
     ogLocaleAlt: LANGS[L.alt].ogLocale,
     jsonld,
     body,
-    sidebar: sidebarHtml(lang, stem),
+    sidebar: sidebarHtml(lang, stem, outline),
     nav: navHtml(lang),
     site: SITE,
     repo: site.repo,
@@ -182,7 +185,7 @@ function page({ lang, stem, title, desc, body, jsonld, ogType }) {
 function articlePage(lang, p) {
   const L = LANGS[lang];
   const url = urlFor(lang, p.stem);
-  const dateLine = [p.date, p.sub].filter(Boolean).join(' · ');
+  const dateLine = p.date;
   const body = `<article class="prose">
   <h1>${esc(p.title)}</h1>
   <p class="meta">${esc(dateLine)}</p>
@@ -238,7 +241,6 @@ ${items
     (p) => `    <li>
       <div class="post">
         <h2><a href="${L.dir}/blog/${p.stem}/">${esc(p.title)}</a></h2>
-        ${p.sub ? `<p class="sub">${esc(p.sub)}</p>` : ''}
         <p>${esc(p.desc)}</p>
       </div>
     </li>`,
@@ -279,6 +281,63 @@ ${blocks.join('\n')}
   return page({ lang, stem, title, desc, body, jsonld, ogType: 'website' });
 }
 
+// ---------------------------------------------------------------- pages
+
+function loadPage(lang) {
+  const file = join(ROOT, 'content/pages', lang, 'index.md');
+  if (!existsSync(file)) return null;
+  const { data, content } = matter(readFileSync(file, 'utf8'));
+  const html = md.render(content);
+  const outline = [...html.matchAll(/<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g)].map((m) => ({
+    id: m[2],
+    text: m[3].replace(/<[^>]+>/g, ''),
+    level: Number(m[1]),
+  }));
+  return { title: data.title || site.name, desc: data.desc || '', html, outline };
+}
+
+function landingPage(lang) {
+  const p = loadPage(lang);
+  if (!p) return null;
+  const L = LANGS[lang];
+  const url = `${SITE}${L.dir}/`;
+  const altUrl = `${SITE}${LANGS[L.alt].dir}/`;
+  const body = `<article class="prose landing">
+  <h1>${esc(p.title)}</h1>
+${p.html}
+</article>`;
+  const jsonld = JSON.stringify(
+    {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': `${url}#website`,
+          url,
+          name: site.name,
+          inLanguage: lang,
+          description: p.desc,
+          publisher: { '@id': `${SITE}/#app` },
+        },
+      ],
+    },
+    null,
+    2,
+  );
+  return page({
+    lang,
+    stem: '__home__',
+    title: p.title,
+    desc: p.desc,
+    body,
+    jsonld,
+    ogType: 'website',
+    outline: p.outline,
+    canonical: url,
+    altCanonical: altUrl,
+  });
+}
+
 // ---------------------------------------------------------------- outputs
 
 function write(rel, content) {
@@ -293,6 +352,8 @@ for (const lang of ['en', 'zh']) {
     write(`${L.dir}/blog/${p.stem}/index.html`, articlePage(lang, p));
   }
   write(`${L.dir}/blog/index.html`, indexPage(lang));
+  const landing = landingPage(lang);
+  if (landing) write(`${L.dir}/index.html`, landing);
 }
 
 write('style.css', css);

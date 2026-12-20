@@ -101,16 +101,16 @@
 <aside class="sidebar" id="sidebar">
   <nav class="side-nav">
     <h3>场景指南</h3>
-    <a class="item" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值<span class="sub">多 CDN 调度，从本机看</span></a>
-    <a class="item" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走<span class="sub">路由、结算，和隔壁那一段</span></a>
-    <a class="item" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选<span class="sub">Starlink、热点、按 GB 计费</span></a>
-    <a class="item current" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量<span class="sub">一个依赖，一个机架，一个答案</span></a>
-    <a class="item" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速<span class="sub">启动器、CDN，和分给你的那个边缘</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值</a>
+    <a class="item" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走</a>
+    <a class="item" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选</a>
+    <a class="item current" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量</a>
+    <a class="item" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速</a>
     <h3>设计与结算</h3>
-    <a class="item" href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计（设计笔记）<span class="sub">设计笔记，写在代码之前</span></a>
-    <a class="item" href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么（结算笔记）<span class="sub">结算笔记，对着设计逐条结清</span></a>
-    <a class="item" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西<span class="sub">钉住改变了什么、留下了什么</span></a>
-    <a class="item" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线<span class="sub">厂商清单是怎么挑出来的</span></a>
+    <a class="item" href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计（设计笔记）</a>
+    <a class="item" href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么（结算笔记）</a>
+    <a class="item" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西</a>
+    <a class="item" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线</a>
     <h3>项目</h3>
     <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
     <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
@@ -125,7 +125,7 @@
 <main>
 <article class="prose">
   <h1>先按层归因，再挪流量</h1>
-  <p class="meta">2026-12-20 · 一个依赖，一个机架，一个答案</p>
+  <p class="meta">2026-12-20</p>
 <p>每个值班的人都认识这种局面：第三方状态页是绿的，全球监控是绿的，而恰恰有一个机架——或一个办公室，或一个 CI 池——在等恰恰那一个依赖。某一个边缘节点这一小时状态不佳。CDN 自己的 DNS 要等它的检测累积、TTL 过期，才会把那个 PoP 摘出去：最好也要几分钟。那套流程对全球平均值是对的，但它跟你不是一个时钟。</p>
 <p>那一刻你要的不是更多速度，而是一个带归因的答案，几秒钟内给出：<em>哪一层停的，责任在哪一侧，流量现在能不能挪？</em></p>
 <h2 id="怎么测">怎么测</h2>

@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SpinIP — 把最快的边缘 IP 钉进你的 /etc/hosts</title>
-<meta name="description" content="SpinIP 是一个零驻留、极速的 Zig 命令行工具：用真实的 TCP、TLS/SNI 握手和 HTTP 吞吐测试给 Anycast / 多宿主节点实测排名，再把最快的 IP 原子地钉进 /etc/hosts。免费开源。" />
-<meta name="keywords" content="最快 ip, anycast 测速, cdn 边缘 ip, 修改 etc hosts, doh 解析, tls sni 延迟, hosts 优化, 网络延迟测试, zig cli" />
+<title>把最快的边缘 IP 钉进你的 /etc/hosts — SpinIP</title>
+<meta name="description" content="SpinIP 从你自己的机器上测出哪个 CDN 边缘最快 —— TCP 连接、带域名自己 SNI 的 TLS 握手、一次 HTTP 下载 —— 再把赢家钉进 /etc/hosts。零驻留，单个静态二进制。" />
 <link rel="canonical" href="https://spinip.github.io/zh/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
@@ -13,21 +12,22 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SpinIP" />
 <meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
 <meta property="og:url" content="https://spinip.github.io/zh/" />
-<meta property="og:title" content="SpinIP — 把最快的边缘 IP 钉进你的 /etc/hosts" />
-<meta property="og:description" content="零驻留、极速的 Zig 命令行工具：用真实流量给 Anycast 节点实测排名，把最快的 IP 原子地钉进 /etc/hosts。" />
+<meta property="og:title" content="把最快的边缘 IP 钉进你的 /etc/hosts — SpinIP" />
+<meta property="og:description" content="SpinIP 从你自己的机器上测出哪个 CDN 边缘最快 —— TCP 连接、带域名自己 SNI 的 TLS 握手、一次 HTTP 下载 —— 再把赢家钉进 /etc/hosts。零驻留，单个静态二进制。" />
 <meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
 
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="SpinIP — 把最快的边缘 IP 钉进你的 /etc/hosts" />
-<meta name="twitter:description" content="用真实流量给 Anycast 节点实测排名，把最快的 IP 钉进 /etc/hosts。免费开源。" />
+<meta name="twitter:title" content="把最快的边缘 IP 钉进你的 /etc/hosts — SpinIP" />
+<meta name="twitter:description" content="SpinIP 从你自己的机器上测出哪个 CDN 边缘最快 —— TCP 连接、带域名自己 SNI 的 TLS 握手、一次 HTTP 下载 —— 再把赢家钉进 /etc/hosts。零驻留，单个静态二进制。" />
 
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
 <link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/" />
 <link rel="alternate" hreflang="en" href="https://spinip.github.io/" />
-<link rel="alternate" hreflang="zh" href="https://spinip.github.io/zh/" />
-<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/zh/" />
 
 <script type="application/ld+json">
 {
@@ -39,327 +39,182 @@
       "url": "https://spinip.github.io/zh/",
       "name": "SpinIP",
       "inLanguage": "zh",
-      "description": "SpinIP —— 把最快的边缘 IP 钉进你的 /etc/hosts。",
-      "publisher": { "@id": "https://spinip.github.io/#app" }
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://spinip.github.io/#app",
-      "name": "SpinIP",
-      "applicationCategory": "DeveloperApplication",
-      "applicationSubCategory": "Network utilities",
-      "operatingSystem": "macOS, Linux, Windows",
-      "url": "https://spinip.github.io/zh/",
-      "downloadUrl": "https://github.com/spinip/spinip/releases",
-      "softwareVersion": "0.1.0",
-      "license": "https://opensource.org/licenses/MIT",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
-      "description": "SpinIP 是一个免费开源、零驻留的 Zig 命令行工具。它用三级测量漏斗给 Anycast / 多宿主节点实测排名 —— TCP 连接、带 SNI 的真实 TLS 握手、HTTP 下载吞吐 —— 然后在自己的标记之间把最快的 IP 原子地钉进 /etc/hosts。",
-      "featureList": [
-        "零驻留：跑一次就退出；只有最后写 /etc/hosts 一步需要提权",
-        "单个 1-2 MB 静态二进制，约 95% 来自 Zig 标准库",
-        "三种 IP 来源：公开 CIDR 段、全球 DoH 聚合、自有静态节点表",
-        "在 spinip 标记之间原子、幂等地编辑 hosts；一条命令还原",
-        "macOS、Linux、Windows，amd64 与 arm64"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://spinip.github.io/zh/#faq",
-      "inLanguage": "zh",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "修改 /etc/hosts 安全吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "SpinIP 只在自己的标记之间写入（# >>> spinip start >>> … # <<< spinip end <<<），绝不碰 hosts 文件的其余部分。运行 spinip clean 会删掉这个块，把文件一字不差地还原。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "SpinIP 会在后台运行吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不会。SpinIP 是零驻留工具：执行一次、测量、写入、退出。没有要安装的服务，退出后不留任何进程。只有最后写 /etc/hosts 一步需要提权。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "候选 IP 从哪里来？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "一个接口后面是三种来源：Cloudflare、Fastly、CloudFront、Bunny、Gcore 等 CDN 的官方公开段；跨全球公共解析器（1.1.1.1、8.8.8.8、223.5.5.5）的 DNS-over-HTTPS 聚合，收集一个域名在全球解析出的全部 IP；以及你在 spinip.json 里的自有静态节点表。测任意域名时，spinip 还会用该域名自己的 SNI 去探各家 CDN 的已知好边缘，直接报出这家域名由哪几家 CDN 服务；解析时还带 EDNS-client-subnet 换几个地区再问一遍，多 CDN 域名的分支调度一次运行就能看全，答案另跨次运行取并集。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "钉住最快的边缘 IP 之后，实际会变什么？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "对该服务商背后的每个站点，你的每条新连接都会落在从你网络实测过的边缘上，而不是 DNS 随手给的那个 —— 快慢边缘的握手税在每条新连接上都要付，吞吐差距可达数倍。已经保活的长连接保持旧路径，自带内置 DNS 的应用看不到这个钉住。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "钉住会影响同一 CDN 背后的所有域名吗？比如任何 Cloudflare 站点？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "会，而这正是意义所在。CDN 边缘按 SNI/Host 路由而不是按 IP，所以把一个 Cloudflare 前置的域名指向实测过的 Cloudflare 边缘 IP，改变的只是你到达哪台边缘 —— TLS、证书和内容完全一样。这对 Cloudflare、Fastly、CloudFront 完全成立：每台边缘都带全量客户 zone。Bunny、Gcore、Imperva、Azure Front Door 的配置是逐客户的，所以 spinip 永远只钉它实测过的那个域名 —— 把排名 IP 拿去给别的域用，要先自己验证。在 SNI 层被阻断的域名，换什么 IP 都还是被阻断。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "钉住会不会让某个站无法访问？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "spinip 自己写的不会：它钉的就是它实测时用的那个域名，被钉 IP 在扫描时刻对这个 SNI 应答过，之后还有验活复检。完全不钉是最安全的状态 —— CDN 的 DNS 只会用配好了该域名的边缘应答 —— 钉住是清醒地拿这个保证换实测速度。手工把 per-customer 厂商的 IP 指向一个没配它的域，会让那一个站握手失败，直到清掉或换一个排名 IP。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "SpinIP 支持哪些平台？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "macOS、Linux、Windows，amd64 和 arm64 都支持。每个目标都是一个 1-2 MB 的单文件静态二进制，由一个 CI 运行器交叉编译产出。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "SpinIP 免费吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "免费。SpinIP 采用 MIT 许可证开源，预编译二进制发布在 GitHub Releases。"
-          }
-        }
-      ]
+      "description": "SpinIP 从你自己的机器上测出哪个 CDN 边缘最快 —— TCP 连接、带域名自己 SNI 的 TLS 握手、一次 HTTP 下载 —— 再把赢家钉进 /etc/hosts。零驻留，单个静态二进制。",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      }
     }
   ]
 }
 </script>
 
-<style>
-  :root {
-    --ink: #101828;
-    --muted: #475467;
-    --line: #e4e7ec;
-    --accent: #16a34a;
-    --accent-dark: #15803d;
-    --code-bg: #0b1220;
-    --code-ink: #d1fae5;
-    --maxw: 920px;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font: 16px/1.75 ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
-    color: var(--ink);
-    background: #fff;
-  }
-  a { color: var(--accent-dark); }
-  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  header.hero {
-    background: linear-gradient(180deg, #0b1220 0%, #10192e 100%);
-    color: #fff;
-    padding: 72px 24px 64px;
-    text-align: center;
-    position: relative;
-  }
-  .hero .lang {
-    position: absolute;
-    top: 16px;
-    right: 20px;
-    color: #94a3b8;
-    font-size: 14px;
-    text-decoration: none;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 6px;
-    padding: 4px 12px;
-  }
-  .hero .lang:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
-  .hero .blog {
-    position: absolute;
-    top: 16px;
-    left: 20px;
-    color: #94a3b8;
-    font-size: 14px;
-    text-decoration: none;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 6px;
-    padding: 4px 12px;
-  }
-  .hero .blog:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
-  .hero h1 { font-size: 38px; line-height: 1.3; margin: 0 0 12px; letter-spacing: -0.5px; }
-  .hero h1 .accent { color: #4ade80; }
-  .hero p.tagline { font-size: 19px; color: #cbd5e1; max-width: 640px; margin: 0 auto 28px; }
-  .install {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 8px;
-    padding: 12px 18px;
-    color: var(--code-ink);
-    font-size: 15px;
-  }
-  .install .ps1, .install .ps2 { color: #64748b; }
-  .hero .note { color: #94a3b8; font-size: 14px; margin-top: 16px; }
-  .hero .note a { color: #a5b4fc; }
-  main { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-  section { padding: 44px 0; border-top: 1px solid var(--line); }
-  section:first-of-type { border-top: 0; }
-  h2 { font-size: 26px; margin: 0 0 18px; letter-spacing: -0.3px; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-  .card { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
-  .card h3 { margin: 0 0 8px; font-size: 17px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
-  pre {
-    background: var(--code-bg);
-    color: var(--code-ink);
-    border-radius: 10px;
-    padding: 18px 20px;
-    overflow-x: auto;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-  pre .c { color: #64748b; }
-  .compliance {
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    border-radius: 10px;
-    padding: 16px 20px;
-    color: #14532d;
-    font-size: 15px;
-  }
-  .faq dt { font-weight: 600; margin-top: 18px; }
-  .faq dd { margin: 6px 0 0 0; color: var(--muted); }
-  footer {
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 14px;
-    text-align: center;
-    padding: 28px 24px 40px;
-  }
-</style>
+<link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 
-<header class="hero">
-  <a class="blog" href="/zh/blog/">博客</a>
-  <a class="lang" href="/" hreflang="en" lang="en">English</a>
-  <h1>SpinIP<br />把<span class="accent">最快的边缘 IP</span>钉进你的 /etc/hosts</h1>
-  <p class="tagline">零驻留、极速的 Zig 命令行工具：用真实流量给 Anycast / 多宿主节点实测 —— TCP、TLS/SNI 握手、HTTP 吞吐 —— 再把赢家原子地钉进 <code>/etc/hosts</code>。</p>
-  <div class="install"><span class="ps1">$</span> curl -fsSL https://spinip.github.io/install.sh | sh</div>
-  <p class="note"><a href="https://github.com/spinip/spinip/releases">v0.1.0 已发布</a> —— 六平台、sha256 校验的产物；亦可<a href="https://github.com/spinip/spinip">从源码构建</a>（Zig 0.17.1）</p>
-</header>
+<div class="top">
+  <button class="iconbtn" id="navtoggle" aria-label="展开或收起侧栏" title="展开或收起侧栏">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/zh/">SpinIP</a>
+  <nav>
+    <a href="/zh/">首页</a>
+    <a href="/zh/blog/">博客</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+</div>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <h3>本页</h3>
+    <a class="item anchor" href="#安装">安装</a>
+    <a class="item anchor" href="#你拿到什么">你拿到什么</a>
+    <a class="item anchor" href="#怎么测">怎么测</a>
+    <a class="item anchor" href="#ci-前置步骤">CI 前置步骤</a>
+    <a class="item anchor" href="#faq">FAQ</a>
+    <a class="item anchor" href="#需要-root-吗">需要 root 吗？</a>
+    <a class="item anchor" href="#会有东西留在后台吗">会有东西留在后台吗？</a>
+    <a class="item anchor" href="#能测哪些厂商">能测哪些厂商？</a>
+    <a class="item anchor" href="#钉住改变了什么">钉住改变了什么？</a>
+    <a class="item anchor" href="#还能读到什么">还能读到什么？</a>
+    <h3>场景指南</h3>
+    <a class="item" href="/zh/blog/2026-12-20-your-path-not-the-average/">你的速度是一条路径，不是一个平均值</a>
+    <a class="item" href="/zh/blog/2026-12-20-traffic-follows-billing/">流量跟着账单走，不跟着地图走</a>
+    <a class="item" href="/zh/blog/2026-12-20-metered-links-few-mb/">计量网络：几 MB 排完全部候选</a>
+    <a class="item" href="/zh/blog/2026-12-20-attribute-by-layer/">先按层归因，再挪流量</a>
+    <a class="item" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏与模型下载提速</a>
+    <h3>设计与结算</h3>
+    <a class="item" href="/zh/blog/2026-12-20-designing-for-one-machine/">为单机设计（设计笔记）</a>
+    <a class="item" href="/zh/blog/2026-12-20-what-the-meters-said/">计量表说了什么（结算笔记）</a>
+    <a class="item" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住你测过的东西</a>
+    <a class="item" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线</a>
+    <h3>项目</h3>
+    <a class="item ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item ext" href="/install.sh">安装脚本</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" title="Resize sidebar"></div>
+</aside>
 
 <main>
-
-<section id="why">
-  <h2>为什么选 SpinIP</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>零驻留</h3>
-      <p>跑一次就退出。没有后台服务，没有要卸载的东西。只有最后写 <code>/etc/hosts</code> 那一步需要提权 —— 而且只在需要时。</p>
-    </div>
-    <div class="card">
-      <h3>极小、零依赖</h3>
-      <p>约 95% 来自 Zig 标准库（<code>std.net</code>、<code>std.crypto.tls</code>、<code>std.json</code>、<code>std.Thread.Pool</code>），单个 1–2 MB 静态二进制。</p>
-    </div>
-    <div class="card">
-      <h3>三种来源，一个接口</h3>
-      <p>公开段（Cloudflare、Fastly、CloudFront、Bunny、Gcore、Imperva、CacheFly、Azure Front Door）、跨公共解析器的全球 DoH 聚合，或你在 <code>spinip.json</code> 里的自有静态节点表。</p>
-    </div>
+<article class="prose landing">
+  <h1>把最快的边缘 IP 钉进你的 /etc/hosts</h1>
+<p>SpinIP 从<strong>你自己的机器</strong>上测出哪个 CDN 边缘最快——TCP 连接、带域名自己 SNI 的 TLS 握手、一次 HTTP 下载——再把赢家钉进 <code>/etc/hosts</code>，写在它自己的标记块之间。它跑一次就退出；唯一需要提权的是那一次写入。</p>
+<h2 id="安装">安装</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -fsSL</span><span style="color:#9ECBFF"> https://spinip.github.io/install.sh</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> sh</span></span>
+<span class="line"></span></code></pre>
+<div class="cards">
+  <div class="card">
+    <h3>macOS &amp; Linux</h3>
+    <p>装到 <code>~/.local/bin</code>（用 <code>SPINIP_INSTALL_DIR</code> 可改）。每个产物都带一份 <code>.sha256</code> 边车文件，安装器解包前先校验。</p>
   </div>
-</section>
-
-<section id="how-it-works">
-  <h2>工作原理</h2>
-  <p>候选 IP 流过一条测量漏斗，死节点永远不会在昂贵的阶段浪费时间：</p>
-  <table>
-    <thead>
-      <tr><th>阶段</th><th>测什么</th><th>幸存者</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>L1 · TCP 连接</td><td>可达性、RTT（800 ms 套接字超时）</td><td>前 60</td></tr>
-      <tr><td>L2 · TLS 握手</td><td>对 <code>IP:443</code> 的真实 SNI 握手延迟</td><td>前 15</td></tr>
-      <tr><td>L3 · HTTP 下载</td><td>吞吐（MB/s）、TTFB、机房代码，2 秒抓取窗</td><td>排名</td></tr>
-    </tbody>
-  </table>
-  <p style="color: var(--muted); font-size: 15px;">探测跑在有界线程池里（默认并发 128 —— 对家用路由器的 NAT 表友好），每个 worker 用自己的 arena 分配器。</p>
-  <p style="color: var(--muted); font-size: 15px;">每份排名还带一行 <code>dns</code> 基线 —— 公共 DoH 解析器返回的第一个答案，用同一条漏斗实测 —— 钉住的最优与「不钉会拿到什么」直接对读。</p>
-</section>
-
-<section id="usage">
-  <h2>用法</h2>
-<pre><span class="c"># 默认：看当前数据 —— 各预设的缓存排名，即时回放：</span>
-spinip
-
-<span class="c"># 运行验证并给出赢家 —— 只读，绝不写入：</span>
-spinip check
-
-<span class="c"># 给任意站点测速 —— DoH 解析、探出它在哪几家 CDN 上、给边缘排名：</span>
-spinip test github.com huggingface.co
-
-<span class="c"># 预设名直接当参数写 —— 等同于 --preset（cf = cloudflare 缩写）：</span>
-spinip cloudflare
-
-<span class="c"># 把赢家钉进 /etc/hosts（唯一需要 sudo 的一步）：</span>
-spinip apply
-
-<span class="c"># 看 host 表 —— spinip 在 /etc/hosts 里钉了什么：</span>
-spinip host
-
-<span class="c"># 机器可读输出 —— 管道下自动就是宽表 TSV：</span>
-spinip --json | jq '.[0].rows[0]'
-
-<span class="c"># 每 6 小时自动重验，无需终端（launchd/systemd/schtasks）：</span>
-spinip service start
-
-<span class="c"># 移除 spinip 块，还原你的 hosts 文件：</span>
-spinip clean</pre>
-  <p style="color: var(--muted); font-size: 15px;">SpinIP 只在自己的标记之间编辑，绝不碰 hosts 文件的其余部分：</p>
-<pre><span class="c"># &gt;&gt;&gt; spinip start &gt;&gt;&gt;</span>
-104.18.42.189   speed.cloudflare.com   <span class="c"># spinip:cloudflare tls 223ms 10.8MB/s SIN</span>
-<span class="c"># &lt;&lt;&lt; spinip end &lt;&lt;&lt;</span></pre>
-</section>
-
-<section id="compliance">
-  <h2>使用范围</h2>
-  <div class="compliance">
-    SpinIP 仅供<strong>合法的网络连通性测试、运维监控与自建多节点链路评估</strong>使用。
+  <div class="card">
+    <h3>Windows</h3>
+    <p>从 <a href="https://github.com/spinip/spinip/releases">Releases</a> 下载 <code>.zip</code>，加进你的 <code>PATH</code>。</p>
   </div>
-</section>
+  <div class="card">
+    <h3>从源码构建</h3>
+    <p>Zig 0.17.1，约 95% 标准库：</p>
+    <p><code>git clone https://github.com/spinip/spinip &amp;&amp; cd spinip &amp;&amp; zig build -Doptimize=Release</code></p>
+  </div>
+</div>
+<h2 id="你拿到什么">你拿到什么</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#6A737D">                        # 当前数据：各预设的缓存排名，瞬时回放</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">                  # 实测候选并给出赢家 —— 只读</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#6A737D">  # 用 DoH 测速任意站点</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">             # 把赢家钉进 /etc/hosts —— 唯一一次 sudo</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">                  # 全部交还给 DNS</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><strong>零驻留</strong> —— 跑一次就退出，什么都不留在后台。</li>
+<li><strong>单个静态二进制</strong> —— 每平台 1–2 MB：macOS、Linux、Windows，amd64 与 arm64。</li>
+<li><strong>三种来源，一个接口</strong> —— 官方 CDN 网段、全球 DoH 应答，或你自己写在 <code>spinip.json</code> 里的清单。</li>
+</ul>
+<h2 id="怎么测">怎么测</h2>
+<ol>
+<li><strong>L1 —— TCP 连接。</strong> 不花钱，而且把整个候选列表排开。</li>
+<li><strong>L2 —— 带域名自己 SNI 的 TLS 握手。</strong> 每个候选几 KB，而证书本身就告诉你这个边缘是否服务这个域名。</li>
+<li><strong>L3 —— HTTP 下载。</strong> 吞吐，排定胜负。</li>
+</ol>
+<p>你的 DNS 默认答案用同样的模式一起测，作为要超越的基线。<code>--lite</code> 把每次下载封顶在头 64 KiB，给计量链路用；<code>--prefer</code> 决定谁进比赛，但从不弯折成员关系的答案；没有应答的候选按层归因——<code>tcp</code>、<code>tls</code>、<code>http</code>——每一层都指向不同的下一步。</p>
+<h2 id="ci-前置步骤">CI 前置步骤</h2>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># 放在 workflow 的重度下载之前</span></span>
+<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">curl -fsSL https://spinip.github.io/install.sh | sh</span></span>
+<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span><span style="color:#6A737D">   # 在 npm install / docker pull 之前</span></span>
+<span class="line"></span></code></pre>
+<p><code>apply</code> 是增量的：钉住仍然健康的 runner，每个厂商只花一次握手，不写 hosts，所以提权那一步在真有变化之前都是空转。</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="需要-root-吗">需要 root 吗？</h3>
+<p>只有写入那一步需要。<code>spinip</code>、<code>check</code>、<code>test</code> 都是只读，从不提权；<code>apply</code> 是唯一的高权限动作，只动自己的标记块，<code>clean</code> 也只删自己的标记。</p>
+<h3 id="会有东西留在后台吗">会有东西留在后台吗？</h3>
+<p>不会。SpinIP 跑一次就退出。可选的 <code>service</code> 动词只是把计划登记到操作系统自己的服务管理器（launchd / systemd / schtasks）。</p>
+<h3 id="能测哪些厂商">能测哪些厂商？</h3>
+<p>八个预设，全部来自官方免鉴权的源：Cloudflare、Fastly、CloudFront、Bunny、Gcore、Imperva、CacheFly、Azure Front Door。别的站点可以按域名测。</p>
+<h3 id="钉住改变了什么">钉住改变了什么？</h3>
+<p>DNS 替你挑的边缘，可能正好是你网络上的慢的那个。钉住是拿这份 DNS 保证换实测速度——而 <code>spinip clean</code> 随时把保证还回来。</p>
+<h3 id="还能读到什么">还能读到什么？</h3>
+<p><a href="https://spinip.github.io/zh/blog/">场景指南</a>走过五张真实的网：多 CDN 调度、结算绕路、计量网络、按层归因，以及游戏与模型下载提速。</p>
 
-<section id="faq" class="faq">
-  <h2>常见问题</h2>
-  <dl>
-    <dt>修改 /etc/hosts 安全吗？</dt>
-    <dd>SpinIP 只在自己的标记之间写入（<code># &gt;&gt;&gt; spinip start &gt;&gt;&gt;</code> … <code># &lt;&lt;&lt; spinip end &lt;&lt;&lt;</code>），绝不碰 hosts 文件的其余部分。运行 <code>spinip clean</code> 会删掉这个块，把文件一字不差地还原。</dd>
-    <dt>SpinIP 会在后台运行吗？</dt>
-    <dd>本身不会。SpinIP 执行一次、测量、写入、退出 —— 裸的 <code>spinip</code> 连提权都不会请求。可选的 <code>spinip service start</code> 只是向操作系统自己的服务管理器（launchd、systemd、schtasks）注册一个每 6 小时的重验任务；spinip 本身仍然是跑完就退出，<code>spinip service stop</code> 会移除这个计划。</dd>
-    <dt>候选 IP 从哪里来？</dt>
-    <dd>一个接口后面是三种来源：CDN 的官方公开段（Cloudflare、Fastly、CloudFront、Bunny、Gcore）；跨全球公共解析器的 DNS-over-HTTPS 聚合，收集一个域名在全球解析出的全部 IP；以及你在 <code>spinip.json</code> 里的自有静态节点表。测任意域名时，spinip 还会用该域名自己的 SNI 去探各家 CDN 的已知好边缘，直接报出这家域名由哪几家 CDN 服务（<code>on cloudflare + fastly</code>）；解析时还带 EDNS-client-subnet 换几个地区再问一遍，多 CDN 域名的分支调度一次运行就能看全，答案另跨次运行取并集。</dd>
-    <dt>钉住最快的边缘 IP 之后，实际会变什么？</dt>
-    <dd>对该服务商背后的每个站点，你的每条新连接都会落在从你网络实测过的边缘上，而不是 DNS 随手给的那个 —— 快慢边缘的握手税在每条新连接上都要付，吞吐差距可达数倍。已经保活的长连接保持旧路径，自带内置 DNS 的应用看不到这个钉住。</dd>
-    <dt>钉住会影响同一 CDN 背后的所有域名吗？比如任何 Cloudflare 站点？</dt>
-    <dd>会，而这正是意义所在。CDN 边缘按 SNI/Host 路由而不是按 IP，所以把一个 Cloudflare 前置的域名指向实测过的 Cloudflare 边缘 IP，改变的只是你到达哪台边缘 —— TLS、证书和内容完全一样。这对 Cloudflare、Fastly、CloudFront 完全成立：每台边缘都带全量客户 zone。Bunny、Gcore、Imperva、Azure Front Door 的配置是逐客户的，所以 spinip 永远只钉它实测过的那个域名 —— 把排名 IP 拿去给别的域用，要先自己验证。在 SNI 层被阻断的域名，换什么 IP 都还是被阻断。</dd>
-    <dt>钉住会不会让某个站无法访问？</dt>
-    <dd>spinip 自己写的不会：它钉的就是它实测时用的那个域名，被钉 IP 在扫描时刻对这个 SNI 应答过，之后还有验活复检。完全不钉是最安全的状态 —— CDN 的 DNS 只会用配好了该域名的边缘应答 —— 钉住是清醒地拿这个保证换实测速度。手工把 per-customer 厂商的 IP 指向一个没配它的域，会让那一个站握手失败，直到清掉或换一个排名 IP。</dd>
-    <dt>SpinIP 支持哪些平台？</dt>
-    <dd>macOS、Linux、Windows，amd64 和 arm64 都支持。每个目标都是一个 1–2 MB 的单文件静态二进制，由一个 CI 运行器交叉编译产出。</dd>
-    <dt>SpinIP 免费吗？</dt>
-    <dd>免费。SpinIP 采用 MIT 许可证开源，预编译二进制发布在 GitHub Releases。</dd>
-  </dl>
-</section>
-
+</article>
 </main>
+</div>
 
 <footer>
-  <p><a href="https://github.com/spinip/spinip">GitHub</a> · <a href="/zh/blog/">博客</a> · MIT 许可证 · © 2026 SpinIP contributors · <a href="/" hreflang="en" lang="en">English</a></p>
+  <p><a href="/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/" hreflang="en" lang="en">English</a></p>
 </footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+
+  var w = parseInt(localStorage.getItem(WIDTH_KEY) || '', 10);
+  if (w >= 200 && w <= 480) root.style.setProperty('--navw', w + 'px');
+  if (localStorage.getItem(OFF_KEY) === '1') body.classList.add('nav-off');
+
+  var toggle = document.getElementById('navtoggle');
+  toggle.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      body.classList.toggle('nav-open');
+      return;
+    }
+    body.classList.toggle('nav-off');
+    localStorage.setItem(OFF_KEY, body.classList.contains('nav-off') ? '1' : '0');
+  });
+
+  var handle = document.getElementById('navresize');
+  var dragging = false;
+  handle.addEventListener('mousedown', function (e) {
+    dragging = true;
+    e.preventDefault();
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    var w = Math.min(480, Math.max(200, e.clientX));
+    root.style.setProperty('--navw', w + 'px');
+    localStorage.setItem(WIDTH_KEY, String(w));
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false;
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+  });
+})();
+</script>
 
 </body>
 </html>
