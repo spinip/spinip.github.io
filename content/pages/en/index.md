@@ -4,20 +4,19 @@ desc: "SpinIP measures which CDN edge is fastest from your own machine — TCP c
 ---
 
 <div class="hero">
-  <h1>Slow downloads? Pin the fastest CDN edge to this machine.<br /><span class="accent">6.8× bandwidth, 1.7× faster handshakes — measured.</span></h1>
-  <p class="sub">One command measures every edge this domain actually has, from your chair, and writes the fastest one into <code>/etc/hosts</code>. It runs once and exits, and one command puts everything back.</p>
+  <h1>The same file downloads 6.8× faster — one command, no router changes<br /><span class="accent">Bandwidth 0.7 → 5.0 MB/s, handshakes 339 ms → 197 ms (measured)</span></h1>
   <div class="installbox">
     <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
     <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="Copied">Copy</button>
   </div>
   <div class="hero-points">
-    <div class="point"><span class="ic">●</span> Eight CDN presets from official feeds — any domain by name</div>
-    <div class="point"><span class="ic">●</span> Metered links: the whole ranking for a constant few MB</div>
-    <div class="point"><span class="ic">●</span> Candidates that stop are attributed by layer: tcp, tls, http</div>
+    <div class="point"><span class="ic">●</span> Downloads, pages, images, models — anything behind a CDN benefits</div>
+    <div class="point"><span class="ic">●</span> No router changes, no background service, exits when it is done</div>
+    <div class="point"><span class="ic">●</span> One command undoes it — your config comes back exactly as it was</div>
   </div>
 </div>
 
-## What you get
+## What you have when the command finishes
 
 ```bash
 spinip                        # the current data: cached rankings per preset, instantly
@@ -31,7 +30,7 @@ spinip clean                  # hand everything back to DNS
 - **One static binary** — about 1–2 MB after stripping (ReleaseFast): macOS, Linux and Windows on amd64 and arm64.
 - **Three sources, one interface** — official CDN ranges, global DoH answers, or your own list in `spinip.json`.
 
-## How it measures
+## Why the number you get is the number you keep
 
 1. **L1 — TCP connect.** Free, and it sorts the whole candidate list.
 2. **L2 — TLS handshake with the domain's own SNI.** A few KB per candidate, and the certificate itself tells you whether that edge serves this name at all.
@@ -39,7 +38,7 @@ spinip clean                  # hand everything back to DNS
 
 Your DNS default is measured alongside, in the same mode, as the baseline to beat. `--lite` caps every download at the first 64 KiB for metered links; `--prefer` filters who enters the race but never bends the membership answer; candidates that stop answering are attributed by layer — `tcp`, `tls`, `http` — so each one points at a different next step.
 
-## The CI pre-step
+## In CI: two lines before the heavy pulls
 
 ```yaml
 # before the heavy pulls in a workflow

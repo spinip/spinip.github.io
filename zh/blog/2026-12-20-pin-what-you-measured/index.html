@@ -170,12 +170,12 @@
   <h1>钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则</h1>
   <p class="meta">2026-12-20</p>
 <p>一个会写 <code>/etc/hosts</code> 的工具，在聊别的之前只配回答一个问题：*它会不会让我上不了某个网站？*这里是不绕弯的答案，和让它变得无聊的那条规则。</p>
-<h2 id="保证来自什么都不配置" tabindex="-1">保证来自&quot;什么都不配置&quot;</h2>
+<h2 id="什么都不配置时dns-替你保证能访问" tabindex="-1">什么都不配置时，DNS 替你保证能访问</h2>
 <p>你什么都不配置时，操作系统去问 DNS，而 CDN 的权威 DNS 只会给出&quot;配置好要服务你问的那个域名&quot;的边缘。这不是人情，是产品本身。所以每个不钉东西的普通用户，天生被构造方式保护着。</p>
 <p>这份保证的代价是性能：DNS 替你挑的边缘，可能正好是你这条网络上的慢的那个——而这正是 SpinIP 存在的理由。</p>
-<h2 id="钉住是拿这份保证换实测速度" tabindex="-1">钉住是拿这份保证换实测速度</h2>
+<h2 id="钉住花掉的正是这份保证" tabindex="-1">钉住花掉的，正是这份保证</h2>
 <p><code>/etc/hosts</code> 里的一行，会让那个问题不再被提出。你买到的是实测的速度，你花掉的是上面那份保证。藏起这笔交易的钉子工具，是少报了价。这篇剩下的部分讲 SpinIP 怎么让花费接近于零。</p>
-<h2 id="构造规则钉的就是你测过的" tabindex="-1">构造规则：钉的就是你测过的</h2>
+<h2 id="只钉它测过的那台-这就是它不会把你网络搞坏的原因" tabindex="-1">只钉它测过的那台 —— 这就是它不会把你网络搞坏的原因</h2>
 <p>每个预设都用一个确定的 hostname——它的探针主机——来测，钉住时写的也是同一个 hostname。测过的 SNI == 钉住的 hostname，每个厂商都一样，没有例外。一个 IP 只有在用<em>那个确切的 SNI</em>完成握手并拿到真实应答之后才会进入排名，所以被钉的目标在扫描时已被验证过能服务这个被钉的名字。中间没有任何猜测。</p>
 <p>这是 <code>spinip host</code>——实际钉住了什么的表——在真实机器上的样子，TSV 模式（表头是 <code>owner</code>、<code>ip</code>、<code>host</code>）：</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>owner       ip               host</span></span>
@@ -237,9 +237,9 @@ SpinIP 写下的东西不会。手动把按客户的域名指向某个排名的 
 <aside class="outline-col" aria-label="本页">
   <div class="outline-panel">
     <p class="panelhead">本页</p>
-      <a class="item anchor" href="#保证来自什么都不配置">保证来自&amp;quot;什么都不配置&amp;quot;</a>
-      <a class="item anchor" href="#钉住是拿这份保证换实测速度">钉住是拿这份保证换实测速度</a>
-      <a class="item anchor" href="#构造规则钉的就是你测过的">构造规则：钉的就是你测过的</a>
+      <a class="item anchor" href="#什么都不配置时dns-替你保证能访问">什么都不配置时，DNS 替你保证能访问</a>
+      <a class="item anchor" href="#钉住花掉的正是这份保证">钉住花掉的，正是这份保证</a>
+      <a class="item anchor" href="#只钉它测过的那台-这就是它不会把你网络搞坏的原因">只钉它测过的那台 —— 这就是它不会把你网络搞坏的原因</a>
       <a class="item anchor" href="#唯一可能出事的地方而那不是-spinip-会做的动作">唯一可能出事的地方，而那不是 SpinIP 会做的动作</a>
       <a class="item anchor" href="#钉你自己的域名规则已经定好">钉你自己的域名：规则已经定好</a>
       <a class="item anchor" href="#faq">FAQ</a>

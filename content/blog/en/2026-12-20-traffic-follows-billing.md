@@ -14,7 +14,7 @@ value: "延迟从 244ms 降到 12ms"
 
 The CDN has a datacenter in your city and your traffic still arrives from another continent. SpinIP asks every address the provider announces and finds the range that stays local.
 
-## Ask every announced address, from your chair
+## Every address the provider announces, asked from your chair
 
 Anycast means a provider announces the same address space from many datacenters, and those announcements are a knob it can turn per range. So two ranges of the same provider can land differently: the one your resolver hands you may ride the long haul while a sibling range is peered at your local exchange.
 
@@ -35,7 +35,7 @@ rows:
 
 Read the `colo` column across the rows: the same provider, the same city, two continents. The difference is a routing decision made far from you — and it is worth tens of megabytes per second.
 
-## Pin the ones that answered from your side
+## Pin the ones that answered from your side of the ocean
 
 ```bash
 sudo spinip apply    # pin the winners

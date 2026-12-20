@@ -170,7 +170,7 @@
   <h1>下载慢？把最快的那台 CDN 边缘钉给这台机器 —— 带宽 6.8 倍、握手快 1.7 倍（实测）</h1>
   <p class="meta">2026-12-20</p>
 <p>同一个网站，朋友秒开，你这边转圈。SpinIP 把这个域名实际有的边缘全测一遍，把最快的那台钉给这台机器。</p>
-<h2 id="先看见这个域名到底有多少台边缘" tabindex="-1">先看见这个域名到底有多少台边缘</h2>
+<h2 id="你只分到了一台这里是其他的全部" tabindex="-1">你只分到了一台。这里是其他的全部</h2>
 <p>多 CDN 的域名，对不同的人给不同的答案。你本地解析器只给你一族；换成带地域提示的 DoH 去问，两族都出来了：Cloudflare 和 Fastly，各自在某些地方最快。两个答案都没错，它们回答的是不同的问题。而你一直没机会看到的那个，可能正是对你最快的那台。</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#79B8FF"> --yml</span></span>
 <span class="line"></span></code></pre>
@@ -195,13 +195,13 @@
 <span class="line"><span>  ⚡ pinned vs dns default · tls 1.7× faster (197 vs 339 ms) · bandwidth 6.8× more (5.0 vs 0.7 MB/s)</span></span>
 <span class="line"><span></span></span></code></pre>
 <p>你的数字会不一样——这正是重点：你量的是你自己的路径。</p>
-<h2 id="想只让某一家参赛也还是让测量说了算" tabindex="-1">想只让某一家参赛，也还是让测量说了算</h2>
+<h2 id="只想用某一家-cdn它照样得跑赢才算" tabindex="-1">只想用某一家 CDN？它照样得跑赢才算</h2>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#79B8FF"> --prefer</span><span style="color:#9ECBFF"> cloudflare</span></span>
 <span class="line"><span style="color:#6A737D"># note: prefer cloudflare: kept 2/6 candidates</span></span>
 <span class="line"><span style="color:#6A737D"># on: ["cloudflare", "fastly"]   &#x3C;- 成员关系的答案不受偏好影响</span></span>
 <span class="line"></span></code></pre>
 <p>偏好只决定谁进比赛，胜负仍然由测量决定。偏好那家今天没有候选，就退回全池并写进 note；偏好那家输给了默认答案，结论行也会照实说。你拿到的是测量结果，不是愿望。</p>
-<h2 id="钉住赢家随时能退回去" tabindex="-1">钉住赢家，随时能退回去</h2>
+<h2 id="钉住它同时留好退路" tabindex="-1">钉住它，同时留好退路</h2>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">    # 写进 /etc/hosts，只写在 SpinIP 自己的标记块之间</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">         # 一条命令，全部交还给 DNS</span></span>
 <span class="line"></span></code></pre>
@@ -227,9 +227,9 @@
 <aside class="outline-col" aria-label="本页">
   <div class="outline-panel">
     <p class="panelhead">本页</p>
-      <a class="item anchor" href="#先看见这个域名到底有多少台边缘">先看见这个域名到底有多少台边缘</a>
-      <a class="item anchor" href="#想只让某一家参赛也还是让测量说了算">想只让某一家参赛，也还是让测量说了算</a>
-      <a class="item anchor" href="#钉住赢家随时能退回去">钉住赢家，随时能退回去</a>
+      <a class="item anchor" href="#你只分到了一台这里是其他的全部">你只分到了一台。这里是其他的全部</a>
+      <a class="item anchor" href="#只想用某一家-cdn它照样得跑赢才算">只想用某一家 CDN？它照样得跑赢才算</a>
+      <a class="item anchor" href="#钉住它同时留好退路">钉住它，同时留好退路</a>
       <a class="item anchor" href="#你拿到什么">你拿到什么</a>
   </div>
 </aside>

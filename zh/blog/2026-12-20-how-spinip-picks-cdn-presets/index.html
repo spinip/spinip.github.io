@@ -170,14 +170,14 @@
   <h1>八家 CDN，一道准入线 —— 为什么只有这八家</h1>
   <p class="meta">2026-12-20</p>
 <p>一个会改你流量去向的工具，它扫的那份地址清单就是全部的信任所在。SpinIP 只从一个地方取这份清单：厂商自己公布的源——第三方的聚合仓库会漂移，修正滞后几周，没人负责。</p>
-<h2 id="四条硬检查决定谁能进来" tabindex="-1">四条硬检查决定谁能进来</h2>
+<h2 id="四道关官方免登录机器可读对着现实验证过" tabindex="-1">四道关：官方、免登录、机器可读、对着现实验证过</h2>
 <ol>
 <li><strong>官方。</strong> 发布在厂商自己的域名上，是厂商自己的产物。</li>
 <li><strong>免鉴权。</strong> 不要登录，不要 API key。一个每六小时自动重新验证、无人值守的工具，持有不了凭据。</li>
 <li><strong>机器可读。</strong> JSON 或纯 CIDR 行——解析器直接消费，不做 HTML 抓取。</li>
 <li><strong>对着现实验证过。</strong> 清单要和网络上实际提供的地址做比对，而且必须有一个<em>探针主机</em>：一个 DNS 答案落在公布的网段里、且它的 TLS 证书在这些边缘上应答的 hostname。没有验证过的主机，数字就是虚构的。</li>
 </ol>
-<h2 id="通过的八家" tabindex="-1">通过的八家</h2>
+<h2 id="过线的八家和它们各自的数据源" tabindex="-1">过线的八家，和它们各自的数据源</h2>
 <div class="tablewrap"><table><thead>
 <tr>
 <th>预设</th>
@@ -235,7 +235,7 @@
 <h3 id="azure-front-door那个不叫-ip-列表的源" tabindex="-1">Azure Front Door——那个不叫 IP 列表的源</h3>
 <p>微软 CDN 的&quot;IP ranges&quot;页面是一堆搬过家的链接；我们最先试的 JSON 链接 404。稳定的通道完全是另一回事：<strong>服务标记</strong>。ServiceTags_Public JSON 里带着 <code>AzureFrontDoor.Frontend</code> 标记——126 个 IPv4 前缀，每周刷新，和 Azure 防火墙工具读的是同一个文件。</p>
 <p>探针主机才是难的部分：十个候选主机名，DNS 全部落在网段之外；<code>cdnportal.azurefd.net</code> 落在网内，但 TLS 握手被拒。三道关都过的那个是 <code>dinitelemetry.azurefd.net</code>：DNS 落在网内，<code>*.azurefd.net</code> 通配证书在每个边缘上都覆盖它，HTTP 应答的是一个真的——哪怕是 404——266 KB 响应体。漏斗量的是字节，不是状态码，所以一个带响应体的 404 也是一次完全合格的下载。</p>
-<h2 id="还在线外的厂商和各自卡在哪一条" tabindex="-1">还在线外的厂商，和各自卡在哪一条</h2>
+<h2 id="没过线的厂商各卡在哪一道" tabindex="-1">没过线的厂商，各卡在哪一道</h2>
 <p>如果某个厂商不在预设清单里，理由在这里，公开在案：</p>
 <div class="tablewrap"><table><thead>
 <tr>
@@ -269,7 +269,7 @@
 <td>公布了列表，但格式很脏——脆弱、近乎抓取——而且机队很小</td>
 </tr>
 </tbody>
-</table></div><h2 id="常规规则以及一条关于审计的教训" tabindex="-1">常规规则，以及一条关于审计的教训</h2>
+</table></div><h2 id="规则没变但审计结论要标日期" tabindex="-1">规则没变，但审计结论要标日期</h2>
 <p>12 月 19 日，一次审计的结论是：全球恰好五家厂商发布官方的公开 IP 表。12 月 20 日，又有三家过了这道线。那次审计不是偷懒——是找错了地方。Azure 的源不在任何&quot;IP ranges&quot;页面上，它是一个防火墙产物。</p>
 <p>所以常规规则保留，加一条修正：只有当官方源过了全部四道检查时，才加一个厂商——绝不抄第三方的聚合仓库。但当一次审计得出&quot;再没有别人有了&quot;这个结论时，把结论标上日期。别人的防火墙 JSON 里，永远藏着别人的边缘清单。</p>
 <div class="more">
@@ -286,13 +286,13 @@
 <aside class="outline-col" aria-label="本页">
   <div class="outline-panel">
     <p class="panelhead">本页</p>
-      <a class="item anchor" href="#四条硬检查决定谁能进来">四条硬检查决定谁能进来</a>
-      <a class="item anchor" href="#通过的八家">通过的八家</a>
+      <a class="item anchor" href="#四道关官方免登录机器可读对着现实验证过">四道关：官方、免登录、机器可读、对着现实验证过</a>
+      <a class="item anchor" href="#过线的八家和它们各自的数据源">过线的八家，和它们各自的数据源</a>
       <a class="item anchor sub" href="#imperva既是-waf也是-anycast-池">Imperva——既是 WAF，也是 anycast 池</a>
       <a class="item anchor sub" href="#cacheflywww-的那个坑">CacheFly——www 的那个坑</a>
       <a class="item anchor sub" href="#azure-front-door那个不叫-ip-列表的源">Azure Front Door——那个不叫 IP 列表的源</a>
-      <a class="item anchor" href="#还在线外的厂商和各自卡在哪一条">还在线外的厂商，和各自卡在哪一条</a>
-      <a class="item anchor" href="#常规规则以及一条关于审计的教训">常规规则，以及一条关于审计的教训</a>
+      <a class="item anchor" href="#没过线的厂商各卡在哪一道">没过线的厂商，各卡在哪一道</a>
+      <a class="item anchor" href="#规则没变但审计结论要标日期">规则没变，但审计结论要标日期</a>
   </div>
 </aside>
 </div>

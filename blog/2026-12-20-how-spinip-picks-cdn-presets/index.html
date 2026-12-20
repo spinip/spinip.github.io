@@ -170,14 +170,14 @@
   <h1>Eight CDNs, one admission bar — why only these eight</h1>
   <p class="meta">2026-12-20</p>
 <p>If a tool redirects your traffic, the list of addresses it scans is the whole trust story. SpinIP takes that list from one place only: the provider's own published feed — third-party aggregators drift, corrections lag for weeks, nobody is accountable.</p>
-<h2 id="four-checks-decide-who-gets-in" tabindex="-1">Four checks decide who gets in</h2>
+<h2 id="four-gates-official-no-login-machine-readable-verified" tabindex="-1">Four gates: official, no login, machine-readable, verified</h2>
 <ol>
 <li><strong>Official.</strong> Published on the provider's own domain, as the provider's own artifact.</li>
 <li><strong>Unauthenticated.</strong> No login, no API key. A tool that re-verifies every six hours, unattended, cannot hold credentials.</li>
 <li><strong>Machine-readable.</strong> JSON or plain CIDR lines — a parser consumes it, no HTML scraping.</li>
 <li><strong>Verified against reality.</strong> The list is diffed against what the network actually serves, and there must be a <em>probe host</em>: a hostname whose DNS lands inside the published ranges and whose TLS certificate answers on those very edges. Without a verified host, the numbers would be fiction.</li>
 </ol>
-<h2 id="the-eight-that-cleared-it" tabindex="-1">The eight that cleared it</h2>
+<h2 id="the-eight-that-passed-and-where-each-list-comes-from" tabindex="-1">The eight that passed, and where each list comes from</h2>
 <div class="tablewrap"><table><thead>
 <tr>
 <th>preset</th>
@@ -235,7 +235,7 @@
 <h3 id="azure-front-door-the-feed-that-is-not-called-an-ip-list" tabindex="-1">Azure Front Door — the feed that is not called an IP list</h3>
 <p>Microsoft's &quot;IP ranges&quot; pages are a maze of moved links; the JSON we first tried 404s. The stable channel is something else entirely: <strong>service tags</strong>. The ServiceTags_Public JSON ships an <code>AzureFrontDoor.Frontend</code> tag — 126 IPv4 prefixes, refreshed weekly, the same file Azure firewall tooling consumes.</p>
 <p>The probe host was the hard part: ten candidate hostnames all resolved outside the ranges, and <code>cdnportal.azurefd.net</code> resolved in-net but refused the handshake. The one that passed all three gates is <code>dinitelemetry.azurefd.net</code>: DNS in-net, the <code>*.azurefd.net</code> wildcard certificate covers it on every edge, and HTTP answers with a real — if 404 — 266 KB body. The funnel measures bytes, not status codes, so a 404 with a body is a perfectly good download.</p>
-<h2 id="providers-outside-the-bar-and-the-reason-for-each" tabindex="-1">Providers outside the bar, and the reason for each</h2>
+<h2 id="everyone-who-did-not-pass-and-which-gate-they-failed" tabindex="-1">Everyone who did not pass, and which gate they failed</h2>
 <p>If a provider is missing from the preset list, here is why, on the record:</p>
 <div class="tablewrap"><table><thead>
 <tr>
@@ -269,7 +269,7 @@
 <td>publishes a list, but the format is dirty — fragile, near-scraping — and the fleet is small</td>
 </tr>
 </tbody>
-</table></div><h2 id="the-rule-and-a-lesson-about-audits" tabindex="-1">The rule, and a lesson about audits</h2>
+</table></div><h2 id="the-rule-did-not-change-but-date-your-audits" tabindex="-1">The rule did not change — but date your audits</h2>
 <p>On Dec 19 an audit concluded that exactly five providers worldwide publish official public IP tables. On Dec 20, three more cleared the bar. The audit was not lazy — it was wrong about where to look. Azure's feed is not on any &quot;IP ranges&quot; page; it is a firewall artifact.</p>
 <p>So the standing rule stays, with one amendment: add a provider only when its official feed clears all four checks — never copy a third-party aggregator. But when an audit concludes &quot;nobody else has one&quot;, date the conclusion. Somebody's firewall JSON is always hiding somebody else's edge list.</p>
 <div class="more">
@@ -286,13 +286,13 @@
 <aside class="outline-col" aria-label="On this page">
   <div class="outline-panel">
     <p class="panelhead">On this page</p>
-      <a class="item anchor" href="#four-checks-decide-who-gets-in">Four checks decide who gets in</a>
-      <a class="item anchor" href="#the-eight-that-cleared-it">The eight that cleared it</a>
+      <a class="item anchor" href="#four-gates-official-no-login-machine-readable-verified">Four gates: official, no login, machine-readable, verified</a>
+      <a class="item anchor" href="#the-eight-that-passed-and-where-each-list-comes-from">The eight that passed, and where each list comes from</a>
       <a class="item anchor sub" href="#imperva-a-waf-that-is-also-an-anycast-pool">Imperva — a WAF that is also an anycast pool</a>
       <a class="item anchor sub" href="#cachefly-the-www-trap">CacheFly — the www trap</a>
       <a class="item anchor sub" href="#azure-front-door-the-feed-that-is-not-called-an-ip-list">Azure Front Door — the feed that is not called an IP list</a>
-      <a class="item anchor" href="#providers-outside-the-bar-and-the-reason-for-each">Providers outside the bar, and the reason for each</a>
-      <a class="item anchor" href="#the-rule-and-a-lesson-about-audits">The rule, and a lesson about audits</a>
+      <a class="item anchor" href="#everyone-who-did-not-pass-and-which-gate-they-failed">Everyone who did not pass, and which gate they failed</a>
+      <a class="item anchor" href="#the-rule-did-not-change-but-date-your-audits">The rule did not change — but date your audits</a>
   </div>
 </aside>
 </div>

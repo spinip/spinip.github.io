@@ -14,17 +14,17 @@ value: "钉住只花掉 DNS 的保证，换来实测速度，且可一条命令�
 
 A tool that writes to `/etc/hosts` earns exactly one question before anything else: *can this take a site away from me?* Here is the straight answer, and the rule that makes it boring.
 
-## The guarantee comes from configuring nothing
+## Nothing configured means DNS guarantees you can reach the site
 
 When you configure nothing, the OS asks DNS, and a CDN's authoritative DNS only ever answers with edges that are configured to serve the domain you asked about. That is not a courtesy — it is the product. So every normal user, pinning nothing, is protected by construction.
 
 The cost of that guarantee is performance: the edge DNS picks for you can be the slow one from your network — which is the entire reason SpinIP exists.
 
-## A pin spends that guarantee on measured speed
+## What a pin spends is exactly that guarantee
 
 A line in `/etc/hosts` stops the question from being asked. Everything you buy is measured speed; everything you spend is the guarantee above. A pinning tool that hides this trade is quoting half the price. The rest of this post is how SpinIP keeps the spend at (nearly) zero.
 
-## The construction rule: pin exactly what you measured
+## It only pins what it measured — that is why it cannot break you
 
 Every preset benchmarks with one specific hostname — its probe host — and the pin writes that same hostname. Measured SNI == pinned hostname, for every provider, no exceptions. An IP only ranks after it completed a handshake and a real answer *with that exact SNI*, so the pin's target was verified to serve the pinned name at scan time. No guessing in between.
 

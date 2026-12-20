@@ -14,7 +14,7 @@ value: "同一个下载，带宽 6.8 倍、握手快 1.7 倍"
 
 Some sites load instantly for your friends and crawl for you. SpinIP shows you every edge that domain actually has, measures them from your machine with real traffic, and pins the fastest one.
 
-## See the whole pool your domain actually has
+## You were handed one edge. Here are all the others
 
 A multi-CDN domain answers with different edges depending on who asks. Your resolver shows you one family. Ask over DoH with client-subnet hints from several regions and both families show up — Cloudflare and Fastly, each winning somewhere. Both answers are correct; they answer different questions. The one you never get to see is the one that could have been fast for you.
 
@@ -50,7 +50,7 @@ cloudflare — top 15 edge IPs · cached · 8m ago
 
 Your numbers will differ — that is the point. You are measuring your own path.
 
-## Keep the family you want, still let measurement decide
+## Want one CDN only? It still has to win on speed
 
 ```bash
 spinip test cdn.jsdelivr.net --prefer cloudflare
@@ -60,7 +60,7 @@ spinip test cdn.jsdelivr.net --prefer cloudflare
 
 Preference decides who enters the race; measurement still decides who wins it. If the preferred family has no candidates today, the run ranks everyone and says so. If it loses to your default, the verdict says that too — you get the measurement, not the wish.
 
-## Pin the winner, and keep a way back
+## Pin it, and keep a way back
 
 ```bash
 sudo spinip apply    # write the winner between SpinIP's own markers

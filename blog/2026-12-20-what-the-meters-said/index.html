@@ -170,18 +170,18 @@
   <h1>What the meters said when we shipped — we promised 2 MB, measured 3.5 MB</h1>
   <p class="meta">2026-12-20</p>
 <p>The design promised a few MB and a filtered race. Here is what the interface counters, the DNS answers and the status codes actually said — including the one thing we changed after measuring. (<a href="/blog/2026-12-20-designing-for-one-machine/">The design notes are here.</a>)</p>
-<h2 id="the-traffic-meter-changed-the-promise" tabindex="-1">The traffic meter changed the promise</h2>
+<h2 id="we-promised-2-mb-the-wire-said-35-mb" tabindex="-1">We promised 2 MB. The wire said 3.5 MB</h2>
 <p>The design said a lite scan should land &quot;well under 2 MB&quot;. Payload arithmetic agrees: ~60 TLS handshakes at 3–5 KiB of certificate chain each, plus 15 downloads capped at 64 KiB, is roughly 1.3 MB of application bytes. Meters do not count payloads — they count wire. Snapshotting the interface counters around a real <code>spinip check cloudflare --lite --force</code> measured <strong>2.8 MB down + 0.7 MB up</strong>.</p>
 <p>Two conclusions. The help text now promises &quot;a few MB on the wire&quot; — a metered user budgets wire bytes, and the docs should speak their unit. And the full scan on the same link, same minute, moved 3.5 MB down — barely more, <em>because the local edges were modest that hour</em>. That is exactly the wrong conclusion to draw locally: the full scan's cost is unbounded, while lite's is a ceiling that does not move with link speed. A meter on a quiet evening understates the mode's whole point — not &quot;somewhat less traffic&quot; but &quot;a constant budget, whatever the pipe&quot;.</p>
-<h2 id="the-dns-meter-confirmed-the-filter" tabindex="-1">The DNS meter confirmed the filter</h2>
+<h2 id="the-filter-raced-two-of-six-and-still-answered-for-all-six" tabindex="-1">The filter raced two of six — and still answered for all six</h2>
 <p><code>spinip test cdn.jsdelivr.net</code> saw six candidates across two families — two Cloudflare, four Fastly — while the local resolver's default sat in the Fastly pool. <code>--prefer cloudflare</code> kept 2/6 and raced exactly those. The output stays honest about what happened: <code>probed: 2, resolved: 6</code>, the note names the filter, and <code>on: [&quot;cloudflare&quot;, &quot;fastly&quot;]</code> is unchanged from the unfiltered run — the membership question still answers over every candidate the domain actually has.</p>
-<h2 id="the-status-meter-explained-a-mystery" tabindex="-1">The status meter explained a mystery</h2>
+<h2 id="the-301-was-always-there-we-just-were-not-printing-it" tabindex="-1">The 301 was always there; we just were not printing it</h2>
 <p>Every jsDelivr row came back <code>http: 301</code> — the root path redirects. Before this batch that fact was invisible: rows showed <code>mbps: 0.00</code> and the ranking fell back to handshake latency, which is correct behaviour that simply had no way to say so. Now the status says &quot;they redirect <code>/</code>&quot; out loud, and the throughput column can be read for what it is under a redirect.</p>
 <p>Failure attribution had a quieter debut: a round where every candidate answers simply omits the failures block, and that absence is itself the answer. The block earns its keep on the bad day — dns default at 1800 ms or absent, siblings at 15 ms, every candidate that stopped labelled with the layer that observed it.</p>
-<h2 id="the-fix-the-testing-surfaced" tabindex="-1">The fix the testing surfaced</h2>
+<h2 id="stress-tests-caught-an-old-bug-close-then-read" tabindex="-1">Stress tests caught an old bug: close, then read</h2>
 <p>Stress-testing <code>--prefer</code> ended in a panic roughly once per ten runs — on jsDelivr, never on github.com. The trace ended in the DoH resolver's HTTP client reading a response body through a socket that had already been closed: <code>httpsGet</code> closed the stream after the headers and then read the body, which only touches that descriptor when the response outgrows the TLS client's buffer. Big jsDelivr answers crossed that line; tidy github.com answers never did.</p>
 <p>On macOS, handing a closed descriptor back to the reader returns <code>EBADF</code>, which Zig's threaded IO backend treats as a programmer error — a hard panic in debug builds, and in release builds something subtler: silently wrong data. The fix is the read-then-close order every other probe function already used. Two lessons for the ledger: <em>a file-descriptor lifecycle is a correctness issue even inside a single thread</em>, and <em>a flaky crash that correlates with payload size is rarely flaky</em> — it is a buffer boundary with a mask on.</p>
-<h2 id="where-the-shipped-thing-deviates" tabindex="-1">Where the shipped thing deviates</h2>
+<h2 id="three-places-where-we-shipped-something-else" tabindex="-1">Three places where we shipped something else</h2>
 <ol>
 <li><strong>The traffic promise changed units.</strong> &quot;Well under 2 MB&quot; became &quot;a few MB on the wire&quot;. Same physical scan; the docs now count what your bill counts.</li>
 <li><strong>Nothing else was cut.</strong> Filter-before-funnel, full-pool membership answers, parse-time rejection of <code>--prefer</code> next to presets, identical-cap baselines, <code>@lite</code> namespacing — all shipped as designed.</li>
@@ -215,11 +215,11 @@ Yes. The new <code>http</code> field defaults to 0 and old entries parse as &quo
 <aside class="outline-col" aria-label="On this page">
   <div class="outline-panel">
     <p class="panelhead">On this page</p>
-      <a class="item anchor" href="#the-traffic-meter-changed-the-promise">The traffic meter changed the promise</a>
-      <a class="item anchor" href="#the-dns-meter-confirmed-the-filter">The DNS meter confirmed the filter</a>
-      <a class="item anchor" href="#the-status-meter-explained-a-mystery">The status meter explained a mystery</a>
-      <a class="item anchor" href="#the-fix-the-testing-surfaced">The fix the testing surfaced</a>
-      <a class="item anchor" href="#where-the-shipped-thing-deviates">Where the shipped thing deviates</a>
+      <a class="item anchor" href="#we-promised-2-mb-the-wire-said-35-mb">We promised 2 MB. The wire said 3.5 MB</a>
+      <a class="item anchor" href="#the-filter-raced-two-of-six-and-still-answered-for-all-six">The filter raced two of six — and still answered for all six</a>
+      <a class="item anchor" href="#the-301-was-always-there-we-just-were-not-printing-it">The 301 was always there; we just were not printing it</a>
+      <a class="item anchor" href="#stress-tests-caught-an-old-bug-close-then-read">Stress tests caught an old bug: close, then read</a>
+      <a class="item anchor" href="#three-places-where-we-shipped-something-else">Three places where we shipped something else</a>
       <a class="item anchor" href="#the-ci-recipe-as-shipped">The CI recipe, as shipped</a>
       <a class="item anchor" href="#faq">FAQ</a>
   </div>

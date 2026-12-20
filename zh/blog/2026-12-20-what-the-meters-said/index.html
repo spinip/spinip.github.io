@@ -170,18 +170,18 @@
   <h1>交付那天，计量表说了什么 —— 承诺 2MB，实测 3.5MB</h1>
   <p class="meta">2026-12-20</p>
 <p>设计承诺了几 MB 和一次过滤后的赛马。这里是网卡计数器、DNS 应答和状态码实际说了什么——包括量完之后不得不改的那一处。（<a href="/zh/blog/2026-12-20-designing-for-one-machine/">设计笔记在这里。</a>）</p>
-<h2 id="流量表把承诺改了" tabindex="-1">流量表把承诺改了</h2>
+<h2 id="承诺-2mb线上实测-35mb-我们照实改了" tabindex="-1">承诺 2MB，线上实测 3.5MB —— 我们照实改了</h2>
 <p>设计说一次 lite 扫描应该&quot;远低于 2 MB&quot;。载荷算术同意：约 60 次 TLS 握手，每次证书链 3–5 KiB，加上 15 次封顶 64 KiB 的下载，大约 1.3 MB 应用字节。但表不数载荷——表数线上流量。对着网卡计数器在真实 <code>spinip check cloudflare --lite --force</code> 前后取快照，实测<strong>下行 2.8 MB，上行 0.7 MB</strong>。</p>
 <p>两个结论。帮助文本现在承诺&quot;线上几 MB&quot;——按量付费的用户预算的是线上字节，文档该说他的单位。而同一条链路、同一分钟的完整扫描搬了 3.5 MB 下行——多不了多少，<em>因为那会儿本地边缘一般</em>。这恰恰是最不该下的结论：完整扫描的花费没有上限，而 lite 的花费是一个不随链路速度移动的天花板。安静晚上的表低估了这个模式的全部意义——不是&quot;少一点流量&quot;，而是&quot;不管你的管子多快，预算恒定&quot;。</p>
-<h2 id="dns-表确认了过滤" tabindex="-1">DNS 表确认了过滤</h2>
+<h2 id="偏好只留两家参赛成员关系仍然答全部六家" tabindex="-1">偏好只留两家参赛，成员关系仍然答全部六家</h2>
 <p><code>spinip test cdn.jsdelivr.net</code> 看到两族共六个候选——两个 Cloudflare、四个 Fastly——而本地解析器的默认答案落在 Fastly 那一族。<code>--prefer cloudflare</code> 留下 2/6，赛的就是这两个。输出对发生的事保持诚实：<code>probed: 2, resolved: 6</code>，note 点名过滤器，而 <code>on: [&quot;cloudflare&quot;, &quot;fastly&quot;]</code> 与未过滤那次完全一致——成员关系这个问题的答案仍然覆盖这个域名实际拥有的每个候选。</p>
-<h2 id="状态码表解释了一个谜" tabindex="-1">状态码表解释了一个谜</h2>
+<h2 id="301-一直都在只是以前没打印出来" tabindex="-1">301 一直都在，只是以前没打印出来</h2>
 <p>jsDelivr 的每一行都回来 <code>http: 301</code>——根路径会重定向。这一批之前，这个事实看不见：行里只显示 <code>mbps: 0.00</code>，排名安静地退回按握手延迟排——那是对的，只是没有机会说明。现在状态码把&quot;他们重定向 <code>/</code>&quot;直接说出来，吞吐列也可以按重定向下的真实含义来读。</p>
 <p>失败归因的初次登场很安静：所有候选都有应答的一轮，failures 块直接不存在——这个&quot;没有&quot;本身就是答案。这个块在坏日子里才显出价值：DNS 默认 1800 毫秒或者没有应答，兄弟候选 15 毫秒，每个停住的候选都标着观察到它的那一层。</p>
-<h2 id="验证晃出来的那处修复" tabindex="-1">验证晃出来的那处修复</h2>
+<h2 id="压测抓到一个老-bug先关后读" tabindex="-1">压测抓到一个老 bug：先关后读</h2>
 <p>对 <code>--prefer</code> 做压测时，大约每十次运行有一次以 panic 结束——在 jsDelivr 上，从不在 github.com 上。调用栈的尽头是 DoH 解析器的 HTTP 客户端：它从一个已经关闭的 socket 里读响应体——<code>httpsGet</code> 在读完 header 后关了流，然后才读 body，而这只在响应超出 TLS 客户端缓冲时才会碰到那个文件描述符。大的 jsDelivr 应答越过了这条线；干净的 github.com 应答从来没越过。</p>
 <p>在 macOS 上，把已关闭的描述符交还给读取方，read 系统调用会返回 <code>EBADF</code>，而 Zig 的 threaded IO 后端把它当作程序错误——debug 构建里是硬 panic，release 构建里更隐蔽：数据悄悄不对。修复就是其他探针函数早就在用的先读后关顺序。给台账留两条教训：<em>文件描述符的生命周期即使在单线程里也是正确性问题</em>；<em>与载荷大小相关的偶发崩溃很少真的是偶发</em>——它是一条盖着面具的缓冲边界。</p>
-<h2 id="与设计的出入" tabindex="-1">与设计的出入</h2>
+<h2 id="交付与设计的三处出入" tabindex="-1">交付与设计的三处出入</h2>
 <ol>
 <li><strong>流量的承诺换了单位。</strong>&quot;远低于 2 MB&quot;变成&quot;线上几 MB&quot;。同一次物理扫描；文档现在数的是你的账单数的那个东西。</li>
 <li><strong>其余的没砍。</strong> 漏斗前过滤、按完整池回答成员关系、在预设旁解析期拒绝 <code>--prefer</code>、同封顶基线、<code>@lite</code> 命名空间——全部按设计落地。</li>
@@ -215,11 +215,11 @@
 <aside class="outline-col" aria-label="本页">
   <div class="outline-panel">
     <p class="panelhead">本页</p>
-      <a class="item anchor" href="#流量表把承诺改了">流量表把承诺改了</a>
-      <a class="item anchor" href="#dns-表确认了过滤">DNS 表确认了过滤</a>
-      <a class="item anchor" href="#状态码表解释了一个谜">状态码表解释了一个谜</a>
-      <a class="item anchor" href="#验证晃出来的那处修复">验证晃出来的那处修复</a>
-      <a class="item anchor" href="#与设计的出入">与设计的出入</a>
+      <a class="item anchor" href="#承诺-2mb线上实测-35mb-我们照实改了">承诺 2MB，线上实测 3.5MB —— 我们照实改了</a>
+      <a class="item anchor" href="#偏好只留两家参赛成员关系仍然答全部六家">偏好只留两家参赛，成员关系仍然答全部六家</a>
+      <a class="item anchor" href="#301-一直都在只是以前没打印出来">301 一直都在，只是以前没打印出来</a>
+      <a class="item anchor" href="#压测抓到一个老-bug先关后读">压测抓到一个老 bug：先关后读</a>
+      <a class="item anchor" href="#交付与设计的三处出入">交付与设计的三处出入</a>
       <a class="item anchor" href="#ci-配方交付版">CI 配方，交付版</a>
       <a class="item anchor" href="#faq">FAQ</a>
   </div>

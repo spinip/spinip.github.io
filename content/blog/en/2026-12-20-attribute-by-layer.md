@@ -14,7 +14,7 @@ value: "十秒知道慢的是你这边还是他们那边"
 
 Everything is green and one machine is still waiting. One command tells you, in seconds, whether the slow part is your side or theirs.
 
-## One table, with the layer attached
+## One table: who is alive, who stopped, and where
 
 ```bash
 spinip test cdn.jsdelivr.net --yml
@@ -50,7 +50,7 @@ The layers imply different — sometimes opposite — next actions. One says *mo
 
 Statuses ride on the healthy rows too: `301`, `403` and `530` each explain a throughput column that reads low, so the number and its explanation travel together.
 
-## Move the traffic now, return whenever you want
+## Move the traffic now — and give it back whenever you want
 
 ```bash
 sudo spinip apply    # pin the measured winners, between SpinIP's markers
@@ -60,7 +60,7 @@ spinip clean         # when the vendor's DNS catches up, return to it
 
 `test` and `check` are read-only and never elevate; `apply` is the only write and it touches only its own marker blocks. Your stay on the pinned winner lasts exactly as long as you want it to — the hot-switch is a detour around the TTL clock, not a rewrite of it.
 
-## The CI version, in two lines
+## In CI: two lines before the heavy pulls
 
 ```yaml
 # before the heavy pulls in a workflow

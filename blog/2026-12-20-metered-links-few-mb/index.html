@@ -184,14 +184,14 @@
 <span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.16.85.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">13.10</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">16.02</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">5.87</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8"> }</span></span>
 <span class="line"></span></code></pre>
 <p>Every download is capped at the first 64 KiB, the baseline included, so both sides of the verdict get the same treatment. Lite results live in their own cache, so a burst rate never overwrites a sustained one.</p>
-<h2 id="what-it-costs-measured-on-the-wire" tabindex="-1">What it costs, measured on the wire</h2>
+<h2 id="what-it-costs-in-the-unit-your-bill-uses" tabindex="-1">What it costs, in the unit your bill uses</h2>
 <p>We measured against real interface counters, because that is what your bill counts:</p>
 <ul>
 <li>A full lite scan: <strong>2.8 MB down, 0.7 MB up</strong> — framing, TLS records, ACKs and retransmits included.</li>
 <li>A full scan on the same link, same minute: 3.5 MB down — barely more, <em>because the local edges were modest that hour</em>. That comparison flatters the full mode: its cost is unbounded (a couple of 20 MB/s finalists push it to 100–300 MB), while lite's is a ceiling that does not move with link speed.</li>
 </ul>
 <p>So the promise is &quot;a few MB on the wire&quot; — the unit your bill uses, at a price your pipe does not change.</p>
-<h2 id="re-check-whenever-the-sky-moves" tabindex="-1">Re-check whenever the sky moves</h2>
+<h2 id="switched-ground-station-measure-again" tabindex="-1">Switched ground station? Measure again</h2>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#79B8FF"> --lite</span><span style="color:#6A737D">   # re-measure the candidates</span></span>
 <span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">                # re-pin only what changed</span></span>
 <span class="line"></span></code></pre>
@@ -220,8 +220,8 @@
   <div class="outline-panel">
     <p class="panelhead">On this page</p>
       <a class="item anchor" href="#the-numbers-that-decide-your-case-are-free">The numbers that decide your case are free</a>
-      <a class="item anchor" href="#what-it-costs-measured-on-the-wire">What it costs, measured on the wire</a>
-      <a class="item anchor" href="#re-check-whenever-the-sky-moves">Re-check whenever the sky moves</a>
+      <a class="item anchor" href="#what-it-costs-in-the-unit-your-bill-uses">What it costs, in the unit your bill uses</a>
+      <a class="item anchor" href="#switched-ground-station-measure-again">Switched ground station? Measure again</a>
       <a class="item anchor" href="#what-you-keep">What you keep</a>
   </div>
 </aside>

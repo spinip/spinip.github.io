@@ -170,12 +170,12 @@
   <h1>What a pin can and cannot break — and the rule that keeps it safe</h1>
   <p class="meta">2026-12-20</p>
 <p>A tool that writes to <code>/etc/hosts</code> earns exactly one question before anything else: <em>can this take a site away from me?</em> Here is the straight answer, and the rule that makes it boring.</p>
-<h2 id="the-guarantee-comes-from-configuring-nothing" tabindex="-1">The guarantee comes from configuring nothing</h2>
+<h2 id="nothing-configured-means-dns-guarantees-you-can-reach-the-site" tabindex="-1">Nothing configured means DNS guarantees you can reach the site</h2>
 <p>When you configure nothing, the OS asks DNS, and a CDN's authoritative DNS only ever answers with edges that are configured to serve the domain you asked about. That is not a courtesy — it is the product. So every normal user, pinning nothing, is protected by construction.</p>
 <p>The cost of that guarantee is performance: the edge DNS picks for you can be the slow one from your network — which is the entire reason SpinIP exists.</p>
-<h2 id="a-pin-spends-that-guarantee-on-measured-speed" tabindex="-1">A pin spends that guarantee on measured speed</h2>
+<h2 id="what-a-pin-spends-is-exactly-that-guarantee" tabindex="-1">What a pin spends is exactly that guarantee</h2>
 <p>A line in <code>/etc/hosts</code> stops the question from being asked. Everything you buy is measured speed; everything you spend is the guarantee above. A pinning tool that hides this trade is quoting half the price. The rest of this post is how SpinIP keeps the spend at (nearly) zero.</p>
-<h2 id="the-construction-rule-pin-exactly-what-you-measured" tabindex="-1">The construction rule: pin exactly what you measured</h2>
+<h2 id="it-only-pins-what-it-measured-that-is-why-it-cannot-break-you" tabindex="-1">It only pins what it measured — that is why it cannot break you</h2>
 <p>Every preset benchmarks with one specific hostname — its probe host — and the pin writes that same hostname. Measured SNI == pinned hostname, for every provider, no exceptions. An IP only ranks after it completed a handshake and a real answer <em>with that exact SNI</em>, so the pin's target was verified to serve the pinned name at scan time. No guessing in between.</p>
 <p>This is what <code>spinip host</code> — the table of what is actually pinned — looks like on a real machine, in TSV mode (the header row is <code>owner</code>, <code>ip</code>, <code>host</code>):</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>owner       ip               host</span></span>
@@ -237,9 +237,9 @@ No. The pin list is written from the ranking table, and every ranked IP answered
 <aside class="outline-col" aria-label="On this page">
   <div class="outline-panel">
     <p class="panelhead">On this page</p>
-      <a class="item anchor" href="#the-guarantee-comes-from-configuring-nothing">The guarantee comes from configuring nothing</a>
-      <a class="item anchor" href="#a-pin-spends-that-guarantee-on-measured-speed">A pin spends that guarantee on measured speed</a>
-      <a class="item anchor" href="#the-construction-rule-pin-exactly-what-you-measured">The construction rule: pin exactly what you measured</a>
+      <a class="item anchor" href="#nothing-configured-means-dns-guarantees-you-can-reach-the-site">Nothing configured means DNS guarantees you can reach the site</a>
+      <a class="item anchor" href="#what-a-pin-spends-is-exactly-that-guarantee">What a pin spends is exactly that guarantee</a>
+      <a class="item anchor" href="#it-only-pins-what-it-measured-that-is-why-it-cannot-break-you">It only pins what it measured — that is why it cannot break you</a>
       <a class="item anchor" href="#the-one-place-it-could-bite-and-it-is-not-a-move-spinip-makes">The one place it could bite — and it is not a move SpinIP makes</a>
       <a class="item anchor" href="#the-rules-for-pinning-your-own-domain">The rules for pinning your own domain</a>
       <a class="item anchor" href="#faq">FAQ</a>

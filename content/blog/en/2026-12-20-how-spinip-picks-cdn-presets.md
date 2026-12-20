@@ -14,14 +14,14 @@ value: "候选清单只来自厂商自己的源，四道检查可复核"
 
 If a tool redirects your traffic, the list of addresses it scans is the whole trust story. SpinIP takes that list from one place only: the provider's own published feed — third-party aggregators drift, corrections lag for weeks, nobody is accountable.
 
-## Four checks decide who gets in
+## Four gates: official, no login, machine-readable, verified
 
 1. **Official.** Published on the provider's own domain, as the provider's own artifact.
 2. **Unauthenticated.** No login, no API key. A tool that re-verifies every six hours, unattended, cannot hold credentials.
 3. **Machine-readable.** JSON or plain CIDR lines — a parser consumes it, no HTML scraping.
 4. **Verified against reality.** The list is diffed against what the network actually serves, and there must be a *probe host*: a hostname whose DNS lands inside the published ranges and whose TLS certificate answers on those very edges. Without a verified host, the numbers would be fiction.
 
-## The eight that cleared it
+## The eight that passed, and where each list comes from
 
 | preset | feed | shape |
 |---|---|---|
@@ -50,7 +50,7 @@ Microsoft's "IP ranges" pages are a maze of moved links; the JSON we first tried
 
 The probe host was the hard part: ten candidate hostnames all resolved outside the ranges, and `cdnportal.azurefd.net` resolved in-net but refused the handshake. The one that passed all three gates is `dinitelemetry.azurefd.net`: DNS in-net, the `*.azurefd.net` wildcard certificate covers it on every edge, and HTTP answers with a real — if 404 — 266 KB body. The funnel measures bytes, not status codes, so a 404 with a body is a perfectly good download.
 
-## Providers outside the bar, and the reason for each
+## Everyone who did not pass, and which gate they failed
 
 If a provider is missing from the preset list, here is why, on the record:
 
@@ -63,7 +63,7 @@ If a provider is missing from the preset list, here is why, on the record:
 | Tencent EdgeOne / ESA | no unauthenticated machine-readable feed |
 | QUIC.cloud | publishes a list, but the format is dirty — fragile, near-scraping — and the fleet is small |
 
-## The rule, and a lesson about audits
+## The rule did not change — but date your audits
 
 On Dec 19 an audit concluded that exactly five providers worldwide publish official public IP tables. On Dec 20, three more cleared the bar. The audit was not lazy — it was wrong about where to look. Azure's feed is not on any "IP ranges" page; it is a firewall artifact.
 

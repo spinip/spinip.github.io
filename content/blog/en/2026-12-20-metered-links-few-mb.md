@@ -35,7 +35,7 @@ rows:
 
 Every download is capped at the first 64 KiB, the baseline included, so both sides of the verdict get the same treatment. Lite results live in their own cache, so a burst rate never overwrites a sustained one.
 
-## What it costs, measured on the wire
+## What it costs, in the unit your bill uses
 
 We measured against real interface counters, because that is what your bill counts:
 
@@ -44,7 +44,7 @@ We measured against real interface counters, because that is what your bill coun
 
 So the promise is "a few MB on the wire" — the unit your bill uses, at a price your pipe does not change.
 
-## Re-check whenever the sky moves
+## Switched ground station? Measure again
 
 ```bash
 spinip check cloudflare --lite   # re-measure the candidates
