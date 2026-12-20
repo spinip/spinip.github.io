@@ -174,6 +174,19 @@ body.resizing { cursor: col-resize; user-select: none; }
 .side-nav a.item.anchor { font-size: 13.5px; color: var(--muted); padding: 5px 10px; }
 .side-nav a.item.anchor.current { color: var(--accent-ink); background: var(--surface-2); font-weight: 600; }
 .side-nav .ext { color: var(--muted); }
+
+/* the tree: pages -> groups -> articles -> the current article's sections */
+.side-nav a.lvl1 { padding-left: 10px; }
+.side-nav a.lvl2 { padding-left: 24px; font-size: 13.5px; }
+.side-nav a.lvl3 { padding-left: 36px; }
+.side-nav .grouplabel {
+  font-size: 12px;
+  color: var(--faint);
+  font-weight: 600;
+  margin: 14px 10px 4px 24px;
+}
+.side-nav a.lvl2, .side-nav a.lvl3 { border-left: 1px solid rgba(23, 21, 29, 0.08); margin-left: 15px; }
+.side-nav a.lvl3 { font-size: 13px; }
 .side-nav .badge {
   margin-left: auto;
   font-size: 11px;

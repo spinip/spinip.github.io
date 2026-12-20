@@ -231,6 +231,12 @@
   window.addEventListener('hashchange', focusHash);
   focusHash();
 
+  // open the tree around the current item: the reader's eye stays put
+  var currentItem = sidebar.querySelector('a.item.current');
+  if (currentItem && currentItem.scrollIntoView) {
+    try { currentItem.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  }
+
   // scroll spy: highlight the section you are reading
   var anchors = [].slice.call(sidebar.querySelectorAll('a.anchor'));
   if (anchors.length && 'IntersectionObserver' in window) {
