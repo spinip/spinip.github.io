@@ -6,7 +6,7 @@ group: notes
 order: 8
 ---
 
-[Why we built these three features](/blog/2026-12-20-designing-for-one-machine/) put four networks on record and committed to a design before writing the code. This is the other half of that contract: what landed, what the measurements actually said, where the shipped thing deviates from the designed thing, and the fix the new testing shook out of old code. The ledger exists so these two posts can be read against each other.
+The design promised a few MB and a filtered race. Here is what the interface counters, the DNS answers and the status codes actually said — including the one thing we changed after measuring. ([The design notes are here.](/blog/2026-12-20-designing-for-one-machine/))
 
 ## The traffic meter changed the promise
 

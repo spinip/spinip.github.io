@@ -169,9 +169,8 @@
   <p class="crumbs"><a href="/">SpinIP</a> › <a href="/blog/">Blog</a> › Pull models at full speed — the bytes are already near you</p>
   <h1>Pull models at full speed — the bytes are already near you</h1>
   <p class="meta">2026-12-20</p>
-<p>A 30 GB checkpoint should land in minutes on a datacentre link. Instead it crawls, you kill it, you retry, and it crawls again — same edge, same path, same result.</p>
-<p>You already know why you don't fix it: the hub's CLI picks a host and never tells you which one, and a retry asks the same resolver the same question.</p>
-<p>The weights are already sitting at another edge of the same domain. One measurement fixes it — and because every model on that hub rides the same domain, it fixes your whole queue.</p>
+<p>A 30 GB checkpoint should land in minutes on a datacentre link. Instead it crawls, you kill it, you retry, and it crawls again — same edge, same path.</p>
+<p>One measurement fixes it, and because every model on that hub rides the same domain, it fixes your whole queue.</p>
 <h2 id="find-the-host-the-pull-is-actually-using" tabindex="-1">Find the host the pull is actually using</h2>
 <p>Start the download, then look at the connections it opened:</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># macOS / Linux, while the pull runs</span></span>

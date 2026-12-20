@@ -169,9 +169,7 @@
   <p class="crumbs"><a href="/">SpinIP</a> › <a href="/blog/">Blog</a> › Your CDN is fast for everyone but you — pin the edge that's fast for your machine</p>
   <h1>Your CDN is fast for everyone but you — pin the edge that's fast for your machine</h1>
   <p class="meta">2026-12-20</p>
-<p>Some pages load in a blink for your friends and crawl for you. Same site, same CDN, same day. Nothing is broken — you were simply handed one edge out of many, and yours happens to be the slow one from your network.</p>
-<p>You already know why you don't fix it: you can't see the other edges, you can't prove which one is faster, and you can't change what DNS gives you without breaking something.</p>
-<p>SpinIP removes all of it.</p>
+<p>Some sites load instantly for your friends and crawl for you. SpinIP shows you every edge that domain actually has, measures them from your machine with real traffic, and pins the fastest one.</p>
 <h2 id="see-the-whole-pool-your-domain-actually-has" tabindex="-1">See the whole pool your domain actually has</h2>
 <p>A multi-CDN domain answers with different edges depending on who asks. Your resolver shows you one family. Ask over DoH with client-subnet hints from several regions and both families show up — Cloudflare and Fastly, each winning somewhere. Both answers are correct; they answer different questions. The one you never get to see is the one that could have been fast for you.</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#79B8FF"> --yml</span></span>

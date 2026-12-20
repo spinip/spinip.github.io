@@ -6,11 +6,7 @@ group: guides
 order: 1
 ---
 
-Some pages load in a blink for your friends and crawl for you. Same site, same CDN, same day. Nothing is broken — you were simply handed one edge out of many, and yours happens to be the slow one from your network.
-
-You already know why you don't fix it: you can't see the other edges, you can't prove which one is faster, and you can't change what DNS gives you without breaking something.
-
-SpinIP removes all of it.
+Some sites load instantly for your friends and crawl for you. SpinIP shows you every edge that domain actually has, measures them from your machine with real traffic, and pins the fastest one.
 
 ## See the whole pool your domain actually has
 

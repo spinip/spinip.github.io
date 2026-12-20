@@ -6,11 +6,7 @@ group: guides
 order: 5
 ---
 
-A 40 GB patch should take ten minutes on your line. It takes forty, so you go make coffee.
-
-You already know why you don't fix it: the launcher never tells you which server it picked, you can't see the other ones, and the ones you could reach are usually fine — just not the one you were handed.
-
-The bytes are already sitting at another edge of the same domain. Finding it takes five minutes.
+A 40 GB patch should take ten minutes on your line, and it takes forty. The bytes are already at another edge of the same domain — finding it takes five minutes.
 
 ## Find the host your launcher is actually pulling from
 

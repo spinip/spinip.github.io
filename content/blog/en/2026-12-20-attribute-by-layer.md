@@ -6,11 +6,7 @@ group: guides
 order: 4
 ---
 
-Everything is green and one machine is still waiting. The vendor's status page is fine, your monitors are fine, and exactly one rack — or one office, or one CI pool — is stuck on exactly one dependency.
-
-You already know why this takes so long to sort out: the vendor's DNS needs minutes to rotate a degraded point of presence out, and every tool you have answers "it timed out", which tells you nothing about whose problem it is.
-
-SpinIP gives you the answer in one command, in seconds.
+Everything is green and one machine is still waiting. One command tells you, in seconds, whether the slow part is your side or theirs.
 
 ## One table, with the layer attached
 

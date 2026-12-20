@@ -6,7 +6,7 @@ group: notes
 order: 7
 ---
 
-Every CDN scheduler optimizes an average. A single machine lives on one path. The gap between those two facts is where the interesting failures live, and this batch was designed for four of them:
+Every CDN scheduler optimizes an average; a single machine lives on one path. This batch was built for four networks that live in that gap:
 
 1. [Your CDN is fast for everyone but you](/blog/2026-12-20-your-path-not-the-average/) — multi-CDN steering seen from one chair.
 2. [Your packets cross an ocean for no reason](/blog/2026-12-20-traffic-follows-billing/) — settlement detours and the locally-peered sibling range.

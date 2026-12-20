@@ -6,11 +6,7 @@ group: guides
 order: 2
 ---
 
-You pay for a fast connection and get a slow one. The provider's datacenter is in your city; the responses still arrive from Miami, Frankfurt or Singapore. Nothing is broken — the route your ISP bought for that address is simply a long one, and you have no say in it.
-
-You already know why you don't fix it: DNS only picks *which edge*, never *which route*, and nobody publishes a list of "the ranges that stay local".
-
-SpinIP finds them for you, by asking every address the provider announces.
+The CDN has a datacenter in your city and your traffic still arrives from another continent. SpinIP asks every address the provider announces and finds the range that stays local.
 
 ## Ask every announced address, from your chair
 

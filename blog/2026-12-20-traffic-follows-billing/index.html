@@ -169,9 +169,7 @@
   <p class="crumbs"><a href="/">SpinIP</a> › <a href="/blog/">Blog</a> › Your packets cross an ocean for no reason — pick the range that stays local</p>
   <h1>Your packets cross an ocean for no reason — pick the range that stays local</h1>
   <p class="meta">2026-12-20</p>
-<p>You pay for a fast connection and get a slow one. The provider's datacenter is in your city; the responses still arrive from Miami, Frankfurt or Singapore. Nothing is broken — the route your ISP bought for that address is simply a long one, and you have no say in it.</p>
-<p>You already know why you don't fix it: DNS only picks <em>which edge</em>, never <em>which route</em>, and nobody publishes a list of &quot;the ranges that stay local&quot;.</p>
-<p>SpinIP finds them for you, by asking every address the provider announces.</p>
+<p>The CDN has a datacenter in your city and your traffic still arrives from another continent. SpinIP asks every address the provider announces and finds the range that stays local.</p>
 <h2 id="ask-every-announced-address-from-your-chair" tabindex="-1">Ask every announced address, from your chair</h2>
 <p>Anycast means a provider announces the same address space from many datacenters, and those announcements are a knob it can turn per range. So two ranges of the same provider can land differently: the one your resolver hands you may ride the long haul while a sibling range is peered at your local exchange.</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#79B8FF"> --yml</span></span>

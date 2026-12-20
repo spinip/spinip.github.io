@@ -6,9 +6,7 @@ group: notes
 order: 10
 ---
 
-If a tool redirects your traffic, the list of addresses it scans is the whole trust story. So SpinIP takes that list from one place only: the provider's own published feed. Third-party aggregators drift, corrections lag for weeks, and nobody is accountable. A provider's own feed is the only source with a maintenance promise behind it.
-
-That shrinks the world fast. Most CDNs never publish their edge ranges at all — and of the ones that do, not every feed is usable.
+If a tool redirects your traffic, the list of addresses it scans is the whole trust story. SpinIP takes that list from one place only: the provider's own published feed — third-party aggregators drift, corrections lag for weeks, nobody is accountable.
 
 ## Four checks decide who gets in
 

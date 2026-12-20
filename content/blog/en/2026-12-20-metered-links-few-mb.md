@@ -6,11 +6,7 @@ group: guides
 order: 3
 ---
 
-On a metered connection, every "which server is fastest" question comes with a price tag. The usual answer — download a big file and see — can cost you a movie's worth of data before it tells you anything.
-
-You already know why tools don't offer a cheaper path: the download is what ranks speed, so everyone measures with a big download.
-
-SpinIP keeps the measurement and caps the download.
+On a metered link, "which server is fastest" comes with a price tag. SpinIP ranks every edge for a constant few MB — and the numbers that decide your case cost nothing.
 
 ## The numbers that decide your case are free
 

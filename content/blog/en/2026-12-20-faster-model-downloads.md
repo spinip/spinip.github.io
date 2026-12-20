@@ -6,11 +6,9 @@ group: guides
 order: 6
 ---
 
-A 30 GB checkpoint should land in minutes on a datacentre link. Instead it crawls, you kill it, you retry, and it crawls again — same edge, same path, same result.
+A 30 GB checkpoint should land in minutes on a datacentre link. Instead it crawls, you kill it, you retry, and it crawls again — same edge, same path.
 
-You already know why you don't fix it: the hub's CLI picks a host and never tells you which one, and a retry asks the same resolver the same question.
-
-The weights are already sitting at another edge of the same domain. One measurement fixes it — and because every model on that hub rides the same domain, it fixes your whole queue.
+One measurement fixes it, and because every model on that hub rides the same domain, it fixes your whole queue.
 
 ## Find the host the pull is actually using
 
