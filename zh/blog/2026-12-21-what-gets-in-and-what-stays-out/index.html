@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>我们扫的地址凭什么可信：四道关，和三家没过的厂商 — SpinIP</title>
+<meta name="description" content="spinip 会把赢家写进 /etc/hosts，所以候选清单就是全部的信任所在。四道关决定谁能进来；这一周有三家知名厂商没过；第三方整理的清单一律不抄。" />
+<link rel="canonical" href="https://spinip.github.io/zh/blog/2026-12-21-what-gets-in-and-what-stays-out/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:url" content="https://spinip.github.io/zh/blog/2026-12-21-what-gets-in-and-what-stays-out/" />
+<meta property="og:title" content="我们扫的地址凭什么可信：四道关，和三家没过的厂商 — SpinIP" />
+<meta property="og:description" content="spinip 会把赢家写进 /etc/hosts，所以候选清单就是全部的信任所在。四道关决定谁能进来；这一周有三家知名厂商没过；第三方整理的清单一律不抄。" />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+<meta property="og:image:alt" content="SpinIP" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="我们扫的地址凭什么可信：四道关，和三家没过的厂商 — SpinIP" />
+<meta name="twitter:description" content="spinip 会把赢家写进 /etc/hosts，所以候选清单就是全部的信任所在。四道关决定谁能进来；这一周有三家知名厂商没过；第三方整理的清单一律不抄。" />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-21-what-gets-in-and-what-stays-out/" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://spinip.github.io/#app",
+      "name": "SpinIP",
+      "url": "https://spinip.github.io/"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/zh/blog/2026-12-21-what-gets-in-and-what-stays-out/#post",
+      "headline": "我们扫的地址凭什么可信：四道关，和三家没过的厂商",
+      "description": "spinip 会把赢家写进 /etc/hosts，所以候选清单就是全部的信任所在。四道关决定谁能进来；这一周有三家知名厂商没过；第三方整理的清单一律不抄。",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "inLanguage": "zh",
+      "url": "https://spinip.github.io/zh/blog/2026-12-21-what-gets-in-and-what-stays-out/",
+      "author": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "isPartOf": {
+        "@id": "https://spinip.github.io/zh/blog/#blog"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/zh/blog/2026-12-21-what-gets-in-and-what-stays-out/#post"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://spinip.github.io/zh/blog/#blog",
+      "url": "https://spinip.github.io/zh/blog/",
+      "name": "SpinIP 博客",
+      "inLanguage": "zh",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://spinip.github.io/zh/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "我们扫的地址凭什么可信：四道关，和三家没过的厂商",
+          "item": "https://spinip.github.io/zh/blog/2026-12-21-what-gets-in-and-what-stays-out/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="top">
+  <button class="iconbtn" id="navtoggle" aria-expanded="true" aria-controls="sidebar" aria-label="展开或收起侧栏" title="展开或收起侧栏">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/zh/">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="#fb9b3d" />
+      <path d="M12 4.5 6.5 14h4l-1 5.5L17 10h-4.2z" fill="#17151d" />
+    </svg>
+    <span>SpinIP</span>
+    <span class="slash">/</span>
+    <span class="product">边缘钉子</span>
+  </a>
+  <nav aria-label="主导航">
+    <a href="/zh/">首页</a>
+    <a href="/zh/blog/" aria-current="page">博客</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub — SpinIP repository" rel="noopener">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="侧栏目录">
+  <nav class="side-nav" aria-label="侧栏目录">
+    <a class="item lvl1" href="/zh/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>首页</a>
+    <a class="item lvl1 current" href="/zh/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>博客</a>
+    <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>场景指南</span></button>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-your-path-not-the-average/">下载慢？把最快的那台 CDN 边缘钉给这台机器 —— 带宽 6.8 倍、握手快 1.7 倍（实测）</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-traffic-follows-billing/">同城有机房，流量却跨洋 —— 换一段地址，延迟 244ms → 12ms</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-metered-links-few-mb/">按流量计费？花 3.5 MB 排完所有候选 —— 不管你的链路多快</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-attribute-by-layer/">慢的是你，还是他们？一条命令，十秒见分晓 —— 默认答案 1800ms，兄弟候选 15ms</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏更新跑满带宽 —— 这几个下载域名，一条命令直接测</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-faster-model-downloads/">模型下载跑满带宽 —— Hugging Face 的下载域名，一条命令直接测</a>
+    <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>设计与结算</span></button>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-designing-for-one-machine/">为什么做了计量模式、厂商过滤和分层归因</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-what-the-meters-said/">交付那天，计量表说了什么 —— 承诺 2MB，实测 3.5MB</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则</a>
+    <a class="item lvl2" href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">八家 CDN，一道准入线 —— 为什么只有这八家</a>
+    <a class="item lvl2 current" href="/zh/blog/2026-12-21-what-gets-in-and-what-stays-out/">我们扫的地址凭什么可信：四道关，和三家没过的厂商</a>
+    <div class="sep"></div>
+    <p class="grouplabel">项目</p>
+    <a class="item lvl1 ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item lvl1 ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item lvl1 ext" href="/install.sh">安装脚本</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" tabindex="0"
+       aria-label="拖动调整侧栏宽度（左右方向键也可）" aria-valuemin="200" aria-valuemax="480" aria-valuenow="272"></div>
+</aside>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+  <p class="crumbs"><a href="/zh/">SpinIP</a> › <a href="/zh/blog/">博客</a> › 我们扫的地址凭什么可信：四道关，和三家没过的厂商</p>
+  <h1>我们扫的地址凭什么可信：四道关，和三家没过的厂商</h1>
+  <p class="meta">2026-12-21</p>
+<p>spinip 扫的那些地址，最后会写进你的 <code>/etc/hosts</code>。所以&quot;这份清单从哪来&quot;比&quot;扫得快不快&quot;重要得多。四道关决定谁能进来——这一周有三家知名厂商没过。</p>
+<h2 id="为什么要立这个规矩" tabindex="-1">为什么要立这个规矩</h2>
+<p>排名靠不靠得住，取决于它是从哪份清单里出来的。赢家会被写进 <code>/etc/hosts</code>，所以一份过期或错误的网段不只是给出一个难看的数字：它会把你的流量送到一个早就不服务这个域名的地址上，于是这个网站对你来说就打不开了。</p>
+<p>就因为这一个后果，清单绝不来自第三方；候选必须用域名自己的 SNI 应答过才有资格进排名；而不公布地址段的厂商，干脆不给预设——只给它域名测试。</p>
+<h2 id="四道关各自防的是什么" tabindex="-1">四道关，各自防的是什么</h2>
+<ol>
+<li><strong>官方。</strong> 由厂商自己发布，是厂商自己的产物。第三方聚合仓库会漂移，修正滞后几周，错了没人负责——过期网段会悄悄把你指到错的地方。</li>
+<li><strong>免登录。</strong> 一个每几小时自动重新验证、无人值守的工具持有不了凭据，所以要 token 的源我们没法长期保持诚实。</li>
+<li><strong>机器可读。</strong> JSON 或纯 CIDR 行——解析器直接读，不去抓随时会变形的 HTML。</li>
+<li><strong>对着现实验证过。</strong> 清单要和网络上实际提供的地址做比对，而且必须有一个<em>探针主机</em>：DNS 落在公布的网段里、证书在这些边缘上应答的 hostname。没有它，所有数字都是虚构的。</li>
+</ol>
+<h2 id="三家没过的和证据" tabindex="-1">三家没过的，和证据</h2>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>厂商</th>
+<th>我们查到的</th>
+<th>没过的是哪一道</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vercel</td>
+<td>官方文档明说不发布固定网段——出站地址是动态的，Static IPs 是按项目付费的功能</td>
+<td>官方源</td>
+</tr>
+<tr>
+<td>Netlify</td>
+<td>官方支持回复：&quot;我们没有公开的 IP 列表&quot;；而且构建、函数、代理三类流量各用一套会变的地址</td>
+<td>官方源</td>
+</tr>
+<tr>
+<td>GitLab</td>
+<td>两段 CIDR（<code>34.74.90.64/28</code>、<code>34.74.226.0/24</code>）写在文档正文里——不是机器可读——而且是<strong>出站</strong>段；gitlab.com 的入口本身是 Cloudflare</td>
+<td>机器可读，且不是服务边缘</td>
+</tr>
+</tbody>
+</table></div><p>2026-12-21 在大陆出口实测：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>vercel.com    on: ["cloudfront"]           5 个候选</span></span>
+<span class="line"><span>netlify.com   根路径 http 301              带宽测不了</span></span>
+<span class="line"><span>gitlab.com    probe failed (NoReachableCandidates)</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>三家都做不了预设。但三家都还能走<strong>域名测试</strong>——这是诚实的兜底：<code>spinip test vercel.com</code> 走 DoH 解析这个域名，把应答的边缘赛一遍，不需要任何公布清单。</p>
+<h2 id="第三方清单一律不抄" tabindex="-1">第三方清单一律不抄</h2>
+<p>有好几个项目在追踪这些网段，还定时刷新。我们不用，理由不是法务：一个聚合仓库没有维护承诺，过期的网段会悄悄把你的流量送到厂商早就不服务的地方。厂商不公布，答案就是&quot;域名测试&quot;，不是&quot;抄别人的猜测&quot;。</p>
+<h2 id="过线长什么样github" tabindex="-1">过线长什么样：GitHub</h2>
+<p><code>https://api.github.com/meta</code> 公布 <code>web</code> 段——115 个 IPv4 CIDR，GitHub 自己的产物、免登录、JSON。<code>github.com</code> 的 DNS 落在其中（<code>20.27.163.208/28</code>、<code>20.247.166.64/28</code>），证书在这些边缘上应答。四道关全过，所以 <code>github</code> 是预设，<code>spinip check code</code> 覆盖它。</p>
+<p>在这边实测：151 个候选里最优 11.2 Mb/s，DNS 默认 8.0 Mb/s。</p>
+<h2 id="你拿到什么" tabindex="-1">你拿到什么</h2>
+<ul>
+<li>一份只来自厂商自己的候选清单，四道关你都能自己复核。</li>
+<li>没过的厂商是点名写出来的，写清卡在哪一道、证据是什么——不是悄悄丢掉。</li>
+<li>一个仍然可用的兜底：没有公布清单的域名，走 <code>spinip test &lt;域名&gt;</code>。</li>
+</ul>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> site</span><span style="color:#6A737D">          # 内置库里有什么，以及每一条能测到什么</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#9ECBFF"> code</span><span style="color:#6A737D">    # github，同样四道关验过、同样可钉</span></span>
+<span class="line"></span></code></pre>
+<div class="more">
+  <a href="https://spinip.github.io/zh/">试试 SpinIP —— 把最快的边缘 IP 钉进 /etc/hosts</a>
+</div>
+
+  <nav class="postnav" aria-label="继续读">
+  <a class="back" href="/zh/blog/">← 返回博客</a>
+  <a href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/"><span class="k">上一篇</span>八家 CDN，一道准入线 —— 为什么只有这八家</a>
+  </nav>
+</article>
+</main>
+
+<aside class="outline-col" aria-label="本页">
+  <div class="outline-panel">
+    <p class="panelhead">本页</p>
+      <a class="item anchor" href="#为什么要立这个规矩">为什么要立这个规矩</a>
+      <a class="item anchor" href="#四道关各自防的是什么">四道关，各自防的是什么</a>
+      <a class="item anchor" href="#三家没过的和证据">三家没过的，和证据</a>
+      <a class="item anchor" href="#第三方清单一律不抄">第三方清单一律不抄</a>
+      <a class="item anchor" href="#过线长什么样github">过线长什么样：GitHub</a>
+      <a class="item anchor" href="#你拿到什么">你拿到什么</a>
+  </div>
+</aside>
+</div>
+
+<footer>
+  <p><a href="/zh/">SpinIP</a> · <a href="/zh/blog/">博客</a> · <a href="https://github.com/spinip/spinip" rel="noopener">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/" hreflang="en" lang="en">English</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+  var MIN_W = 200, MAX_W = 480, NARROW = '(max-width: 920px)';
+
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+  var toggle = document.getElementById('navtoggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var handle = document.getElementById('navresize');
+  var isNarrow = function () { return window.matchMedia(NARROW).matches; };
+
+  function currentWidth() {
+    var w = parseInt(get(WIDTH_KEY) || '', 10);
+    if (w >= MIN_W && w <= MAX_W) root.style.setProperty('--navw', w + 'px');
+    var applied = parseInt(root.style.getPropertyValue('--navw') || '', 10);
+    return applied || 272;
+  }
+
+  function syncToggle() {
+    var open = isNarrow()
+      ? body.classList.contains('nav-open')
+      : !body.classList.contains('nav-off');
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function setWidth(w) {
+    w = Math.min(MAX_W, Math.max(MIN_W, w));
+    root.style.setProperty('--navw', w + 'px');
+    set(WIDTH_KEY, String(w));
+    handle.setAttribute('aria-valuenow', String(w));
+  }
+
+  currentWidth();
+  if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
+  syncToggle();
+
+  // collapsible groups in the sidebar (mod-style): a chevron row per category
+  var GROUP_KEY = 'spinip-groups';
+  var groupRows = [].slice.call(sidebar.querySelectorAll('button.group'));
+  function setGroup(btn, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    var el = btn.nextElementSibling;
+    while (el && !el.classList.contains('group') && !el.classList.contains('sep') && !el.classList.contains('grouplabel')) {
+      el.hidden = !open;
+      el = el.nextElementSibling;
+    }
+  }
+  var groupState = {};
+  try { groupState = JSON.parse(localStorage.getItem(GROUP_KEY) || '{}') || {}; } catch (e) {}
+  groupRows.forEach(function (btn) {
+    var id = btn.getAttribute('data-group');
+    var open = groupState[id] !== false;
+    // the group that holds the current article stays open
+    if (btn.nextElementSibling && btn.nextElementSibling.classList.contains('current')) open = true;
+    setGroup(btn, open);
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('aria-expanded') !== 'true';
+      setGroup(btn, next);
+      groupState[id] = next;
+      try { localStorage.setItem(GROUP_KEY, JSON.stringify(groupState)); } catch (e) {}
+    });
+  });
+
+  toggle.addEventListener('click', function () {
+    if (isNarrow()) {
+      var open = body.classList.toggle('nav-open');
+      body.classList.remove('nav-off');
+      overlay.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      syncToggle();
+      if (open) {
+        var first = sidebar.querySelector('a');
+        if (first) first.focus();
+      } else {
+        toggle.focus();
+      }
+      return;
+    }
+    var off = body.classList.toggle('nav-off');
+    set(OFF_KEY, off ? '1' : '0');
+    syncToggle();
+  });
+
+  overlay.addEventListener('click', function () {
+    body.classList.remove('nav-open');
+    overlay.hidden = true;
+    document.documentElement.style.overflow = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+      body.classList.remove('nav-open');
+      overlay.hidden = true;
+      document.documentElement.style.overflow = '';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+
+  // drag to resize (pointer events: mouse, pen and touch)
+  var dragging = false;
+  handle.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    body.classList.add('resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  handle.addEventListener('pointermove', function (e) {
+    if (dragging) setWidth(e.clientX);
+  });
+  handle.addEventListener('pointerup', function (e) {
+    if (!dragging) return;
+    dragging = false;
+    body.classList.remove('resizing');
+    try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+  });
+  handle.addEventListener('pointercancel', function () {
+    dragging = false;
+    body.classList.remove('resizing');
+  });
+
+  // keyboard resize
+  handle.addEventListener('keydown', function (e) {
+    var w = currentWidth(), step = e.shiftKey ? 40 : 12;
+    if (e.key === 'ArrowLeft') { setWidth(w - step); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setWidth(w + step); e.preventDefault(); }
+  });
+
+  // keep other tabs in sync
+  window.addEventListener('storage', function (e) {
+    if (e.key === WIDTH_KEY && e.newValue) {
+      var w = parseInt(e.newValue, 10);
+      if (w >= MIN_W && w <= MAX_W) {
+        root.style.setProperty('--navw', w + 'px');
+        handle.setAttribute('aria-valuenow', String(w));
+      }
+    }
+    if (e.key === OFF_KEY && !isNarrow()) {
+      body.classList.toggle('nav-off', e.newValue === '1');
+      syncToggle();
+    }
+  });
+
+  // copy buttons: the install one-liner
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy');
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var old = btn.textContent;
+    btn.textContent = btn.getAttribute('data-copied') || 'Copied';
+    setTimeout(function () { btn.textContent = old; }, 1600);
+  });
+
+  // anchor targets: focus them so keyboard and screen readers follow
+  function focusHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) el.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', focusHash);
+  focusHash();
+
+  var sideNav = sidebar.querySelector('.side-nav');
+
+  // keep the reader's place in the sidebar across pages (the tree shape is
+  // constant, so the same scrollTop puts every entry at the same y)
+  var SCROLL_KEY = 'spinip-nav-scroll';
+  if (sideNav) {
+    try {
+      var savedScroll = parseInt(sessionStorage.getItem(SCROLL_KEY) || '0', 10);
+      if (savedScroll > 0) sideNav.scrollTop = savedScroll;
+    } catch (e) {}
+    var scrollTimer = null;
+    sideNav.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        try { sessionStorage.setItem(SCROLL_KEY, String(sideNav.scrollTop)); } catch (e) {}
+      }, 120);
+    });
+  }
+
+  // scroll spy: highlight the section you are reading
+  var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
+  if (anchors.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible[en.target.id] = en.isIntersecting;
+        if (en.isIntersecting) {
+          anchors.forEach(function (a) { a.classList.remove('current'); });
+          var a = byId[en.target.id];
+          if (a) a.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+    [].slice.call(document.querySelectorAll('main h2[id], main h3[id]')).forEach(function (h) { io.observe(h); });
+  }
+})();
+</script>
+
+</body>
+</html>

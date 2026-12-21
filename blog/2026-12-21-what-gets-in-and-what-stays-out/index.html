@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Why you can trust the addresses we scan — four gates, and three providers that failed them — SpinIP</title>
+<meta name="description" content="spinip writes winners into /etc/hosts, so the candidate list is the whole trust story. Four gates decide who gets in, three well-known providers failed them this week, and nothing is ever copied from a third-party list." />
+<link rel="canonical" href="https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="SpinIP" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SpinIP" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:url" content="https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/" />
+<meta property="og:title" content="Why you can trust the addresses we scan — four gates, and three providers that failed them — SpinIP" />
+<meta property="og:description" content="spinip writes winners into /etc/hosts, so the candidate list is the whole trust story. Four gates decide who gets in, three well-known providers failed them this week, and nothing is ever copied from a third-party list." />
+<meta property="og:image" content="https://spinip.github.io/assets/favicon.svg" />
+<meta property="og:image:alt" content="SpinIP" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Why you can trust the addresses we scan — four gates, and three providers that failed them — SpinIP" />
+<meta name="twitter:description" content="spinip writes winners into /etc/hosts, so the candidate list is the whole trust story. Four gates decide who gets in, three well-known providers failed them this week, and nothing is ever copied from a third-party list." />
+
+<link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://spinip.github.io/llms.txt" />
+<link rel="alternate" hreflang="en" href="https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://spinip.github.io/zh/blog/2026-12-21-what-gets-in-and-what-stays-out/" />
+<link rel="alternate" hreflang="x-default" href="https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://spinip.github.io/#app",
+      "name": "SpinIP",
+      "url": "https://spinip.github.io/"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/#post",
+      "headline": "Why you can trust the addresses we scan — four gates, and three providers that failed them",
+      "description": "spinip writes winners into /etc/hosts, so the candidate list is the whole trust story. Four gates decide who gets in, three well-known providers failed them this week, and nothing is ever copied from a third-party list.",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "inLanguage": "en",
+      "url": "https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/",
+      "author": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      },
+      "isPartOf": {
+        "@id": "https://spinip.github.io/blog/#blog"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/#post"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://spinip.github.io/blog/#blog",
+      "url": "https://spinip.github.io/blog/",
+      "name": "SpinIP Blog",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://spinip.github.io/#app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SpinIP",
+          "item": "https://spinip.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://spinip.github.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why you can trust the addresses we scan — four gates, and three providers that failed them",
+          "item": "https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <button class="iconbtn" id="navtoggle" aria-expanded="true" aria-controls="sidebar" aria-label="Toggle sidebar" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </svg>
+  </button>
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="#fb9b3d" />
+      <path d="M12 4.5 6.5 14h4l-1 5.5L17 10h-4.2z" fill="#17151d" />
+    </svg>
+    <span>SpinIP</span>
+    <span class="slash">/</span>
+    <span class="product">Edge Pinner</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/blog/" aria-current="page">Blog</a>
+  </nav>
+  <a class="iconbtn" href="https://github.com/spinip/spinip" title="GitHub — https://github.com/spinip/spinip" aria-label="GitHub — SpinIP repository" rel="noopener">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  </a>
+  <a class="langswitch" href="https://spinip.github.io/zh/blog/2026-12-21-what-gets-in-and-what-stays-out/" hreflang="zh" lang="zh" aria-label="切换到中文">中文</a>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Sidebar">
+  <nav class="side-nav" aria-label="Sidebar">
+    <a class="item lvl1" href="/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5a1 1 0 0 1-1 1h-3V10h-4v4.5h-3a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>Home</a>
+    <a class="item lvl1 current" href="/blog/"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-linecap="round"/></svg>Blog</a>
+    <button class="item group" data-group="guides" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Field guides</span></button>
+    <a class="item lvl2" href="/blog/2026-12-20-your-path-not-the-average/">Slow downloads? Pin the fastest CDN edge to this machine — 6.8× bandwidth, 1.7× faster handshakes (measured)</a>
+    <a class="item lvl2" href="/blog/2026-12-20-traffic-follows-billing/">Your traffic crosses an ocean for no reason — switch ranges, 244 ms → 12 ms</a>
+    <a class="item lvl2" href="/blog/2026-12-20-metered-links-few-mb/">On a metered link, rank every edge for 3.5 MB — whatever your link speed</a>
+    <a class="item lvl2" href="/blog/2026-12-20-attribute-by-layer/">Slow: you or them? One command, ten seconds — 1800 ms default vs 15 ms siblings</a>
+    <a class="item lvl2" href="/blog/2026-12-20-faster-game-downloads/">Game updates at full bandwidth — these download hosts, one command each</a>
+    <a class="item lvl2" href="/blog/2026-12-20-faster-model-downloads/">Model downloads at full bandwidth — Hugging Face's download hosts, one command each</a>
+    <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Design &amp; ship notes</span></button>
+    <a class="item lvl2" href="/blog/2026-12-20-designing-for-one-machine/">Why we built a metered mode, a provider filter and layer attribution</a>
+    <a class="item lvl2" href="/blog/2026-12-20-what-the-meters-said/">What the meters said when we shipped — we promised 2 MB, measured 3.5 MB</a>
+    <a class="item lvl2" href="/blog/2026-12-20-pin-what-you-measured/">What a pin can and cannot break — and the rule that keeps it safe</a>
+    <a class="item lvl2" href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">Eight CDNs, one admission bar — why only these eight</a>
+    <a class="item lvl2 current" href="/blog/2026-12-21-what-gets-in-and-what-stays-out/">Why you can trust the addresses we scan — four gates, and three providers that failed them</a>
+    <div class="sep"></div>
+    <p class="grouplabel">Project</p>
+    <a class="item lvl1 ext" href="https://github.com/spinip/spinip">GitHub</a>
+    <a class="item lvl1 ext" href="https://github.com/spinip/spinip/releases">Releases</a>
+    <a class="item lvl1 ext" href="/install.sh">Install script</a>
+  </nav>
+  <div class="ad">
+    <div class="slot" id="adslot" data-ad-slot="carbon"></div>
+  </div>
+  <div class="navresize" id="navresize" role="separator" aria-orientation="vertical" tabindex="0"
+       aria-label="Resize the sidebar (arrow keys work too)" aria-valuemin="200" aria-valuemax="480" aria-valuenow="272"></div>
+</aside>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+  <p class="crumbs"><a href="/">SpinIP</a> › <a href="/blog/">Blog</a> › Why you can trust the addresses we scan — four gates, and three providers that failed them</p>
+  <h1>Why you can trust the addresses we scan — four gates, and three providers that failed them</h1>
+  <p class="meta">2026-12-21</p>
+<p>The addresses spinip scans end up in your <code>/etc/hosts</code>, so where that list comes from matters more than how fast the scan runs. Four gates decide who gets in — and this week three well-known providers failed them.</p>
+<h2 id="why-this-discipline-exists-at-all" tabindex="-1">Why this discipline exists at all</h2>
+<p>A ranking is only as safe as the list it came from. The winner gets written into <code>/etc/hosts</code>, so a stale or wrong range does not merely produce a bad number: it sends your traffic to an address that no longer serves that name, and the site stops answering for you.</p>
+<p>That single consequence is why the list never comes from a third party, why a candidate must answer with the domain's own SNI before it can rank, and why a provider that publishes nothing simply does not get a preset — it gets a domain test instead.</p>
+<h2 id="the-four-gates-and-what-each-one-protects-you-from" tabindex="-1">The four gates, and what each one protects you from</h2>
+<ol>
+<li><strong>Official.</strong> Published by the provider itself, as its own artifact. A third-party aggregator drifts, corrections lag for weeks, and nobody is accountable when it is wrong — so a stale range would silently point you at the wrong place.</li>
+<li><strong>No login.</strong> An unattended tool that re-verifies every few hours cannot hold credentials, so a feed behind a token is a feed we cannot keep honest.</li>
+<li><strong>Machine-readable.</strong> JSON or plain CIDR lines — a parser reads it, nobody scrapes HTML that changes shape without notice.</li>
+<li><strong>Verified against reality.</strong> The list is diffed against what the network actually serves, and there must be a <em>probe host</em>: a hostname whose DNS lands inside the published ranges and whose certificate answers on those edges. Without it, every number would be fiction.</li>
+</ol>
+<h2 id="three-that-failed-and-the-evidence" tabindex="-1">Three that failed, and the evidence</h2>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>provider</th>
+<th>what we found</th>
+<th>gate it failed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vercel</td>
+<td>their own docs say they publish no fixed range — outbound addresses are dynamic, Static IPs are a paid per-project feature</td>
+<td>official feed</td>
+</tr>
+<tr>
+<td>Netlify</td>
+<td>support: &quot;we do not have a public list of IP addresses to share&quot;, and build / function / proxy traffic each uses a different, changing set</td>
+<td>official feed</td>
+</tr>
+<tr>
+<td>GitLab</td>
+<td>two CIDRs (<code>34.74.90.64/28</code>, <code>34.74.226.0/24</code>) written in prose on a docs page — not machine-readable — and they are <em>outbound</em> ranges; gitlab.com itself is fronted by Cloudflare</td>
+<td>machine-readable, and not the serving edges</td>
+</tr>
+</tbody>
+</table></div><p>Measured on 2026-12-21 from a mainland-China connection:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>vercel.com    on: ["cloudfront"]           5 candidates</span></span>
+<span class="line"><span>netlify.com   root answers http 301        bandwidth not measurable</span></span>
+<span class="line"><span>gitlab.com    probe failed (NoReachableCandidates)</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>None of the three can be a preset. All three still work as a <strong>domain test</strong>, which is the honest fallback: <code>spinip test vercel.com</code> resolves the domain over DoH and races whatever edges answer — no published list required.</p>
+<h2 id="we-never-copy-a-third-party-list" tabindex="-1">We never copy a third-party list</h2>
+<p>Several projects track these ranges and refresh them on a schedule. We do not use them, and the reason is not legal: an aggregator has no maintenance promise, so a stale range silently sends your traffic somewhere the provider no longer serves. If a provider does not publish, the answer is &quot;domain test&quot;, not &quot;someone else's guess&quot;.</p>
+<h2 id="what-passing-looks-like-github" tabindex="-1">What passing looks like: GitHub</h2>
+<p><code>https://api.github.com/meta</code> publishes a <code>web</code> section — 115 IPv4 CIDRs, GitHub's own artifact, no login, JSON. <code>github.com</code> resolves inside them (<code>20.27.163.208/28</code>, <code>20.247.166.64/28</code>) and its certificate answers on those edges. All four gates pass, so <code>github</code> is a preset and <code>spinip check code</code> covers it.</p>
+<p>Measured here: best 11.2 Mb/s against the DNS default's 8.0 Mb/s, over 151 candidates.</p>
+<h2 id="what-you-walk-away-with" tabindex="-1">What you walk away with</h2>
+<ul>
+<li>A candidate list that comes only from the provider itself, behind four gates you can re-check.</li>
+<li>Providers that fail are named, with the gate they failed and the evidence — not quietly dropped.</li>
+<li>A fallback that still works: <code>spinip test &lt;domain&gt;</code> for anything without a published list.</li>
+</ul>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> site</span><span style="color:#6A737D">          # what is in the built-in library, and what each entry can measure</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#9ECBFF"> code</span><span style="color:#6A737D">    # github, verified and pinned behind the same four gates</span></span>
+<span class="line"></span></code></pre>
+<div class="more">
+  <a href="https://spinip.github.io/">Try SpinIP — speed-pin the fastest edge IPs</a>
+</div>
+
+  <nav class="postnav" aria-label="Keep reading">
+  <a class="back" href="/blog/">← Back to the blog</a>
+  <a href="/blog/2026-12-20-how-spinip-picks-cdn-presets/"><span class="k">Previous</span>Eight CDNs, one admission bar — why only these eight</a>
+  </nav>
+</article>
+</main>
+
+<aside class="outline-col" aria-label="On this page">
+  <div class="outline-panel">
+    <p class="panelhead">On this page</p>
+      <a class="item anchor" href="#why-this-discipline-exists-at-all">Why this discipline exists at all</a>
+      <a class="item anchor" href="#the-four-gates-and-what-each-one-protects-you-from">The four gates, and what each one protects you from</a>
+      <a class="item anchor" href="#three-that-failed-and-the-evidence">Three that failed, and the evidence</a>
+      <a class="item anchor" href="#we-never-copy-a-third-party-list">We never copy a third-party list</a>
+      <a class="item anchor" href="#what-passing-looks-like-github">What passing looks like: GitHub</a>
+      <a class="item anchor" href="#what-you-walk-away-with">What you walk away with</a>
+  </div>
+</aside>
+</div>
+
+<footer>
+  <p><a href="/">SpinIP</a> · <a href="/blog/">Blog</a> · <a href="https://github.com/spinip/spinip" rel="noopener">GitHub</a> · MIT License · © 2026 SpinIP contributors · <a href="https://spinip.github.io/zh/blog/2026-12-21-what-gets-in-and-what-stays-out/" hreflang="zh" lang="zh">中文</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, body = document.body;
+  var WIDTH_KEY = 'spinip-navw', OFF_KEY = 'spinip-nav-off';
+  var MIN_W = 200, MAX_W = 480, NARROW = '(max-width: 920px)';
+
+  function get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function set(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+  var toggle = document.getElementById('navtoggle');
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var handle = document.getElementById('navresize');
+  var isNarrow = function () { return window.matchMedia(NARROW).matches; };
+
+  function currentWidth() {
+    var w = parseInt(get(WIDTH_KEY) || '', 10);
+    if (w >= MIN_W && w <= MAX_W) root.style.setProperty('--navw', w + 'px');
+    var applied = parseInt(root.style.getPropertyValue('--navw') || '', 10);
+    return applied || 272;
+  }
+
+  function syncToggle() {
+    var open = isNarrow()
+      ? body.classList.contains('nav-open')
+      : !body.classList.contains('nav-off');
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function setWidth(w) {
+    w = Math.min(MAX_W, Math.max(MIN_W, w));
+    root.style.setProperty('--navw', w + 'px');
+    set(WIDTH_KEY, String(w));
+    handle.setAttribute('aria-valuenow', String(w));
+  }
+
+  currentWidth();
+  if (get(OFF_KEY) === '1' && !isNarrow()) body.classList.add('nav-off');
+  syncToggle();
+
+  // collapsible groups in the sidebar (mod-style): a chevron row per category
+  var GROUP_KEY = 'spinip-groups';
+  var groupRows = [].slice.call(sidebar.querySelectorAll('button.group'));
+  function setGroup(btn, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    var el = btn.nextElementSibling;
+    while (el && !el.classList.contains('group') && !el.classList.contains('sep') && !el.classList.contains('grouplabel')) {
+      el.hidden = !open;
+      el = el.nextElementSibling;
+    }
+  }
+  var groupState = {};
+  try { groupState = JSON.parse(localStorage.getItem(GROUP_KEY) || '{}') || {}; } catch (e) {}
+  groupRows.forEach(function (btn) {
+    var id = btn.getAttribute('data-group');
+    var open = groupState[id] !== false;
+    // the group that holds the current article stays open
+    if (btn.nextElementSibling && btn.nextElementSibling.classList.contains('current')) open = true;
+    setGroup(btn, open);
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('aria-expanded') !== 'true';
+      setGroup(btn, next);
+      groupState[id] = next;
+      try { localStorage.setItem(GROUP_KEY, JSON.stringify(groupState)); } catch (e) {}
+    });
+  });
+
+  toggle.addEventListener('click', function () {
+    if (isNarrow()) {
+      var open = body.classList.toggle('nav-open');
+      body.classList.remove('nav-off');
+      overlay.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      syncToggle();
+      if (open) {
+        var first = sidebar.querySelector('a');
+        if (first) first.focus();
+      } else {
+        toggle.focus();
+      }
+      return;
+    }
+    var off = body.classList.toggle('nav-off');
+    set(OFF_KEY, off ? '1' : '0');
+    syncToggle();
+  });
+
+  overlay.addEventListener('click', function () {
+    body.classList.remove('nav-open');
+    overlay.hidden = true;
+    document.documentElement.style.overflow = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+      body.classList.remove('nav-open');
+      overlay.hidden = true;
+      document.documentElement.style.overflow = '';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+
+  // drag to resize (pointer events: mouse, pen and touch)
+  var dragging = false;
+  handle.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    body.classList.add('resizing');
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  handle.addEventListener('pointermove', function (e) {
+    if (dragging) setWidth(e.clientX);
+  });
+  handle.addEventListener('pointerup', function (e) {
+    if (!dragging) return;
+    dragging = false;
+    body.classList.remove('resizing');
+    try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+  });
+  handle.addEventListener('pointercancel', function () {
+    dragging = false;
+    body.classList.remove('resizing');
+  });
+
+  // keyboard resize
+  handle.addEventListener('keydown', function (e) {
+    var w = currentWidth(), step = e.shiftKey ? 40 : 12;
+    if (e.key === 'ArrowLeft') { setWidth(w - step); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { setWidth(w + step); e.preventDefault(); }
+  });
+
+  // keep other tabs in sync
+  window.addEventListener('storage', function (e) {
+    if (e.key === WIDTH_KEY && e.newValue) {
+      var w = parseInt(e.newValue, 10);
+      if (w >= MIN_W && w <= MAX_W) {
+        root.style.setProperty('--navw', w + 'px');
+        handle.setAttribute('aria-valuenow', String(w));
+      }
+    }
+    if (e.key === OFF_KEY && !isNarrow()) {
+      body.classList.toggle('nav-off', e.newValue === '1');
+      syncToggle();
+    }
+  });
+
+  // copy buttons: the install one-liner
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy');
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+    var old = btn.textContent;
+    btn.textContent = btn.getAttribute('data-copied') || 'Copied';
+    setTimeout(function () { btn.textContent = old; }, 1600);
+  });
+
+  // anchor targets: focus them so keyboard and screen readers follow
+  function focusHash() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) el.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', focusHash);
+  focusHash();
+
+  var sideNav = sidebar.querySelector('.side-nav');
+
+  // keep the reader's place in the sidebar across pages (the tree shape is
+  // constant, so the same scrollTop puts every entry at the same y)
+  var SCROLL_KEY = 'spinip-nav-scroll';
+  if (sideNav) {
+    try {
+      var savedScroll = parseInt(sessionStorage.getItem(SCROLL_KEY) || '0', 10);
+      if (savedScroll > 0) sideNav.scrollTop = savedScroll;
+    } catch (e) {}
+    var scrollTimer = null;
+    sideNav.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        try { sessionStorage.setItem(SCROLL_KEY, String(sideNav.scrollTop)); } catch (e) {}
+      }, 120);
+    });
+  }
+
+  // scroll spy: highlight the section you are reading
+  var anchors = [].slice.call(document.querySelectorAll('.outline-panel a.anchor'));
+  if (anchors.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    anchors.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible[en.target.id] = en.isIntersecting;
+        if (en.isIntersecting) {
+          anchors.forEach(function (a) { a.classList.remove('current'); });
+          var a = byId[en.target.id];
+          if (a) a.classList.add('current');
+        }
+      });
+    }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+    [].slice.call(document.querySelectorAll('main h2[id], main h3[id]')).forEach(function (h) { io.observe(h); });
+  }
+})();
+</script>
+
+</body>
+</html>
