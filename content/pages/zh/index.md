@@ -9,6 +9,7 @@ desc: "SpinIP 从你自己的机器上测出哪个 CDN 边缘最快 —— TCP �
     <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
     <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="已复制">复制</button>
   </div>
+  <p class="alt-install">也可以从你语言的仓库装：<code>cargo install spinip</code> —— Rust，<a href="https://crates.io/crates/spinip">crates.io</a> · <code>go install github.com/spinip/spinip/golang/cmd/spinip@latest</code> —— Go</p>
   <div class="hero-points">
     <div class="point"><span class="ic">●</span> 下载、网页、图片、模型 —— 走 CDN 的都受益</div>
     <div class="point"><span class="ic">●</span> 不改路由器，不装后台服务，跑完就退出</div>
