@@ -41,11 +41,11 @@ rows:
 
 ```text
 cloudflare — top 15 edge IPs · cached · 8m ago
-  ├─ ⚡ best 172.64.38.246      197ms    5.0MB/s SIN
-  ├─ alt    162.159.0.139      133ms    7.6MB/s SIN
-  ├─ alt    172.64.149.89      321ms   10.9MB/s SIN
-  └─ 🌐 dns 172.66.0.218       339ms    0.7MB/s SJC
-  ⚡ pinned vs dns default · tls 1.7× faster (197 vs 339 ms) · bandwidth 6.8× more (5.0 vs 0.7 MB/s)
+  ├─ ⚡ best 172.64.38.246      197ms    5.0Mb/s SIN
+  ├─ alt    162.159.0.139      133ms    7.6Mb/s SIN
+  ├─ alt    172.64.149.89      321ms   10.9Mb/s SIN
+  └─ 🌐 dns 172.66.0.218       339ms    0.7Mb/s SJC
+  ⚡ pinned vs dns default · tls 1.7× faster (197 vs 339 ms) · bandwidth 6.8× more (5.0 vs 0.7 Mb/s)
 ```
 
 你的数字会不一样——这正是重点：你量的是你自己的路径。

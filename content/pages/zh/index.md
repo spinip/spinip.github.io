@@ -4,7 +4,7 @@ desc: "SpinIP 从你自己的机器上测出哪个 CDN 边缘最快 —— TCP �
 ---
 
 <div class="hero">
-  <h1>同一个文件，下载快 6.8 倍 —— 一条命令，不用改路由器<br /><span class="accent">带宽 0.7 → 5.0 MB/s，响应 339ms → 197ms（实测）</span></h1>
+  <h1>同一个文件，下载快 6.8 倍 —— 一条命令，不用改路由器<br /><span class="accent">带宽 0.7 → 5.0 Mb/s，响应 339ms → 197ms（实测）</span></h1>
   <div class="installbox">
     <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
     <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="已复制">复制</button>

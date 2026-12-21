@@ -46,7 +46,7 @@
       "headline": "Slow downloads? Pin the fastest CDN edge to this machine — 6.8× bandwidth, 1.7× faster handshakes (measured)",
       "description": "You were handed one edge out of many, and it is the slow one. SpinIP shows the whole candidate pool, measures it from your chair, and pins the winner.",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-21",
       "inLanguage": "en",
       "url": "https://spinip.github.io/blog/2026-12-20-your-path-not-the-average/",
       "author": {
@@ -188,11 +188,11 @@
 <p><code>baseline</code> is what DNS gave you, measured the same way as everything else. The rows are what else was on offer. The gap between them is what you have been paying for nothing.</p>
 <p>Here is the same thing on a real machine, pinned against the DNS default:</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>cloudflare — top 15 edge IPs · cached · 8m ago</span></span>
-<span class="line"><span>  ├─ ⚡ best 172.64.38.246      197ms    5.0MB/s SIN</span></span>
-<span class="line"><span>  ├─ alt    162.159.0.139      133ms    7.6MB/s SIN</span></span>
-<span class="line"><span>  ├─ alt    172.64.149.89      321ms   10.9MB/s SIN</span></span>
-<span class="line"><span>  └─ 🌐 dns 172.66.0.218       339ms    0.7MB/s SJC</span></span>
-<span class="line"><span>  ⚡ pinned vs dns default · tls 1.7× faster (197 vs 339 ms) · bandwidth 6.8× more (5.0 vs 0.7 MB/s)</span></span>
+<span class="line"><span>  ├─ ⚡ best 172.64.38.246      197ms    5.0Mb/s SIN</span></span>
+<span class="line"><span>  ├─ alt    162.159.0.139      133ms    7.6Mb/s SIN</span></span>
+<span class="line"><span>  ├─ alt    172.64.149.89      321ms   10.9Mb/s SIN</span></span>
+<span class="line"><span>  └─ 🌐 dns 172.66.0.218       339ms    0.7Mb/s SJC</span></span>
+<span class="line"><span>  ⚡ pinned vs dns default · tls 1.7× faster (197 vs 339 ms) · bandwidth 6.8× more (5.0 vs 0.7 Mb/s)</span></span>
 <span class="line"><span></span></span></code></pre>
 <p>Your numbers will differ — that is the point. You are measuring your own path.</p>
 <h2 id="want-one-cdn-only-it-still-has-to-win-on-speed" tabindex="-1">Want one CDN only? It still has to win on speed</h2>

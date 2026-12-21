@@ -46,7 +46,7 @@
       "headline": "下载慢？把最快的那台 CDN 边缘钉给这台机器 —— 带宽 6.8 倍、握手快 1.7 倍（实测）",
       "description": "解析器只给了你其中一台边缘，而它恰好是慢的那台。SpinIP 把候选池全测一遍，把赢家钉住。",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-21",
       "inLanguage": "zh",
       "url": "https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/",
       "author": {
@@ -188,11 +188,11 @@
 <p><code>baseline</code> 是 DNS 分给你的那台，用和其他所有候选一样的方式测出来；<code>rows</code> 是本来还有得选的。两者之间的差距，就是你一直在白付的钱。</p>
 <p>同一件事在真实机器上的样子，钉住的那台对上 DNS 默认答案：</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>cloudflare — top 15 edge IPs · cached · 8m ago</span></span>
-<span class="line"><span>  ├─ ⚡ best 172.64.38.246      197ms    5.0MB/s SIN</span></span>
-<span class="line"><span>  ├─ alt    162.159.0.139      133ms    7.6MB/s SIN</span></span>
-<span class="line"><span>  ├─ alt    172.64.149.89      321ms   10.9MB/s SIN</span></span>
-<span class="line"><span>  └─ 🌐 dns 172.66.0.218       339ms    0.7MB/s SJC</span></span>
-<span class="line"><span>  ⚡ pinned vs dns default · tls 1.7× faster (197 vs 339 ms) · bandwidth 6.8× more (5.0 vs 0.7 MB/s)</span></span>
+<span class="line"><span>  ├─ ⚡ best 172.64.38.246      197ms    5.0Mb/s SIN</span></span>
+<span class="line"><span>  ├─ alt    162.159.0.139      133ms    7.6Mb/s SIN</span></span>
+<span class="line"><span>  ├─ alt    172.64.149.89      321ms   10.9Mb/s SIN</span></span>
+<span class="line"><span>  └─ 🌐 dns 172.66.0.218       339ms    0.7Mb/s SJC</span></span>
+<span class="line"><span>  ⚡ pinned vs dns default · tls 1.7× faster (197 vs 339 ms) · bandwidth 6.8× more (5.0 vs 0.7 Mb/s)</span></span>
 <span class="line"><span></span></span></code></pre>
 <p>你的数字会不一样——这正是重点：你量的是你自己的路径。</p>
 <h2 id="只想用某一家-cdn它照样得跑赢才算" tabindex="-1">只想用某一家 CDN？它照样得跑赢才算</h2>

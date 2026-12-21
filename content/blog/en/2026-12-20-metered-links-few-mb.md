@@ -40,7 +40,7 @@ Every download is capped at the first 64 KiB, the baseline included, so both sid
 We measured against real interface counters, because that is what your bill counts:
 
 - A full lite scan: **2.8 MB down, 0.7 MB up** — framing, TLS records, ACKs and retransmits included.
-- A full scan on the same link, same minute: 3.5 MB down — barely more, *because the local edges were modest that hour*. That comparison flatters the full mode: its cost is unbounded (a couple of 20 MB/s finalists push it to 100–300 MB), while lite's is a ceiling that does not move with link speed.
+- A full scan on the same link, same minute: 3.5 MB down — barely more, *because the local edges were modest that hour*. That comparison flatters the full mode: its cost is unbounded (a couple of 20 Mb/s finalists push it to 100–300 MB), while lite's is a ceiling that does not move with link speed.
 
 So the promise is "a few MB on the wire" — the unit your bill uses, at a price your pipe does not change.
 

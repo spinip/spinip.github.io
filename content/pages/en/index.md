@@ -4,7 +4,7 @@ desc: "SpinIP measures which CDN edge is fastest from your own machine — TCP c
 ---
 
 <div class="hero">
-  <h1>The same file downloads 6.8× faster — one command, no router changes<br /><span class="accent">Bandwidth 0.7 → 5.0 MB/s, handshakes 339 ms → 197 ms (measured)</span></h1>
+  <h1>The same file downloads 6.8× faster — one command, no router changes<br /><span class="accent">Bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (measured)</span></h1>
   <div class="installbox">
     <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
     <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="Copied">Copy</button>
