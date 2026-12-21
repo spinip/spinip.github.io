@@ -48,7 +48,15 @@ cloudflare — top 15 edge IPs · cached · 8m ago
   ⚡ pinned vs dns default · tls 1.7× faster (197 vs 339 ms) · bandwidth 6.8× more (5.0 vs 0.7 Mb/s)
 ```
 
-你的数字会不一样——这正是重点：你量的是你自己的路径。
+同一份构建，在 GitHub Actions 的美国西部 runner（Azure centralus）上量到的是：
+
+```text
+cdn.jsdelivr.net /npm/vue@3/dist/vue.global.js — 6 个候选 · on cloudflare + fastly
+  dns 默认 151.101.65.229   257.5 Mb/s  BFI
+  ⚡ best  104.16.180.112   321.7 Mb/s  SEA
+```
+
+换一条网络，数字就换一套——这正是重点：你量的是你自己的路径。
 
 ## 只想用某一家 CDN？它照样得跑赢才算
 

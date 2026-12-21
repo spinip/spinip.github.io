@@ -194,7 +194,12 @@
 <span class="line"><span>  └─ 🌐 dns 172.66.0.218       339ms    0.7Mb/s SJC</span></span>
 <span class="line"><span>  ⚡ pinned vs dns default · tls 1.7× faster (197 vs 339 ms) · bandwidth 6.8× more (5.0 vs 0.7 Mb/s)</span></span>
 <span class="line"><span></span></span></code></pre>
-<p>Your numbers will differ — that is the point. You are measuring your own path.</p>
+<p>The same build, measured from a GitHub Actions runner in US West (Azure centralus):</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>cdn.jsdelivr.net /npm/vue@3/dist/vue.global.js — 6 candidates · on cloudflare + fastly</span></span>
+<span class="line"><span>  dns default 151.101.65.229   257.5 Mb/s  BFI</span></span>
+<span class="line"><span>  ⚡ best    104.16.180.112   321.7 Mb/s  SEA</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>Different network, different numbers — that is the point. You are measuring your own path.</p>
 <h2 id="want-one-cdn-only-it-still-has-to-win-on-speed" tabindex="-1">Want one CDN only? It still has to win on speed</h2>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#79B8FF"> --prefer</span><span style="color:#9ECBFF"> cloudflare</span></span>
 <span class="line"><span style="color:#6A737D"># note: prefer cloudflare: kept 2/6 candidates</span></span>

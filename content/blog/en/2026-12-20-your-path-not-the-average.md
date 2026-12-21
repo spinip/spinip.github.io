@@ -48,7 +48,15 @@ cloudflare — top 15 edge IPs · cached · 8m ago
   ⚡ pinned vs dns default · tls 1.7× faster (197 vs 339 ms) · bandwidth 6.8× more (5.0 vs 0.7 Mb/s)
 ```
 
-Your numbers will differ — that is the point. You are measuring your own path.
+The same build, measured from a GitHub Actions runner in US West (Azure centralus):
+
+```text
+cdn.jsdelivr.net /npm/vue@3/dist/vue.global.js — 6 candidates · on cloudflare + fastly
+  dns default 151.101.65.229   257.5 Mb/s  BFI
+  ⚡ best    104.16.180.112   321.7 Mb/s  SEA
+```
+
+Different network, different numbers — that is the point. You are measuring your own path.
 
 ## Want one CDN only? It still has to win on speed
 
