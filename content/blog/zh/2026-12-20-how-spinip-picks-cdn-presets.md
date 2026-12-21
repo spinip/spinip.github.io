@@ -1,6 +1,6 @@
 ---
-title: "八家 CDN，一道准入线 —— 为什么只有这八家"
-desc: "SpinIP 会把赢家写进 /etc/hosts，所以候选清单必须来自厂商自己。四条硬检查决定谁能进来——台账会写清每家没进来的厂商卡在哪一条。"
+title: "九家，一道准入线 —— 八家 CDN 与 GitHub 为什么能进"
+desc: "SpinIP 会把赢家写进 /etc/hosts，所以候选清单必须来自厂商自己。四条硬检查决定谁能进来——八家 CDN 加 GitHub 过了线，没进来的厂商卡在哪一条也写在台账上。"
 date: 2026-12-20
 group: notes
 order: 10
@@ -35,6 +35,20 @@ value: "候选清单只来自厂商自己的源，四道检查可复核"
 | frontdoor | AzureFrontDoor.Frontend 服务标记（ServiceTags_Public JSON） | 126 个前缀，每周更新 |
 
 后三家是这一周进来的，每个准入过程都值得一讲。
+
+### 第九家不是 CDN：GitHub
+
+它过的也是这四道关：`api.github.com/meta` 的 `web` 段是 GitHub 自己的产物、免登录、JSON，118 条 IPv4 网段；探针主机 `github.com` 的 DNS 落在段内，证书在这些边缘上应答。
+
+因为它不是 CDN，归属就按用途分：
+
+| 子集 | 内容 |
+|---|---|
+| `cdn` | 上面这八家 CDN |
+| `code` | github |
+| `cloud` | 暂无成员（空的就写空着） |
+
+`spinip check code` 只跑一个目标，不用等九个。
 
 ### Imperva——既是 WAF，也是 anycast 池
 

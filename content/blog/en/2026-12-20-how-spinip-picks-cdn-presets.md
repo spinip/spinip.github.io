@@ -1,6 +1,6 @@
 ---
-title: "Eight CDNs, one admission bar — why only these eight"
-desc: "SpinIP writes winners into /etc/hosts, so the candidate list has to come from the provider itself. Four hard checks decide who gets in — and the ledger says, for everyone who did not, exactly why."
+title: "Nine providers, one admission bar — why eight CDNs and GitHub cleared it"
+desc: "SpinIP writes winners into /etc/hosts, so the candidate list has to come from the provider itself. Four hard checks decide who gets in — eight CDNs and GitHub cleared them, and the ledger says, for everyone who did not, exactly why."
 date: 2026-12-20
 group: notes
 order: 10
