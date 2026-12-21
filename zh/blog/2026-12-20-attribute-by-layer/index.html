@@ -51,7 +51,7 @@
       "headline": "慢的是你，还是他们？一条命令，十秒见分晓 —— 默认答案 1800ms，兄弟候选 15ms",
       "description": "一个机架、一个依赖、状态页全绿。SpinIP 给每个停住的候选标上 tcp / tls / http，每一层指向不同的下一步。",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-21",
       "inLanguage": "zh",
       "url": "https://spinip.github.io/zh/blog/2026-12-20-attribute-by-layer/",
       "author": {
@@ -234,7 +234,9 @@
 <h2 id="ci-里也能用重度下载之前加两行" tabindex="-1">CI 里也能用：重度下载之前加两行</h2>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># 放在 workflow 的重度下载之前</span></span>
 <span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">curl -fsSL https://spinip.github.io/install.sh | sh</span></span>
-<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span><span style="color:#6A737D">   # 在 npm install / docker pull 之前</span></span>
+<span class="line"><span style="color:#6A737D"># docker pull 走 daemon，吃得到这份 /etc/hosts；</span></span>
+<span class="line"><span style="color:#6A737D"># 容器里的 npm install 吃不到（Docker 另行生成并挂载 hosts）</span></span>
+<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span></span>
 <span class="line"></span></code></pre>
 <p><code>apply</code> 幂等：钉住仍然健康的 runner，每个厂商只花一次握手，不写 hosts，所以提权那一步在真有变化之前都是空转。</p>
 <h2 id="这张表给你什么" tabindex="-1">这张表给你什么</h2>

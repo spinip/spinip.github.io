@@ -40,13 +40,16 @@ rows:
 Here is the same thing on a real machine, pinned against the DNS default:
 
 ```text
-cloudflare — top 15 edge IPs · cached · 8m ago
-  ├─ ⚡ best 172.64.38.246      197ms    5.0Mb/s SIN
-  ├─ alt    162.159.0.139      133ms    7.6Mb/s SIN
-  ├─ alt    172.64.149.89      321ms   10.9Mb/s SIN
-  └─ 🌐 dns 172.66.0.218       339ms    0.7Mb/s SJC
-  ⚡ pinned vs dns default · tls 1.7× faster (197 vs 339 ms) · bandwidth 6.8× more (5.0 vs 0.7 Mb/s)
+cloudflare — top 15 edge IPs · 1986 candidates probed · just now
+  ├─ ⚡ best 172.64.152.175     109ms   13.3Mb/s SIN
+  ├─ alt    172.64.146.214     121ms   12.6Mb/s SIN
+  ├─ alt    172.64.158.124     113ms   12.3Mb/s SIN
+  └─ 🌐 dns 162.159.140.220    413ms    3.1Mb/s FRA
+  … 12 more edges · -V for the full table
+  ⚡ pinned vs dns default · tls 3.8× faster (109 vs 413 ms) · bandwidth 4.3× more (13.3 vs 3.1 Mb/s)
 ```
+
+That is a real run from this machine on 2026-12-22 (mainland China). Note where the DNS default landed this time: **FRA**. The run before it landed in SJC, and that one measured 6.8×. The multiplier depends on which address DNS handed you and on what the network was doing that minute — spinip speaks for your path, not for a number.
 
 The same build, measured from a GitHub Actions runner in US West (Azure centralus):
 

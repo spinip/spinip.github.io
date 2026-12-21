@@ -40,13 +40,16 @@ rows:
 同一件事在真实机器上的样子，钉住的那台对上 DNS 默认答案：
 
 ```text
-cloudflare — top 15 edge IPs · cached · 8m ago
-  ├─ ⚡ best 172.64.38.246      197ms    5.0Mb/s SIN
-  ├─ alt    162.159.0.139      133ms    7.6Mb/s SIN
-  ├─ alt    172.64.149.89      321ms   10.9Mb/s SIN
-  └─ 🌐 dns 172.66.0.218       339ms    0.7Mb/s SJC
-  ⚡ pinned vs dns default · tls 1.7× faster (197 vs 339 ms) · bandwidth 6.8× more (5.0 vs 0.7 Mb/s)
+cloudflare — top 15 edge IPs · 1986 candidates probed · just now
+  ├─ ⚡ best 172.64.152.175     109ms   13.3Mb/s SIN
+  ├─ alt    172.64.146.214     121ms   12.6Mb/s SIN
+  ├─ alt    172.64.158.124     113ms   12.3Mb/s SIN
+  └─ 🌐 dns 162.159.140.220    413ms    3.1Mb/s FRA
+  … 12 more edges · -V for the full table
+  ⚡ pinned vs dns default · tls 3.8× faster (109 vs 413 ms) · bandwidth 4.3× more (13.3 vs 3.1 Mb/s)
 ```
+
+这一跑是 2026-12-22 在这台机器上跑出来的真实输出（大陆出口）。注意 DNS 默认答案这次落在 **FRA**——上一次它落在 SJC，那一次量到的是 6.8×。倍数取决于 DNS 给了你哪台、那一分钟的网络什么样；spinip 只对自己的路径说话。
 
 同一份构建，在 GitHub Actions 的美国西部 runner（Azure centralus）上量到的是：
 

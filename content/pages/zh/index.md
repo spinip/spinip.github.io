@@ -4,7 +4,7 @@ desc: "SpinIP 从你自己的机器上测出哪个 CDN 边缘最快 —— TCP �
 ---
 
 <div class="hero">
-  <h1>同一个文件，下载快 6.8 倍 —— 一条命令，不用改路由器<br /><span class="accent">带宽 0.7 → 5.0 Mb/s，响应 339ms → 197ms（实测）</span></h1>
+  <h1>同一个文件，下载快 6.8 倍 —— 一条命令，不用改路由器<br /><span class="accent">带宽 0.7 → 5.0 Mb/s，响应 339ms → 197ms（同一次家宽实测）</span></h1>
   <div class="installbox">
     <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
     <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="已复制">复制</button>
@@ -27,7 +27,7 @@ sudo spinip apply             # 把赢家钉进 /etc/hosts —— 唯一一次 s
 spinip clean                  # 全部交还给 DNS
 ```
 
-- **零驻留** —— 跑一次就退出，什么都不留在后台。
+- **默认零驻留** —— 跑一次就退出；`service start` 才会向系统登记一个每 6 小时重测的计划，那时才有一个常驻进程。
 - **单个静态二进制** —— strip 后约 1–2 MB（ReleaseFast）：macOS、Linux、Windows，amd64 与 arm64。
 - **三种来源，一个接口** —— 官方 CDN 网段、全球 DoH 应答，或你自己写在 `spinip.json` 里的清单。
 
@@ -44,7 +44,9 @@ spinip clean                  # 全部交还给 DNS
 ```yaml
 # 放在 workflow 的重度下载之前
 - run: curl -fsSL https://spinip.github.io/install.sh | sh
-- run: sudo spinip apply || true   # 在 npm install / docker pull 之前
+# docker pull 走 daemon，吃得到这份 /etc/hosts；
+# 容器里的 npm install 吃不到（Docker 另行生成并挂载 hosts）
+- run: sudo spinip apply || true
 ```
 
 `apply` 是增量的：钉住仍然健康的 runner，每个厂商只花一次握手，不写 hosts，所以提权那一步在真有变化之前都是空转。
@@ -57,15 +59,27 @@ spinip clean                  # 全部交还给 DNS
 
 ### 会有东西留在后台吗？
 
-不会。SpinIP 跑一次就退出。可选的 `service` 动词只是把计划登记到操作系统自己的服务管理器（launchd / systemd / schtasks）。
+默认不会：SpinIP 跑一次就退出。`service` 动词存在但**默认不启用**——`service start` 才会向 launchd / systemd / schtasks 登记一个每 6 小时重测的计划，那时才有一个常驻进程。
 
 ### 能测哪些厂商？
 
-八个预设，全部来自官方免鉴权的源：Cloudflare、Fastly、CloudFront、Bunny、Gcore、Imperva、CacheFly、Azure Front Door。别的站点可以按域名测。[每家是怎么通过准入的 →](/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/)
+九个预设：八家 CDN（Cloudflare、Fastly、CloudFront、Bunny、Gcore、Imperva、CacheFly、Azure Front Door）加 GitHub，全部来自官方免鉴权的源。别的站点可以按域名测。[每家是怎么通过准入的 →](/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/)
 
 ### 钉住改变了什么？
 
 DNS 替你挑的边缘，可能正好是你网络上的慢的那个。钉住是拿这份 DNS 保证换实测速度——而 `spinip clean` 随时把保证还回来。
+
+两点要说清：**已经在下的下载不会被打断**，重连才走钉住的那台；**自己的 API 域名建议别钉**——钉一个边缘等于放弃 anycast 的故障转移，那种场景用 `spinip test <域名>` 看归属就够。
+
+它也只管**你到边缘这一段**：源站本身慢、边缘回源慢，都不在它的测量范围里。
+
+### 这个倍数换台机器还成立吗？
+
+那是**这台机器、这条网络、这个文件**的一次实测。换个网络可能只有 1.25×，也有钉了反而更慢的时候（基线本来就快的情况）。spinip 只对你的路径说话，不承诺倍数。
+
+### 测一次要下多少东西？会不会被限流？
+
+每个候选都会真下一次（几 MB）——这是吞吐量的唯一测法，也意味着边缘侧可能看到突发流量。计量链路加 `--lite`：每次下载封顶 64 KiB，一轮 3.5 MB 内。
 
 ### 场景指南在哪读？
 

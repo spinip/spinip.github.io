@@ -51,7 +51,7 @@
       "headline": "What the meters said when we shipped — we promised 2 MB, measured 3.5 MB",
       "description": "The design promised a few MB and a filtered race. Here is what the interface counters, the DNS answers and the status codes actually said.",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-21",
       "inLanguage": "en",
       "url": "https://spinip.github.io/blog/2026-12-20-what-the-meters-said/",
       "author": {
@@ -196,7 +196,9 @@
 <h2 id="the-ci-recipe-as-shipped" tabindex="-1">The CI recipe, as shipped</h2>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># before the heavy pulls in a workflow</span></span>
 <span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">curl -fsSL https://spinip.github.io/install.sh | sh</span></span>
-<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span><span style="color:#6A737D">   # before npm install / docker pull</span></span>
+<span class="line"><span style="color:#6A737D"># docker pull runs in the daemon and does read this hosts file;</span></span>
+<span class="line"><span style="color:#6A737D"># a container's npm install does not (Docker generates its own)</span></span>
+<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span></span>
 <span class="line"></span></code></pre>
 <p><code>apply</code> is idempotent and incremental: a runner whose pins still verify costs one handshake per provider and no hosts write, so the privileged step is a no-op until something actually changes.</p>
 <h2 id="faq" tabindex="-1">FAQ</h2>

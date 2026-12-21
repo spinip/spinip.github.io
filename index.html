@@ -129,7 +129,7 @@
 <main id="main" tabindex="-1">
 <article class="prose landing">
 <div class="hero">
-  <h1>The same file downloads 6.8× faster — one command, no router changes<br /><span class="accent">Bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (measured)</span></h1>
+  <h1>The same file downloads 6.8× faster — one command, no router changes<br /><span class="accent">Bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (one home-broadband run)</span></h1>
   <div class="installbox">
     <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
     <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="Copied">Copy</button>
@@ -163,18 +163,26 @@
 <h2 id="in-ci-two-lines-before-the-heavy-pulls" tabindex="-1">In CI: two lines before the heavy pulls</h2>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># before the heavy pulls in a workflow</span></span>
 <span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">curl -fsSL https://spinip.github.io/install.sh | sh</span></span>
-<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span><span style="color:#6A737D">   # before npm install / docker pull</span></span>
+<span class="line"><span style="color:#6A737D"># docker pull runs in the daemon and does read this hosts file;</span></span>
+<span class="line"><span style="color:#6A737D"># a container's npm install does not (Docker generates its own)</span></span>
+<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span></span>
 <span class="line"></span></code></pre>
 <p><code>apply</code> is incremental: a runner whose pins still verify costs one handshake per provider and no hosts write, so the privileged step stays a no-op until something actually changes.</p>
 <h2 id="faq" tabindex="-1">FAQ</h2>
 <h3 id="does-it-need-root" tabindex="-1">Does it need root?</h3>
 <p>Only the write. <code>spinip</code>, <code>check</code> and <code>test</code> are read-only and never escalate; <code>apply</code> is the single privileged step, it touches only its own marker blocks, and <code>clean</code> removes only those.</p>
 <h3 id="is-anything-left-running" tabindex="-1">Is anything left running?</h3>
-<p>No. SpinIP runs once and exits. The optional <code>service</code> verb only registers a schedule with your OS's own service manager (launchd / systemd / schtasks).</p>
+<p>Not by default: SpinIP runs once and exits. The <code>service</code> verb exists but is <strong>off unless you turn it on</strong> — <code>service start</code> registers a six-hourly re-check with launchd / systemd / schtasks, and only then is something resident.</p>
 <h3 id="which-providers-can-it-benchmark" tabindex="-1">Which providers can it benchmark?</h3>
-<p>Eight presets, all from official unauthenticated feeds: Cloudflare, Fastly, CloudFront, Bunny, Gcore, Imperva, CacheFly, Azure Front Door. Any other site can be tested by domain. <a href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">How each one was admitted →</a></p>
+<p>Nine presets: eight CDNs (Cloudflare, Fastly, CloudFront, Bunny, Gcore, Imperva, CacheFly, Azure Front Door) plus GitHub, all from official unauthenticated feeds. Any other site can be tested by domain. <a href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">How each one was admitted →</a></p>
 <h3 id="what-does-a-pin-change" tabindex="-1">What does a pin change?</h3>
 <p>The edge DNS picks for you can be the slow one from your network. A pin trades that DNS guarantee for measured speed — and <code>spinip clean</code> gives the guarantee back, any time.</p>
+<p>Two things to be clear about: <strong>a download already in flight is not interrupted</strong> (reconnects use the pinned edge), and <strong>you probably should not pin your own API hostname</strong> — pinning one edge gives up anycast failover; <code>spinip test &lt;domain&gt;</code> is enough to see who serves it.</p>
+<p>It also only covers <strong>your path to the edge</strong>: a slow origin, or a slow edge-to-origin fetch, is outside what it measures.</p>
+<h3 id="does-the-multiplier-hold-on-another-machine" tabindex="-1">Does the multiplier hold on another machine?</h3>
+<p>That was <strong>one run, on one machine, on one network, with one file</strong>. On another network it may be 1.25×, and sometimes pinning is slower than the address you started with (when the default was already fast). spinip speaks for your path, not for a multiplier.</p>
+<h3 id="how-much-does-a-scan-download-will-i-get-rate-limited" tabindex="-1">How much does a scan download? Will I get rate-limited?</h3>
+<p>Every candidate is downloaded for real (a few MB) — that is the only way to measure throughput, and it means the edge may see a burst. On a metered link use <code>--lite</code>: every download stops at 64 KiB, and a whole scan stays within about 3.5 MB.</p>
 <h3 id="where-do-i-read-the-field-guides" tabindex="-1">Where do I read the field guides?</h3>
 <p>The left sidebar carries every article: six field guides — multi-CDN steering seen from one machine, settlement detours, metered links, failure attribution by layer, faster game downloads, faster model downloads — plus the design and ship notes behind them.</p>
 
@@ -192,6 +200,8 @@
       <a class="item anchor sub" href="#is-anything-left-running">Is anything left running?</a>
       <a class="item anchor sub" href="#which-providers-can-it-benchmark">Which providers can it benchmark?</a>
       <a class="item anchor sub" href="#what-does-a-pin-change">What does a pin change?</a>
+      <a class="item anchor sub" href="#does-the-multiplier-hold-on-another-machine">Does the multiplier hold on another machine?</a>
+      <a class="item anchor sub" href="#how-much-does-a-scan-download-will-i-get-rate-limited">How much does a scan download? Will I get rate-limited?</a>
       <a class="item anchor sub" href="#where-do-i-read-the-field-guides">Where do I read the field guides?</a>
   </div>
 </aside>

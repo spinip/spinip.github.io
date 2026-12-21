@@ -47,7 +47,9 @@ On macOS, handing a closed descriptor back to the reader returns `EBADF`, which 
 ```yaml
 # before the heavy pulls in a workflow
 - run: curl -fsSL https://spinip.github.io/install.sh | sh
-- run: sudo spinip apply || true   # before npm install / docker pull
+# docker pull runs in the daemon and does read this hosts file;
+# a container's npm install does not (Docker generates its own)
+- run: sudo spinip apply || true
 ```
 
 `apply` is idempotent and incremental: a runner whose pins still verify costs one handshake per provider and no hosts write, so the privileged step is a no-op until something actually changes.

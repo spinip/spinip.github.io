@@ -4,7 +4,7 @@ desc: "SpinIP measures which CDN edge is fastest from your own machine — TCP c
 ---
 
 <div class="hero">
-  <h1>The same file downloads 6.8× faster — one command, no router changes<br /><span class="accent">Bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (measured)</span></h1>
+  <h1>The same file downloads 6.8× faster — one command, no router changes<br /><span class="accent">Bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (one home-broadband run)</span></h1>
   <div class="installbox">
     <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
     <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="Copied">Copy</button>
@@ -44,7 +44,9 @@ Your DNS default is measured alongside, in the same mode, as the baseline to bea
 ```yaml
 # before the heavy pulls in a workflow
 - run: curl -fsSL https://spinip.github.io/install.sh | sh
-- run: sudo spinip apply || true   # before npm install / docker pull
+# docker pull runs in the daemon and does read this hosts file;
+# a container's npm install does not (Docker generates its own)
+- run: sudo spinip apply || true
 ```
 
 `apply` is incremental: a runner whose pins still verify costs one handshake per provider and no hosts write, so the privileged step stays a no-op until something actually changes.
@@ -57,15 +59,27 @@ Only the write. `spinip`, `check` and `test` are read-only and never escalate; `
 
 ### Is anything left running?
 
-No. SpinIP runs once and exits. The optional `service` verb only registers a schedule with your OS's own service manager (launchd / systemd / schtasks).
+Not by default: SpinIP runs once and exits. The `service` verb exists but is **off unless you turn it on** — `service start` registers a six-hourly re-check with launchd / systemd / schtasks, and only then is something resident.
 
 ### Which providers can it benchmark?
 
-Eight presets, all from official unauthenticated feeds: Cloudflare, Fastly, CloudFront, Bunny, Gcore, Imperva, CacheFly, Azure Front Door. Any other site can be tested by domain. [How each one was admitted →](/blog/2026-12-20-how-spinip-picks-cdn-presets/)
+Nine presets: eight CDNs (Cloudflare, Fastly, CloudFront, Bunny, Gcore, Imperva, CacheFly, Azure Front Door) plus GitHub, all from official unauthenticated feeds. Any other site can be tested by domain. [How each one was admitted →](/blog/2026-12-20-how-spinip-picks-cdn-presets/)
 
 ### What does a pin change?
 
 The edge DNS picks for you can be the slow one from your network. A pin trades that DNS guarantee for measured speed — and `spinip clean` gives the guarantee back, any time.
+
+Two things to be clear about: **a download already in flight is not interrupted** (reconnects use the pinned edge), and **you probably should not pin your own API hostname** — pinning one edge gives up anycast failover; `spinip test <domain>` is enough to see who serves it.
+
+It also only covers **your path to the edge**: a slow origin, or a slow edge-to-origin fetch, is outside what it measures.
+
+### Does the multiplier hold on another machine?
+
+That was **one run, on one machine, on one network, with one file**. On another network it may be 1.25×, and sometimes pinning is slower than the address you started with (when the default was already fast). spinip speaks for your path, not for a multiplier.
+
+### How much does a scan download? Will I get rate-limited?
+
+Every candidate is downloaded for real (a few MB) — that is the only way to measure throughput, and it means the edge may see a burst. On a metered link use `--lite`: every download stops at 64 KiB, and a whole scan stays within about 3.5 MB.
 
 ### Where do I read the field guides?
 

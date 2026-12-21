@@ -65,7 +65,9 @@ spinip clean         # 厂商的 DNS 追上来之后，一条命令交还
 ```yaml
 # 放在 workflow 的重度下载之前
 - run: curl -fsSL https://spinip.github.io/install.sh | sh
-- run: sudo spinip apply || true   # 在 npm install / docker pull 之前
+# docker pull 走 daemon，吃得到这份 /etc/hosts；
+# 容器里的 npm install 吃不到（Docker 另行生成并挂载 hosts）
+- run: sudo spinip apply || true
 ```
 
 `apply` 幂等：钉住仍然健康的 runner，每个厂商只花一次握手，不写 hosts，所以提权那一步在真有变化之前都是空转。

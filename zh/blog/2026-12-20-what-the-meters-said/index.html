@@ -51,7 +51,7 @@
       "headline": "交付那天，计量表说了什么 —— 承诺 2MB，实测 3.5MB",
       "description": "设计承诺了几 MB 和一次过滤后的赛马。这里是网卡计数器、DNS 应答和状态码实际说了什么。",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-21",
       "inLanguage": "zh",
       "url": "https://spinip.github.io/zh/blog/2026-12-20-what-the-meters-said/",
       "author": {
@@ -196,7 +196,9 @@
 <h2 id="ci-配方交付版" tabindex="-1">CI 配方，交付版</h2>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># 放在 workflow 的重度下载之前</span></span>
 <span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">curl -fsSL https://spinip.github.io/install.sh | sh</span></span>
-<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span><span style="color:#6A737D">   # 在 npm install / docker pull 之前</span></span>
+<span class="line"><span style="color:#6A737D"># docker pull 走 daemon，吃得到这份 /etc/hosts；</span></span>
+<span class="line"><span style="color:#6A737D"># 容器里的 npm install 吃不到（Docker 另行生成并挂载 hosts）</span></span>
+<span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span></span>
 <span class="line"></span></code></pre>
 <p><code>apply</code> 幂等且增量：钉住仍然健康的 runner，每个厂商只花一次握手，不写 hosts，所以提权那步在真有变化之前都是空转。</p>
 <h2 id="faq" tabindex="-1">FAQ</h2>
