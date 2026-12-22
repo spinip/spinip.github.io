@@ -1,6 +1,6 @@
 ---
-title: "Slow downloads? Pin the fastest CDN edge to this machine — 6.8× bandwidth, 1.7× faster handshakes (measured)"
-desc: "You were handed one edge out of many, and it is the slow one. SpinIP shows the whole candidate pool, measures it from your chair, and pins the winner."
+title: "Slow downloads? Pin the fastest edge to this machine — bandwidth 3.1 → 13.3 Mb/s"
+desc: "You were handed one edge out of many, and it is the slow one. SpinIP shows the whole candidate pool, measures it from your chair, and pins the winner — 3.1 → 13.3 Mb/s in this run."
 date: 2026-12-20
 group: guides
 order: 1
@@ -9,7 +9,7 @@ persona: |
   高级：运维 / 折腾党，想知道它到底走哪台边缘
 goal: "让读者现在就跑一次 spinip test，把最快的那台钉住"
 audience_now: "下载慢的人"
-value: "同一个下载，带宽 6.8 倍、握手快 1.7 倍"
+value: "同一个下载，带宽 3.1 → 13.3 Mb/s"
 ---
 
 Some sites load instantly for your friends and crawl for you. SpinIP shows you every edge that domain actually has, measures them from your machine with real traffic, and pins the fastest one.

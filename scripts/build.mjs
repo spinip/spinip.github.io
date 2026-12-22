@@ -222,6 +222,7 @@ function page({ lang, stem, title, desc, body, jsonld, ogType, canonical, altCan
     ogType,
     ogLocale: L.ogLocale,
     ogLocaleAlt: LANGS[L.alt].ogLocale,
+    ogImage: lang === 'zh' ? 'og-zh.png' : 'og.png',
     jsonld,
     body,
     sidebar: sidebarHtml(lang, stem, currentPath),
