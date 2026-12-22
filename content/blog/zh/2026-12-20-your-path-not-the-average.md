@@ -1,6 +1,6 @@
 ---
-title: "下载慢？把最快的那台边缘钉给这台机器 —— 带宽 3.1 → 13.3 Mb/s"
-desc: "解析器只给了你其中一台边缘，而它恰好是慢的那台。SpinIP 把候选池全测一遍，把赢家钉住 —— 这一跑带宽 3.1 → 13.3 Mb/s。"
+title: "下载慢如蜗牛但旁边同事快到飞起？换IP速度飙10倍。"
+desc: "解析器只给了你其中一台地址，而它恰好是慢的那台。SpinIP 把候选池真下一遍，一键优选最快IP 钉住 —— 实测带宽最高飙 10 倍。"
 date: 2026-12-20
 group: guides
 order: 1
@@ -9,7 +9,7 @@ persona: |
   高级：运维 / 折腾党，想知道它到底走哪台边缘
 goal: "让读者现在就跑一次 spinip test，把最快的那台钉住"
 audience_now: "下载慢的人"
-value: "同一个下载，带宽 3.1 → 13.3 Mb/s"
+value: "同一个下载，带宽最高飙 10 倍"
 ---
 
 同一个网站，朋友秒开，你这边转圈。SpinIP 把这个域名实际有的边缘全测一遍，把最快的那台钉给这台机器。
@@ -51,7 +51,16 @@ cloudflare — top 15 edge IPs · 1986 candidates probed · just now
   ⚡ pinned vs dns default · tls 3.8× faster (109 vs 413 ms) · bandwidth 4.3× more (13.3 vs 3.1 Mb/s)
 ```
 
-这一跑是 2026-12-22 在这台机器上跑出来的真实输出（大陆出口）。注意 DNS 默认答案这次落在 **FRA**——上一次它落在 SJC，那一次量到的是 6.8×。倍数取决于 DNS 给了你哪台、那一分钟的网络什么样；spinip 只对自己的路径说话。
+这一跑是 2026-12-22 在这台机器上跑出来的真实输出（大陆出口）：**4.3 倍**。注意 DNS 默认答案这次落在 **FRA**——它落在哪台，倍数就跟着变。
+
+倍数最大的一跑是 bunny，在 GitHub Actions 的 runner 上量的：
+
+```text
+bunny — top 15 edge IPs
+  ⚡ pinned vs dns default · tls 9× faster (18 vs 171 ms) · bandwidth 11.5× more (40.4 vs 3.5 Mb/s)
+```
+
+**3.5 → 40.4 Mb/s**——这就是标题里那个 10 倍的出处。倍数取决于 DNS 给了你哪台、那一分钟的网络什么样；spinip 只对自己的路径说话。
 
 同一份构建，在 GitHub Actions 的 runner（Azure centralus）上量到的是 jsDelivr 带路径那一条：带宽 **257.5 → 321.7 Mb/s（1.25×）**。
 

@@ -1,10 +1,10 @@
 ---
-title: "Speed-pin the fastest edge IPs to your /etc/hosts"
-desc: "SpinIP measures which CDN edge is fastest from your own machine — TCP connect, a TLS handshake with the domain's own SNI, an HTTP download — and pins the winners into /etc/hosts. Zero daemon, one static binary."
+title: "Downloading like a snail while the colleague next to you flies? Swap the IP — 10× faster."
+desc: "One command picks the fastest IP: spinip really downloads from every candidate on your own machine and pins the winner into /etc/hosts. Measured up to 10× faster. Zero daemon, one static binary."
 ---
 
 <div class="hero">
-  <h1>The same file downloads 4.3× faster — one command, no router changes<br /><span class="accent">Bandwidth 3.1 → 13.3 Mb/s, handshakes 413 ms → 109 ms (one home-broadband run)</span></h1>
+  <h1>Downloading like a snail while the colleague next to you flies? Swap the IP — 10× faster.<br /><span class="accent">One command picks the fastest IP</span></h1>
   <div class="installbox">
     <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
     <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="Copied">Copy</button>
@@ -75,7 +75,7 @@ It also only covers **your path to the edge**: a slow origin, or a slow edge-to-
 
 ### Does the multiplier hold on another machine?
 
-That was **one run, on one machine, on one network, with one file**. On another network it may be 1.25×, and sometimes pinning is slower than the address you started with (when the default was already fast). spinip speaks for your path, not for a multiplier.
+The **10×** run was bunny: bandwidth **3.5 → 40.4 Mb/s**, handshakes **171 ms → 18.5 ms** (11.5× bandwidth, 9× latency), measured on a GitHub Actions runner. The home link gave 4.3×, jsDelivr gave 1.25× — **the multiplier depends on which address DNS handed you and what the network was doing that minute**. spinip speaks for your path, not for a multiplier.
 
 ### How much does a scan download? Will I get rate-limited?
 

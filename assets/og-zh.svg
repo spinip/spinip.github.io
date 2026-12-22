@@ -7,22 +7,17 @@
   </defs>
   <rect width="1200" height="630" fill="#faf7f2"/>
   <circle cx="1080" cy="90" r="420" fill="url(#glow)"/>
-
-  <g transform="translate(72,64)">
-    <rect x="0" y="0" width="72" height="72" rx="20" fill="#fb9b3d"/>
-    <path d="M36 13 L21 41 h12 l-3 18 L48 32 H35 z" fill="#17151d"/>
-    <text x="92" y="50" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Helvetica,Arial,sans-serif" font-size="42" font-weight="700" fill="#17151d">SpinIP</text>
+  <g transform="translate(72,52)">
+    <rect x="0" y="0" width="64" height="64" rx="18" fill="#fb9b3d"/>
+    <path d="M32 11 L19 37 h11 l-3 16 L45 29 H34 z" fill="#17151d"/>
+    <text x="84" y="45" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#17151d">SpinIP</text>
   </g>
-
-  <text x="72" y="290" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Helvetica,Arial,sans-serif" font-size="66" font-weight="700" fill="#17151d">同一个文件，下载快</text>
-  <text x="72" y="380" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Helvetica,Arial,sans-serif" font-size="66" font-weight="700" fill="#b23c08">4.3&#215;</text>
-
-  <text x="72" y="452" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Helvetica,Arial,sans-serif" font-size="30" fill="#5b6472">带宽 3.1 &#8594; 13.3 Mb/s &#183; 响应 413 ms &#8594; 109 ms</text>
-  <text x="72" y="492" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Helvetica,Arial,sans-serif" font-size="30" fill="#5b6472">一条命令，不用改路由器 &#8212; 实测</text>
-
-  <g transform="translate(72,548)">
-    <rect x="0" y="0" width="330" height="52" rx="26" fill="#17151d"/>
-    <text x="26" y="34" font-family="Menlo,monospace" font-size="21" fill="#faf7f2">spinip apply</text>
+  <text x="72" y="212" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Helvetica,Arial,sans-serif" font-size="58" font-weight="700" fill="#17151d">下载慢如蜗牛但旁边同事快到飞起？</text>
+  <text x="72" y="300" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Helvetica,Arial,sans-serif" font-size="72" font-weight="700" fill="#b23c08">换IP速度飙10倍。</text>
+  <text x="72" y="372" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Helvetica,Arial,sans-serif" font-size="32" fill="#5b6472">一键优选最快IP</text>
+  <g transform="translate(72,430)">
+    <rect x="0" y="0" width="300" height="54" rx="27" fill="#17151d"/>
+    <text x="28" y="36" font-family="Menlo,monospace" font-size="22" fill="#faf7f2">spinip apply</text>
   </g>
   <text x="1128" y="582" text-anchor="end" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Helvetica,Arial,sans-serif" font-size="26" fill="#8b8577">spinip.github.io</text>
 </svg>

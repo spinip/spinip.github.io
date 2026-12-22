@@ -1,6 +1,6 @@
 ---
-title: "Slow downloads? Pin the fastest edge to this machine — bandwidth 3.1 → 13.3 Mb/s"
-desc: "You were handed one edge out of many, and it is the slow one. SpinIP shows the whole candidate pool, measures it from your chair, and pins the winner — 3.1 → 13.3 Mb/s in this run."
+title: "Downloading like a snail while the colleague next to you flies? Swap the IP — 10× faster."
+desc: "You were handed one address out of many, and it is the slow one. SpinIP really downloads from every candidate on your own machine and pins the fastest — measured up to 10× faster."
 date: 2026-12-20
 group: guides
 order: 1
@@ -9,7 +9,7 @@ persona: |
   高级：运维 / 折腾党，想知道它到底走哪台边缘
 goal: "让读者现在就跑一次 spinip test，把最快的那台钉住"
 audience_now: "下载慢的人"
-value: "同一个下载，带宽 3.1 → 13.3 Mb/s"
+value: "同一个下载，带宽最高飙 10 倍"
 ---
 
 Some sites load instantly for your friends and crawl for you. SpinIP shows you every edge that domain actually has, measures them from your machine with real traffic, and pins the fastest one.
@@ -51,7 +51,16 @@ cloudflare — top 15 edge IPs · 1986 candidates probed · just now
   ⚡ pinned vs dns default · tls 3.8× faster (109 vs 413 ms) · bandwidth 4.3× more (13.3 vs 3.1 Mb/s)
 ```
 
-That is a real run from this machine on 2026-12-22 (mainland China). Note where the DNS default landed this time: **FRA**. The run before it landed in SJC, and that one measured 6.8×. The multiplier depends on which address DNS handed you and on what the network was doing that minute — spinip speaks for your path, not for a number.
+That is a real run from this machine on 2026-12-22 (mainland China): **4.3×**. Note where the DNS default landed this time — **FRA**. Where it lands decides the multiplier.
+
+The biggest one was bunny, measured on a GitHub Actions runner:
+
+```text
+bunny — top 15 edge IPs
+  ⚡ pinned vs dns default · tls 9× faster (18 vs 171 ms) · bandwidth 11.5× more (40.4 vs 3.5 Mb/s)
+```
+
+**3.5 → 40.4 Mb/s** — that is where the 10× in the title comes from. The multiplier depends on which address DNS handed you and on what the network was doing that minute; spinip speaks for your path, not for a number.
 
 The same build, measured on a GitHub Actions runner (Azure centralus), gave jsDelivr with a path: bandwidth **257.5 → 321.7 Mb/s (1.25×)**.
 

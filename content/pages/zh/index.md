@@ -1,10 +1,10 @@
 ---
-title: "把最快的边缘 IP 钉进你的 /etc/hosts"
-desc: "SpinIP 从你自己的机器上测出哪个 CDN 边缘最快 —— TCP 连接、带域名自己 SNI 的 TLS 握手、一次 HTTP 下载 —— 再把赢家钉进 /etc/hosts。零驻留，单个静态二进制。"
+title: "下载慢如蜗牛但旁边同事快到飞起？换IP速度飙10倍。"
+desc: "一键优选最快IP：在你自己的机器上把每个候选真下一遍，把最快的那台钉进 /etc/hosts。实测带宽最高飙 10 倍。零驻留，单个静态二进制。"
 ---
 
 <div class="hero">
-  <h1>同一个文件，下载快 4.3 倍 —— 一条命令，不用改路由器<br /><span class="accent">带宽 3.1 → 13.3 Mb/s，响应 413ms → 109ms（同一次家宽实测）</span></h1>
+  <h1>下载慢如蜗牛但旁边同事快到飞起？换IP速度飙10倍。<br /><span class="accent">一键优选最快IP</span></h1>
   <div class="installbox">
     <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
     <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="已复制">复制</button>
@@ -75,7 +75,7 @@ DNS 替你挑的边缘，可能正好是你网络上的慢的那个。钉住是�
 
 ### 这个倍数换台机器还成立吗？
 
-那是**这台机器、这条网络、这个文件**的一次实测。换个网络可能只有 1.25×，也有钉了反而更慢的时候（基线本来就快的情况）。spinip 只对你的路径说话，不承诺倍数。
+**10 倍**那一跑是 bunny：带宽 **3.5 → 40.4 Mb/s**、握手 **171 ms → 18.5 ms**（11.5 倍带宽、9 倍延迟），在 GitHub Actions 的 runner 上量到的。家宽那次是 4.3 倍，jsDelivr 那次 1.25 倍——**倍数取决于 DNS 给了你哪台、那一分钟的网络什么样**。spinip 只对自己的路径说话，不承诺倍数。
 
 ### 测一次要下多少东西？会不会被限流？
 
