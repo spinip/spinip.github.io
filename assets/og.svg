@@ -12,11 +12,10 @@
     <path d="M32 11 L19 37 h11 l-3 16 L45 29 H34 z" fill="#17151d"/>
     <text x="84" y="45" font-family="Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#17151d">SpinIP</text>
   </g>
-  <text x="72" y="206" font-family="Helvetica,Arial,sans-serif" font-size="54" font-weight="700" fill="#17151d">Downloading like a snail while</text>
-  <text x="72" y="272" font-family="Helvetica,Arial,sans-serif" font-size="54" font-weight="700" fill="#17151d">the colleague next to you flies?</text>
-  <text x="72" y="368" font-family="Helvetica,Arial,sans-serif" font-size="68" font-weight="700" fill="#b23c08">Swap the IP &#8212; 10&#215; faster.</text>
-  <text x="72" y="424" font-family="Helvetica,Arial,sans-serif" font-size="30" fill="#5b6472">One command picks the fastest IP</text>
-  <g transform="translate(72,470)">
+  <text x="72" y="232" font-family="Helvetica,Arial,sans-serif" font-size="76" font-weight="700" fill="#17151d">Slow network?</text>
+  <text x="72" y="342" font-family="Helvetica,Arial,sans-serif" font-size="76" font-weight="700" fill="#b23c08">Swap the IP &#8212; 10&#215; faster.</text>
+  <text x="72" y="404" font-family="Helvetica,Arial,sans-serif" font-size="30" fill="#5b6472">One command picks the fastest IP</text>
+  <g transform="translate(72,444)">
     <rect x="0" y="0" width="300" height="54" rx="27" fill="#17151d"/>
     <text x="28" y="36" font-family="Menlo,monospace" font-size="22" fill="#faf7f2">spinip apply</text>
   </g>

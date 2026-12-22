@@ -1,10 +1,10 @@
 ---
-title: "Downloading like a snail while the colleague next to you flies? Swap the IP — 10× faster."
+title: "Slow network? Swap the IP — 10× faster."
 desc: "One command picks the fastest IP: spinip really downloads from every candidate on your own machine and pins the winner into /etc/hosts. Measured up to 10× faster. Zero daemon, one static binary."
 ---
 
 <div class="hero">
-  <h1>Downloading like a snail while the colleague next to you flies? Swap the IP — 10× faster.<br /><span class="accent">One command picks the fastest IP</span></h1>
+  <h1>Slow network? Swap the IP — 10× faster.<br /><span class="accent">One command picks the fastest IP</span></h1>
   <div class="installbox">
     <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
     <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="Copied">Copy</button>

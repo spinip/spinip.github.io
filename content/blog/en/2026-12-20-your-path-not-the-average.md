@@ -1,5 +1,5 @@
 ---
-title: "Downloading like a snail while the colleague next to you flies? Swap the IP — 10× faster."
+title: "Slow network? Swap the IP — 10× faster."
 desc: "You were handed one address out of many, and it is the slow one. SpinIP really downloads from every candidate on your own machine and pins the fastest — measured up to 10× faster."
 date: 2026-12-20
 group: guides

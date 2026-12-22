@@ -1,10 +1,10 @@
 ---
-title: "下载慢如蜗牛但旁边同事快到飞起？换IP速度飙10倍。"
+title: "网络慢？换IP速度飙10倍。"
 desc: "一键优选最快IP：在你自己的机器上把每个候选真下一遍，把最快的那台钉进 /etc/hosts。实测带宽最高飙 10 倍。零驻留，单个静态二进制。"
 ---
 
 <div class="hero">
-  <h1>下载慢如蜗牛但旁边同事快到飞起？换IP速度飙10倍。<br /><span class="accent">一键优选最快IP</span></h1>
+  <h1>网络慢？换IP速度飙10倍。<br /><span class="accent">一键优选最快IP</span></h1>
   <div class="installbox">
     <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
     <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="已复制">复制</button>
