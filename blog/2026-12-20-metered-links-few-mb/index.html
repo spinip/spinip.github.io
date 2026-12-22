@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>On a metered link, rank every edge for 3.5 MB — whatever your link speed — SpinIP</title>
-<meta name="description" content="Starlink, hotspots, per-GB plans: a full edge ranking costs a constant few MB on the wire. The numbers that decide your case are measured at full fidelity." />
+<meta name="description" content="Starlink, hotspots, per-GB plans: a full edge ranking costs 3.5 MB on the wire. The numbers that decide your case are measured at full fidelity." />
 <link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
@@ -15,18 +15,18 @@
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta property="og:url" content="https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/" />
 <meta property="og:title" content="On a metered link, rank every edge for 3.5 MB — whatever your link speed — SpinIP" />
-<meta property="og:description" content="Starlink, hotspots, per-GB plans: a full edge ranking costs a constant few MB on the wire. The numbers that decide your case are measured at full fidelity." />
+<meta property="og:description" content="Starlink, hotspots, per-GB plans: a full edge ranking costs 3.5 MB on the wire. The numbers that decide your case are measured at full fidelity." />
 <meta property="og:image" content="https://spinip.github.io/assets/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="SpinIP — the same file downloads 6.8× faster: bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (measured)" />
+<meta property="og:image:alt" content="SpinIP — the same file downloads 4.3× faster: bandwidth 3.1 → 13.3 Mb/s, handshakes 413 ms → 109 ms (measured)" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://spinip.github.io/assets/og.png" />
 
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="On a metered link, rank every edge for 3.5 MB — whatever your link speed — SpinIP" />
-<meta name="twitter:description" content="Starlink, hotspots, per-GB plans: a full edge ranking costs a constant few MB on the wire. The numbers that decide your case are measured at full fidelity." />
+<meta name="twitter:description" content="Starlink, hotspots, per-GB plans: a full edge ranking costs 3.5 MB on the wire. The numbers that decide your case are measured at full fidelity." />
 
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
@@ -49,9 +49,9 @@
       "@type": "BlogPosting",
       "@id": "https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/#post",
       "headline": "On a metered link, rank every edge for 3.5 MB — whatever your link speed",
-      "description": "Starlink, hotspots, per-GB plans: a full edge ranking costs a constant few MB on the wire. The numbers that decide your case are measured at full fidelity.",
+      "description": "Starlink, hotspots, per-GB plans: a full edge ranking costs 3.5 MB on the wire. The numbers that decide your case are measured at full fidelity.",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-22",
       "inLanguage": "en",
       "url": "https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/",
       "author": {
@@ -175,15 +175,18 @@
   <p class="crumbs"><a href="/">SpinIP</a> › <a href="/blog/">Blog</a> › On a metered link, rank every edge for 3.5 MB — whatever your link speed</p>
   <h1>On a metered link, rank every edge for 3.5 MB — whatever your link speed</h1>
   <p class="meta">2026-12-20</p>
-<p>On a metered link, &quot;which server is fastest&quot; comes with a price tag. SpinIP ranks every edge for a constant few MB — and the numbers that decide your case cost nothing.</p>
+<p>On a metered link, &quot;which server is fastest&quot; comes with a price tag. SpinIP ranks every edge for 3.5 MB on the wire — and the numbers that decide your case cost nothing.</p>
 <h2 id="the-numbers-that-decide-your-case-are-free" tabindex="-1">The numbers that decide your case are free</h2>
 <p>What actually goes wrong on satellite and long-haul links is <strong>distance</strong>, not bandwidth: the 40 ms handshake that becomes 250 ms when your traffic lands on another continent's ground station. Distance shows up in the TLS handshake and the time to first byte with total clarity. The two-second download exists to rank throughput — and throughput is not what your case is about.</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#79B8FF"> --lite</span><span style="color:#79B8FF"> --force</span><span style="color:#79B8FF"> --yml</span></span>
 <span class="line"></span></code></pre>
+<blockquote>
+<p>Output below is abridged — a full section also carries <code>path</code>, <code>scanned_at</code> and <code>aliases</code>; <code>spinip --yml</code> prints them all.</p>
+</blockquote>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">---</span></span>
 <span class="line"><span style="color:#85E89D">preset</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cloudflare"</span></span>
 <span class="line"><span style="color:#85E89D">source</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"scan"</span></span>
-<span class="line"><span style="color:#85E89D">probed</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">15</span></span>
+<span class="line"><span style="color:#85E89D">probed</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1986</span></span>
 <span class="line"><span style="color:#85E89D">baseline</span><span style="color:#E1E4E8">: { </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.17.9.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">244.10</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">249.87</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1.02</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"MIA"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8"> }</span></span>
 <span class="line"><span style="color:#85E89D">rows</span><span style="color:#E1E4E8">:</span></span>
 <span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.16.86.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">12.55</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">15.30</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6.11</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8"> }</span></span>
@@ -194,7 +197,7 @@
 <p>We measured against real interface counters, because that is what your bill counts:</p>
 <ul>
 <li>A full lite scan: <strong>2.8 MB down, 0.7 MB up</strong> — framing, TLS records, ACKs and retransmits included.</li>
-<li>A full scan on the same link, same minute: 3.5 MB down — barely more, <em>because the local edges were modest that hour</em>. That comparison flatters the full mode: its cost is unbounded (a couple of 20 Mb/s finalists push it to 100–300 MB), while lite's is a ceiling that does not move with link speed.</li>
+<li>A full scan on the same link, same minute: 3.5 MB down — barely more, <em>because the local edges were modest that hour</em>. That comparison flatters the full mode: its cost is unbounded (15 candidates reach the download stage × 2 s × 20 Mb/s ≈ 75 MB), while lite's is a ceiling that does not move with link speed.</li>
 </ul>
 <p>So the promise is &quot;a few MB on the wire&quot; — the unit your bill uses, at a price your pipe does not change.</p>
 <h2 id="switched-ground-station-measure-again" tabindex="-1">Switched ground station? Measure again</h2>

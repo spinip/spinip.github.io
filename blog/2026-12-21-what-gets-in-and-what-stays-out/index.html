@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="SpinIP — the same file downloads 6.8× faster: bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (measured)" />
+<meta property="og:image:alt" content="SpinIP — the same file downloads 4.3× faster: bandwidth 3.1 → 13.3 Mb/s, handshakes 413 ms → 109 ms (measured)" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://spinip.github.io/assets/og.png" />
 
@@ -51,7 +51,7 @@
       "headline": "Why you can trust the addresses we scan — four gates, and three providers that failed them",
       "description": "spinip writes winners into /etc/hosts, so the candidate list is the whole trust story. Four gates decide who gets in, three well-known providers failed them this week, and nothing is ever copied from a third-party list.",
       "datePublished": "2026-12-21",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-22",
       "inLanguage": "en",
       "url": "https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/",
       "author": {
@@ -216,7 +216,8 @@
 <span class="line"><span>netlify.com   root answers http 301        bandwidth not measurable</span></span>
 <span class="line"><span>gitlab.com    probe failed (NoReachableCandidates)</span></span>
 <span class="line"><span></span></span></code></pre>
-<p>None of the three can be a preset. All three still work as a <strong>domain test</strong>, which is the honest fallback: <code>spinip test vercel.com</code> resolves the domain over DoH and races whatever edges answer — no published list required.</p>
+<p>(The raw output from that run is recorded in <a href="https://github.com/spinip/mneme/issues/13">mneme#13</a>, so you can check it.)
+None of the three can be a preset. All three still work as a <strong>domain test</strong>, which is the honest fallback: <code>spinip test vercel.com</code> resolves the domain over DoH and races whatever edges answer — no published list required.</p>
 <h2 id="we-never-copy-a-third-party-list" tabindex="-1">We never copy a third-party list</h2>
 <p>Several projects track these ranges and refresh them on a schedule. We do not use them, and the reason is not legal: an aggregator has no maintenance promise, so a stale range silently sends your traffic somewhere the provider no longer serves. If a provider does not publish, the answer is &quot;domain test&quot;, not &quot;someone else's guess&quot;.</p>
 <h2 id="what-passing-looks-like-github" tabindex="-1">What passing looks like: GitHub</h2>

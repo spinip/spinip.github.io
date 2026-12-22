@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="SpinIP — the same file downloads 6.8× faster: bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (measured)" />
+<meta property="og:image:alt" content="SpinIP — the same file downloads 4.3× faster: bandwidth 3.1 → 13.3 Mb/s, handshakes 413 ms → 109 ms (measured)" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://spinip.github.io/assets/og-zh.png" />
 
@@ -51,7 +51,7 @@
       "headline": "九家，一道准入线 —— 八家 CDN 与 GitHub 为什么能进",
       "description": "SpinIP 会把赢家写进 /etc/hosts，所以候选清单必须来自厂商自己。四条硬检查决定谁能进来——八家 CDN 加 GitHub 过了线，没进来的厂商卡在哪一条也写在台账上。",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-22",
       "inLanguage": "zh",
       "url": "https://spinip.github.io/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/",
       "author": {
@@ -149,7 +149,7 @@
     <a class="item lvl2" href="/zh/blog/2026-12-20-attribute-by-layer/">慢的是你，还是他们？一条命令，十秒见分晓 —— 默认答案 1800ms，兄弟候选 15ms</a>
     <a class="item lvl2" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏更新跑满带宽 —— 这几个下载域名，一条命令直接测</a>
     <a class="item lvl2" href="/zh/blog/2026-12-20-faster-model-downloads/">模型下载跑满带宽 —— Hugging Face 的下载域名，一条命令直接测</a>
-    <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>设计与结算</span></button>
+    <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>设计与交付笔记</span></button>
     <a class="item lvl2" href="/zh/blog/2026-12-20-designing-for-one-machine/">为什么做了计量模式、厂商过滤和分层归因</a>
     <a class="item lvl2" href="/zh/blog/2026-12-20-what-the-meters-said/">交付那天，计量表说了什么 —— 承诺 2MB，实测 3.5MB</a>
     <a class="item lvl2" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则</a>
@@ -205,7 +205,7 @@
 <tr>
 <td>cloudfront</td>
 <td><code>ip-ranges.amazonaws.com/ip-ranges.json</code>（CLOUDFRONT 段）</td>
-<td>300+ 前缀</td>
+<td>217 个前缀</td>
 </tr>
 <tr>
 <td>bunny</td>
@@ -235,7 +235,7 @@
 </tbody>
 </table></div><p>后三家是这一周进来的，每个准入过程都值得一讲。</p>
 <h3 id="第九家不是-cdngithub" tabindex="-1">第九家不是 CDN：GitHub</h3>
-<p>它过的也是这四道关：<code>api.github.com/meta</code> 的 <code>web</code> 段是 GitHub 自己的产物、免登录、JSON，118 条 IPv4 网段；探针主机 <code>github.com</code> 的 DNS 落在段内，证书在这些边缘上应答。</p>
+<p>它过的也是这四道关：<code>api.github.com/meta</code> 的 <code>web</code> 段是 GitHub 自己的产物、免登录、JSON，115 条 IPv4 网段（厂商会重发，预设里存的是准入那天的快照）；探针主机 <code>github.com</code> 的 DNS 落在段内，证书在这些边缘上应答。</p>
 <p>因为它不是 CDN，归属就按用途分：</p>
 <div class="tablewrap"><table><thead>
 <tr>

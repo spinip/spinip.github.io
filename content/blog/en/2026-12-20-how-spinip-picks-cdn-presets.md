@@ -27,7 +27,7 @@ If a tool redirects your traffic, the list of addresses it scans is the whole tr
 |---|---|---|
 | cloudflare | `www.cloudflare.com/ips-v4` | 15 ranges |
 | fastly | `api.fastly.com/public-ip-list` | 21 ranges |
-| cloudfront | `ip-ranges.amazonaws.com/ip-ranges.json` (CLOUDFRONT section) | 300+ prefixes |
+| cloudfront | `ip-ranges.amazonaws.com/ip-ranges.json` (CLOUDFRONT section) | 217 prefixes |
 | bunny | `bunnycdn.com/api/system/edgeserverlist` | ~600 single IPs |
 | gcore | `api.gcore.com/cdn/public-ip-list` | ~1000 single IPs |
 | imperva | `my.imperva.com/api/integration/v1/ips` | 11 ranges |
@@ -35,6 +35,20 @@ If a tool redirects your traffic, the list of addresses it scans is the whole tr
 | frontdoor | AzureFrontDoor.Frontend service tag (ServiceTags_Public JSON) | 126 prefixes, weekly |
 
 The last three joined this week, and each admission story is worth telling.
+
+### The ninth is not a CDN: GitHub
+
+It clears the same four gates: the `web` section of `api.github.com/meta` is GitHub's own artifact, needs no login, is JSON, 115 IPv4 ranges (GitHub republishes the list; the preset carries the snapshot from admission day); the probe host `github.com` resolves inside them and its certificate answers on those edges.
+
+Because it is not a CDN, it sits in a group by purpose:
+
+| group | what is in it |
+|---|---|
+| `cdn` | the eight CDNs above |
+| `code` | github |
+| `cloud` | nothing yet (an empty group says so) |
+
+`spinip check code` runs one target instead of nine.
 
 ### Imperva — a WAF that is also an anycast pool
 

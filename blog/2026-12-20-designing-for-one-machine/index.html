@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Why we built a metered mode, a provider filter and layer attribution — SpinIP</title>
-<meta name="description" content="Three features, three real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out." />
+<meta name="description" content="Three features, four real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out." />
 <link rel="canonical" href="https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
@@ -15,18 +15,18 @@
 <meta property="og:locale:alternate" content="zh_CN" />
 <meta property="og:url" content="https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/" />
 <meta property="og:title" content="Why we built a metered mode, a provider filter and layer attribution — SpinIP" />
-<meta property="og:description" content="Three features, three real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out." />
+<meta property="og:description" content="Three features, four real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out." />
 <meta property="og:image" content="https://spinip.github.io/assets/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="SpinIP — the same file downloads 6.8× faster: bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (measured)" />
+<meta property="og:image:alt" content="SpinIP — the same file downloads 4.3× faster: bandwidth 3.1 → 13.3 Mb/s, handshakes 413 ms → 109 ms (measured)" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://spinip.github.io/assets/og.png" />
 
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Why we built a metered mode, a provider filter and layer attribution — SpinIP" />
-<meta name="twitter:description" content="Three features, three real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out." />
+<meta name="twitter:description" content="Three features, four real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out." />
 
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
@@ -49,9 +49,9 @@
       "@type": "BlogPosting",
       "@id": "https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/#post",
       "headline": "Why we built a metered mode, a provider filter and layer attribution",
-      "description": "Three features, three real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out.",
+      "description": "Three features, four real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out.",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-22",
       "inLanguage": "en",
       "url": "https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/",
       "author": {
@@ -178,7 +178,7 @@
 <p>Every CDN scheduler optimizes an average; a single machine lives on one path. This batch was built for four networks that live in that gap:</p>
 <ol>
 <li><a href="/blog/2026-12-20-your-path-not-the-average/">Your CDN is fast for everyone but you</a> — multi-CDN steering seen from one chair.</li>
-<li><a href="/blog/2026-12-20-traffic-follows-billing/">Your packets cross an ocean for no reason</a> — settlement detours and the locally-peered sibling range.</li>
+<li><a href="/blog/2026-12-20-traffic-follows-billing/">Your packets cross an ocean for no reason</a> — routing detours and the locally-peered sibling range.</li>
 <li><a href="/blog/2026-12-20-metered-links-few-mb/">Metered links</a> — a full ranking for a constant few MB.</li>
 <li><a href="/blog/2026-12-20-attribute-by-layer/">Attribution by layer</a> — one degraded point of presence, triaged in seconds.</li>
 </ol>
@@ -191,14 +191,14 @@
 <p>Each failure is labelled with the layer that observed it and a reason that layer can defend — TCP unreachable, TLS refused, certificate mismatch, HTTP answer without a first byte. Nothing downstream is invented from upstream silence.</p>
 <h2 id="the-promise-is-written-in-the-unit-your-bill-uses" tabindex="-1">The promise is written in the unit your bill uses</h2>
 <p>A promise about traffic is written in online bytes — what a metered user pays for — not in payload arithmetic. The help text says &quot;a few MB on the wire&quot; because that is what the interface counters measured.</p>
-<h2 id="statuses-ride-on-every-row" tabindex="-1">Statuses ride on every row</h2>
+<h2 id="statuses-travel-with-every-row" tabindex="-1">Statuses travel with every row</h2>
 <p>The status line was already parsed while reading headers; it now gets printed, so a throughput column that reads low carries its own explanation.</p>
-<h2 id="what-we-deliberately-left-out" tabindex="-1">What we deliberately left out</h2>
+<h2 id="what-we-deliberately-left-out-and-what-we-added-later" tabindex="-1">What we deliberately left out — and what we added later</h2>
 <ul>
 <li><strong>BGP-prefix-uniform sampling</strong> — research, measurable but not rushed.</li>
 <li><strong>OS metered-connection auto-detection</strong> — needs per-OS plumbing; a flag is honest enough for now.</li>
 <li><strong>Rescans triggered by egress-IP change</strong> — service-mode work.</li>
-<li><strong>Curated download-domain presets</strong> — every domain must be individually verified for CDN ownership and switchability first. An unverified preset would be a promise without evidence.</li>
+<li><strong>Curated download-domain presets</strong> — <strong>we shipped this later</strong>: the built-in library (<code>spinip site</code>) holds 8 hosts, each verified to return a body. Unverified domains still get no preset — a promise without evidence is not a preset.</li>
 </ul>
 <h2 id="faq" tabindex="-1">FAQ</h2>
 <p><strong>Does <code>--lite</code> change who wins?</strong>
@@ -228,8 +228,8 @@ When you are pinning and throughput is the point. Daily drift checks on a metere
       <a class="item anchor" href="#preference-decides-who-races-never-who-wins">Preference decides who races, never who wins</a>
       <a class="item anchor" href="#layers-never-guesses">Layers, never guesses</a>
       <a class="item anchor" href="#the-promise-is-written-in-the-unit-your-bill-uses">The promise is written in the unit your bill uses</a>
-      <a class="item anchor" href="#statuses-ride-on-every-row">Statuses ride on every row</a>
-      <a class="item anchor" href="#what-we-deliberately-left-out">What we deliberately left out</a>
+      <a class="item anchor" href="#statuses-travel-with-every-row">Statuses travel with every row</a>
+      <a class="item anchor" href="#what-we-deliberately-left-out-and-what-we-added-later">What we deliberately left out — and what we added later</a>
       <a class="item anchor" href="#faq">FAQ</a>
   </div>
 </aside>

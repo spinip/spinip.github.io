@@ -27,7 +27,7 @@ value: "候选清单只来自厂商自己的源，四道检查可复核"
 |---|---|---|
 | cloudflare | `www.cloudflare.com/ips-v4` | 15 个网段 |
 | fastly | `api.fastly.com/public-ip-list` | 21 个网段 |
-| cloudfront | `ip-ranges.amazonaws.com/ip-ranges.json`（CLOUDFRONT 段） | 300+ 前缀 |
+| cloudfront | `ip-ranges.amazonaws.com/ip-ranges.json`（CLOUDFRONT 段） | 217 个前缀 |
 | bunny | `bunnycdn.com/api/system/edgeserverlist` | ~600 个单 IP |
 | gcore | `api.gcore.com/cdn/public-ip-list` | ~1000 个单 IP |
 | imperva | `my.imperva.com/api/integration/v1/ips` | 11 个网段 |
@@ -38,7 +38,7 @@ value: "候选清单只来自厂商自己的源，四道检查可复核"
 
 ### 第九家不是 CDN：GitHub
 
-它过的也是这四道关：`api.github.com/meta` 的 `web` 段是 GitHub 自己的产物、免登录、JSON，118 条 IPv4 网段；探针主机 `github.com` 的 DNS 落在段内，证书在这些边缘上应答。
+它过的也是这四道关：`api.github.com/meta` 的 `web` 段是 GitHub 自己的产物、免登录、JSON，115 条 IPv4 网段（厂商会重发，预设里存的是准入那天的快照）；探针主机 `github.com` 的 DNS 落在段内，证书在这些边缘上应答。
 
 因为它不是 CDN，归属就按用途分：
 

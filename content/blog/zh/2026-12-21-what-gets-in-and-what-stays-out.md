@@ -43,6 +43,8 @@ netlify.com   根路径 http 301              带宽测不了
 gitlab.com    probe failed (NoReachableCandidates)
 ```
 
+
+（这一跑的原始输出记在 [mneme#13](https://github.com/spinip/mneme/issues/13)，读者可复核。）
 三家都做不了预设。但三家都还能走**域名测试**——这是诚实的兜底：`spinip test vercel.com` 走 DoH 解析这个域名，把应答的边缘赛一遍，不需要任何公布清单。
 
 ## 第三方清单一律不抄

@@ -11,7 +11,7 @@ Intended for lawful network connectivity testing, operations monitoring, and eva
 
 - [Landing page](https://spinip.github.io/): this site (English)
 - [Chinese landing page](https://spinip.github.io/zh/): 中文版
-- [Blog](https://spinip.github.io/blog/): field notes from benchmarking CDN edges — five field guides (multi-CDN steering from one machine; settlement detours and locally-peered sibling ranges; a full ranking for a few MB on metered links; failure attribution by layer; faster launcher and model downloads) plus the design and ship notes behind them: https://spinip.github.io/blog/2026-12-20-your-path-not-the-average/, https://spinip.github.io/blog/2026-12-20-traffic-follows-billing/, https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/, https://spinip.github.io/blog/2026-12-20-attribute-by-layer/, https://spinip.github.io/blog/2026-12-20-faster-game-downloads/, https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/, https://spinip.github.io/blog/2026-12-20-what-the-meters-said/
+- [Blog](https://spinip.github.io/blog/): field notes from benchmarking CDN edges — six field guides (multi-CDN steering from one machine; routing detours and locally-peered sibling ranges; a full ranking for 3.5 MB on metered links; failure attribution by layer; faster game downloads; faster model downloads) plus the design and ship notes behind them: https://spinip.github.io/blog/2026-12-20-your-path-not-the-average/, https://spinip.github.io/blog/2026-12-20-traffic-follows-billing/, https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/, https://spinip.github.io/blog/2026-12-20-attribute-by-layer/, https://spinip.github.io/blog/2026-12-20-faster-game-downloads/, https://spinip.github.io/blog/2026-12-20-faster-model-downloads/, https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/, https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/, https://spinip.github.io/blog/2026-12-20-what-the-meters-said/, https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/, https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/
 - [Chinese blog](https://spinip.github.io/zh/blog/): 博客中文版
 - [Source code](https://github.com/spinip/spinip): Zig CLI, MIT licensed
 - [Releases](https://github.com/spinip/spinip/releases): static binaries for macOS / Linux / Windows on amd64 / arm64
@@ -22,7 +22,7 @@ Intended for lawful network connectivity testing, operations monitoring, and eva
 - Zero daemon; no background service; `spinip clean` removes all changes
 - ~95% Zig standard library; single 1-2 MB static binary per platform
 - IP sources: public CDN CIDR ranges, global DoH aggregation, static lists in `spinip.json`
-- Presets (8): cloudflare, fastly, cloudfront, bunny, gcore, imperva, cachefly, frontdoor (alias afd) — all from official unauthenticated feeds; how they were picked: https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/
+- Presets (9): cloudflare, fastly, cloudfront, bunny, gcore, imperva, cachefly, frontdoor (alias afd), github (alias gh) — all from official unauthenticated feeds; how they were picked: https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/
 - Measurement funnel: L1 TCP (top 60) -> L2 TLS/SNI (top 15) -> L3 HTTP throughput (ranked)
 - Bounded concurrency (default 128) to stay friendly to home-router NAT tables
 - Verbs: bare `spinip` = info (instant cache replay); `check` verifies; `apply` is the only /etc/hosts write; `test <domain>...` speedtests any site via DoH; preset names work as plain arguments

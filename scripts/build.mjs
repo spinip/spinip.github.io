@@ -207,7 +207,7 @@ function fill(tpl, vars) {
   return tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : ''));
 }
 
-function page({ lang, stem, title, desc, body, jsonld, ogType, canonical, altCanonical, currentHref, currentPath, navw, sidebarOutline }) {
+function page({ lang, stem, title, desc, body, jsonld, ogType, canonical, altCanonical, xDefault, currentHref, currentPath, navw, sidebarOutline }) {
   const L = LANGS[lang];
   const altUrl = altCanonical || urlFor(L.alt, stem);
   const sw = site.switch[lang];
@@ -218,7 +218,7 @@ function page({ lang, stem, title, desc, body, jsonld, ogType, canonical, altCan
     canonical: canonical || urlFor(lang, stem),
     altCanonical: altUrl,
     altHtmlLang: LANGS[L.alt].htmlLang,
-    xDefaultCanonical: canonical || urlFor('en', stem),
+    xDefaultCanonical: xDefault || urlFor('en', stem),
     ogType,
     ogLocale: L.ogLocale,
     ogLocaleAlt: LANGS[L.alt].ogLocale,
@@ -263,7 +263,7 @@ function postListHtml(lang, groups) {
     if (groups && !groups.includes(g.id)) continue;
     const items = posts[lang].filter((p) => p.group === g.id);
     if (!items.length) continue;
-    blocks.push(`  <p class="groupname">${esc(g[lang])}</p>
+    blocks.push(`  <p class="groupname" id="group-${g.id}">${esc(g[lang])}</p>
   <ul class="postlist">
 ${items
   .map(
@@ -410,6 +410,7 @@ ${postListHtml(lang, null)}
     desc,
     body,
     jsonld: jsonLd(ld),
+    xDefault: blogUrl('en'),
     ogType: 'website',
     canonical: blogUrl(lang),
     altCanonical: blogUrl(L.alt),
@@ -464,6 +465,7 @@ ${p.html}
     body,
     jsonld: jsonLd(ld),
     ogType: 'website',
+    xDefault: homeUrl('en'),
     outline: p.outline,
     outlineLabel: lang === 'zh' ? '概览' : 'Overview',
     canonical: url,

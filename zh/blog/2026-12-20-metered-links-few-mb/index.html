@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="SpinIP — the same file downloads 6.8× faster: bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (measured)" />
+<meta property="og:image:alt" content="SpinIP — the same file downloads 4.3× faster: bandwidth 3.1 → 13.3 Mb/s, handshakes 413 ms → 109 ms (measured)" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://spinip.github.io/assets/og-zh.png" />
 
@@ -51,7 +51,7 @@
       "headline": "按流量计费？花 3.5 MB 排完所有候选 —— 不管你的链路多快",
       "description": "Starlink、手机热点、按 GB 计费的套餐：一次完整的边缘排名只花常量级几 MB 线上流量，决定距离问题的那几列精度不减。",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-22",
       "inLanguage": "zh",
       "url": "https://spinip.github.io/zh/blog/2026-12-20-metered-links-few-mb/",
       "author": {
@@ -149,7 +149,7 @@
     <a class="item lvl2" href="/zh/blog/2026-12-20-attribute-by-layer/">慢的是你，还是他们？一条命令，十秒见分晓 —— 默认答案 1800ms，兄弟候选 15ms</a>
     <a class="item lvl2" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏更新跑满带宽 —— 这几个下载域名，一条命令直接测</a>
     <a class="item lvl2" href="/zh/blog/2026-12-20-faster-model-downloads/">模型下载跑满带宽 —— Hugging Face 的下载域名，一条命令直接测</a>
-    <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>设计与结算</span></button>
+    <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>设计与交付笔记</span></button>
     <a class="item lvl2" href="/zh/blog/2026-12-20-designing-for-one-machine/">为什么做了计量模式、厂商过滤和分层归因</a>
     <a class="item lvl2" href="/zh/blog/2026-12-20-what-the-meters-said/">交付那天，计量表说了什么 —— 承诺 2MB，实测 3.5MB</a>
     <a class="item lvl2" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则</a>
@@ -180,10 +180,13 @@
 <p>卫星和长距离链路上真正出问题的是<strong>距离</strong>，不是带宽：40 毫秒的握手，在流量落到另一个大洲的地面站时变成 250 毫秒。距离在 TLS 握手和首字节时间上清清楚楚地显形。那两秒的下载是为了排吞吐——而你的情况要的并不是吞吐。</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#79B8FF"> --lite</span><span style="color:#79B8FF"> --force</span><span style="color:#79B8FF"> --yml</span></span>
 <span class="line"></span></code></pre>
+<blockquote>
+<p>下面是节选：完整的一节还带 <code>path</code>、<code>scanned_at</code>、<code>aliases</code> 等字段，<code>spinip --yml</code> 自己会给。</p>
+</blockquote>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">---</span></span>
 <span class="line"><span style="color:#85E89D">preset</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cloudflare"</span></span>
 <span class="line"><span style="color:#85E89D">source</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"scan"</span></span>
-<span class="line"><span style="color:#85E89D">probed</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">15</span></span>
+<span class="line"><span style="color:#85E89D">probed</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1986</span></span>
 <span class="line"><span style="color:#85E89D">baseline</span><span style="color:#E1E4E8">: { </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.17.9.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">244.10</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">249.87</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1.02</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"MIA"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8"> }</span></span>
 <span class="line"><span style="color:#85E89D">rows</span><span style="color:#E1E4E8">:</span></span>
 <span class="line"><span style="color:#E1E4E8">  - { </span><span style="color:#85E89D">rank</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ip</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"104.16.86.19"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">tls_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">12.55</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">ttfb_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">15.30</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">mbps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6.11</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">colo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SIN"</span><span style="color:#E1E4E8">, </span><span style="color:#85E89D">http</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">200</span><span style="color:#E1E4E8"> }</span></span>
@@ -191,10 +194,10 @@
 <span class="line"></span></code></pre>
 <p>每次下载都封顶在头 64 KiB，DNS 基线也一样，所以结论的双方待遇一致。lite 结果有自己独立的缓存，突发速率不会覆盖持续速率。</p>
 <h2 id="实际花多少按你账单的单位量给你看" tabindex="-1">实际花多少：按你账单的单位量给你看</h2>
-<p>我们量的是线上字节，因为你的账单数的正是它：</p>
+<p>我们量的是网卡计数器上的<strong>线上字节</strong>，因为你的账单数的正是它（不是载荷大小——TCP/IP 头部、TLS 记录、ACK 与重传都算钱）：</p>
 <ul>
 <li>一次完整的 lite 扫描：<strong>下行 2.8 MB，上行 0.7 MB</strong>——TCP/IP 头部、TLS 记录、ACK 与重传全算在内。</li>
-<li>同一条链路、同一分钟的完整扫描：下行 3.5 MB——多不了多少，<em>因为那会儿本地边缘一般</em>。这个对比其实偏袒了完整模式：它的花费没有上限，两三个 20 Mb/s 的候选就能推到 100–300 MB；lite 的花费是一个不随链路速度移动的天花板。</li>
+<li>同一条链路、同一分钟的完整扫描：下行 3.5 MB——多不了多少，<em>因为那会儿本地边缘一般</em>。这个对比其实偏袒了完整模式：它的花费没有上限，15 个进入下载阶段的候选 × 2 秒 × 20 Mb/s ≈ 75 MB；lite 的花费是一个不随链路速度移动的天花板。</li>
 </ul>
 <p>所以文档承诺的是&quot;线上几 MB&quot;——你的账单用的单位，价格不随你的管子变。</p>
 <h2 id="卫星换了地面站重测一次" tabindex="-1">卫星换了地面站？重测一次</h2>

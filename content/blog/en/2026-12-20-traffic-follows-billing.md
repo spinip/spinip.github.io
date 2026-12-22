@@ -12,7 +12,7 @@ audience_now: "跨洋绕路的用户"
 value: "延迟从 244ms 降到 12ms"
 ---
 
-The CDN has a datacenter in your city and your traffic still arrives from another continent. SpinIP asks every address the provider announces and finds the range that stays local.
+The CDN has a datacenter in your city and your traffic still arrives from another continent. SpinIP samples the ranges the provider announces (one address per /24, up to 2000 per provider) and finds the range that stays local.
 
 ## Every address the provider announces, asked from your chair
 
@@ -22,11 +22,13 @@ Anycast means a provider announces the same address space from many datacenters,
 spinip check cloudflare --yml
 ```
 
+> Output below is abridged — a full section also carries `path`, `scanned_at` and `aliases`; `spinip --yml` prints them all.
+
 ```yaml
 ---
 preset: "cloudflare"
 source: "scan"
-probed: 60
+probed: 1986
 baseline: { ip: "104.17.9.19", tls_ms: 244.10, ttfb_ms: 249.87, mbps: 1.02, colo: "MIA", http: 200 }
 rows:
   - { rank: 1, ip: "104.16.86.19", tls_ms: 12.55, ttfb_ms: 15.30, mbps: 6.11, colo: "SIN", http: 200 }

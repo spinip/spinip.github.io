@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="SpinIP — the same file downloads 6.8× faster: bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (measured)" />
+<meta property="og:image:alt" content="SpinIP — the same file downloads 4.3× faster: bandwidth 3.1 → 13.3 Mb/s, handshakes 413 ms → 109 ms (measured)" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://spinip.github.io/assets/og.png" />
 
@@ -180,6 +180,9 @@
 <p>A multi-CDN domain answers with different edges depending on who asks. Your resolver shows you one family. Ask over DoH with client-subnet hints from several regions and both families show up — Cloudflare and Fastly, each winning somewhere. Both answers are correct; they answer different questions. The one you never get to see is the one that could have been fast for you.</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#79B8FF"> --yml</span></span>
 <span class="line"></span></code></pre>
+<blockquote>
+<p>Output below is abridged — a full section also carries <code>path</code>, <code>scanned_at</code> and <code>aliases</code>; <code>spinip --yml</code> prints them all.</p>
+</blockquote>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">---</span></span>
 <span class="line"><span style="color:#85E89D">preset</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"cdn.jsdelivr.net"</span></span>
 <span class="line"><span style="color:#85E89D">source</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"doh"</span></span>
@@ -202,12 +205,8 @@
 <span class="line"><span>  ⚡ pinned vs dns default · tls 3.8× faster (109 vs 413 ms) · bandwidth 4.3× more (13.3 vs 3.1 Mb/s)</span></span>
 <span class="line"><span></span></span></code></pre>
 <p>That is a real run from this machine on 2026-12-22 (mainland China). Note where the DNS default landed this time: <strong>FRA</strong>. The run before it landed in SJC, and that one measured 6.8×. The multiplier depends on which address DNS handed you and on what the network was doing that minute — spinip speaks for your path, not for a number.</p>
-<p>The same build, measured from a GitHub Actions runner in US West (Azure centralus):</p>
-<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>cdn.jsdelivr.net /npm/vue@3/dist/vue.global.js — 6 candidates · on cloudflare + fastly</span></span>
-<span class="line"><span>  dns default 151.101.65.229   257.5 Mb/s  BFI</span></span>
-<span class="line"><span>  ⚡ best    104.16.180.112   321.7 Mb/s  SEA</span></span>
-<span class="line"><span></span></span></code></pre>
-<p>Different network, different numbers — that is the point. You are measuring your own path.</p>
+<p>The same build, measured on a GitHub Actions runner (Azure centralus), gave jsDelivr with a path: bandwidth <strong>257.5 → 321.7 Mb/s (1.25×)</strong>.</p>
+<p>A smaller multiple than the home link, because that runner's DNS was already handed a decent edge — <strong>when the address DNS gives you is already good, pinning buys you only the difference</strong>. Another network, another set of numbers; that is the point: you are measuring your own path.</p>
 <h2 id="want-one-cdn-only-it-still-has-to-win-on-speed" tabindex="-1">Want one CDN only? It still has to win on speed</h2>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#79B8FF"> --prefer</span><span style="color:#9ECBFF"> cloudflare</span></span>
 <span class="line"><span style="color:#6A737D"># note: prefer cloudflare: kept 2/6 candidates</span></span>

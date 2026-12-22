@@ -43,6 +43,8 @@ netlify.com   root answers http 301        bandwidth not measurable
 gitlab.com    probe failed (NoReachableCandidates)
 ```
 
+
+(The raw output from that run is recorded in [mneme#13](https://github.com/spinip/mneme/issues/13), so you can check it.)
 None of the three can be a preset. All three still work as a **domain test**, which is the honest fallback: `spinip test vercel.com` resolves the domain over DoH and races whatever edges answer — no published list required.
 
 ## We never copy a third-party list

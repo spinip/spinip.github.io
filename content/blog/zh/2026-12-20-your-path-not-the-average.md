@@ -22,6 +22,8 @@ value: "同一个下载，带宽 3.1 → 13.3 Mb/s"
 spinip test cdn.jsdelivr.net --yml
 ```
 
+> 下面是节选：完整的一节还带 `path`、`scanned_at`、`aliases` 等字段，`spinip --yml` 自己会给。
+
 ```yaml
 ---
 preset: "cdn.jsdelivr.net"
@@ -51,15 +53,9 @@ cloudflare — top 15 edge IPs · 1986 candidates probed · just now
 
 这一跑是 2026-12-22 在这台机器上跑出来的真实输出（大陆出口）。注意 DNS 默认答案这次落在 **FRA**——上一次它落在 SJC，那一次量到的是 6.8×。倍数取决于 DNS 给了你哪台、那一分钟的网络什么样；spinip 只对自己的路径说话。
 
-同一份构建，在 GitHub Actions 的美国西部 runner（Azure centralus）上量到的是：
+同一份构建，在 GitHub Actions 的 runner（Azure centralus）上量到的是 jsDelivr 带路径那一条：带宽 **257.5 → 321.7 Mb/s（1.25×）**。
 
-```text
-cdn.jsdelivr.net /npm/vue@3/dist/vue.global.js — 6 个候选 · on cloudflare + fastly
-  dns 默认 151.101.65.229   257.5 Mb/s  BFI
-  ⚡ best  104.16.180.112   321.7 Mb/s  SEA
-```
-
-换一条网络，数字就换一套——这正是重点：你量的是你自己的路径。
+倍率比家宽那次小得多，因为那台 runner 的 DNS 本来就指向一台不慢的边缘——**DNS 给的答案已经够好时，钉住能拿到的就只是那点差别**。换一条网络，数字就换一套；这正是重点：你量的是你自己的路径。
 
 ## 只想用某一家 CDN？它照样得跑赢才算
 

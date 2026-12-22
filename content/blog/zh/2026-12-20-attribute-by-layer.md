@@ -20,6 +20,8 @@ value: "十秒知道慢的是你这边还是他们那边"
 spinip test cdn.jsdelivr.net --yml
 ```
 
+> 下面是节选：完整的一节还带 `path`、`scanned_at`、`aliases` 等字段，`spinip --yml` 自己会给。
+
 ```yaml
 ---
 preset: "cdn.jsdelivr.net"
@@ -29,7 +31,7 @@ resolved: 6
 on: ["cloudflare", "fastly"]
 baseline: { ip: "151.101.65.91", tls_ms: 1793.44, ttfb_ms: 0.00, mbps: 0.00, colo: "", http: 0 }
 failures:
-  - { ip: "151.101.65.91", stage: "tls", reason: "handshake refused or timed out" }
+  - { ip: "151.101.1.229", stage: "tcp", reason: "no answer within the L1 window" }
 rows:
   - { rank: 1, ip: "104.16.86.19", tls_ms: 15.20, ttfb_ms: 18.35, mbps: 6.94, colo: "SIN", http: 301, cdn: "cloudflare" }
   - { rank: 2, ip: "151.101.1.69", tls_ms: 16.01, ttfb_ms: 19.02, mbps: 6.40, colo: "SIN", http: 301, cdn: "fastly" }

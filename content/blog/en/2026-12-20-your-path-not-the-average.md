@@ -22,6 +22,8 @@ A multi-CDN domain answers with different edges depending on who asks. Your reso
 spinip test cdn.jsdelivr.net --yml
 ```
 
+> Output below is abridged — a full section also carries `path`, `scanned_at` and `aliases`; `spinip --yml` prints them all.
+
 ```yaml
 ---
 preset: "cdn.jsdelivr.net"
@@ -51,15 +53,9 @@ cloudflare — top 15 edge IPs · 1986 candidates probed · just now
 
 That is a real run from this machine on 2026-12-22 (mainland China). Note where the DNS default landed this time: **FRA**. The run before it landed in SJC, and that one measured 6.8×. The multiplier depends on which address DNS handed you and on what the network was doing that minute — spinip speaks for your path, not for a number.
 
-The same build, measured from a GitHub Actions runner in US West (Azure centralus):
+The same build, measured on a GitHub Actions runner (Azure centralus), gave jsDelivr with a path: bandwidth **257.5 → 321.7 Mb/s (1.25×)**.
 
-```text
-cdn.jsdelivr.net /npm/vue@3/dist/vue.global.js — 6 candidates · on cloudflare + fastly
-  dns default 151.101.65.229   257.5 Mb/s  BFI
-  ⚡ best    104.16.180.112   321.7 Mb/s  SEA
-```
-
-Different network, different numbers — that is the point. You are measuring your own path.
+A smaller multiple than the home link, because that runner's DNS was already handed a decent edge — **when the address DNS gives you is already good, pinning buys you only the difference**. Another network, another set of numbers; that is the point: you are measuring your own path.
 
 ## Want one CDN only? It still has to win on speed
 

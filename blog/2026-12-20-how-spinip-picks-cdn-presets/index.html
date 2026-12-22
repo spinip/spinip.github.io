@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="SpinIP — the same file downloads 6.8× faster: bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (measured)" />
+<meta property="og:image:alt" content="SpinIP — the same file downloads 4.3× faster: bandwidth 3.1 → 13.3 Mb/s, handshakes 413 ms → 109 ms (measured)" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://spinip.github.io/assets/og.png" />
 
@@ -51,7 +51,7 @@
       "headline": "Nine providers, one admission bar — why eight CDNs and GitHub cleared it",
       "description": "SpinIP writes winners into /etc/hosts, so the candidate list has to come from the provider itself. Four hard checks decide who gets in — eight CDNs and GitHub cleared them, and the ledger says, for everyone who did not, exactly why.",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-22",
       "inLanguage": "en",
       "url": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/",
       "author": {
@@ -205,7 +205,7 @@
 <tr>
 <td>cloudfront</td>
 <td><code>ip-ranges.amazonaws.com/ip-ranges.json</code> (CLOUDFRONT section)</td>
-<td>300+ prefixes</td>
+<td>217 prefixes</td>
 </tr>
 <tr>
 <td>bunny</td>
@@ -234,6 +234,30 @@
 </tr>
 </tbody>
 </table></div><p>The last three joined this week, and each admission story is worth telling.</p>
+<h3 id="the-ninth-is-not-a-cdn-github" tabindex="-1">The ninth is not a CDN: GitHub</h3>
+<p>It clears the same four gates: the <code>web</code> section of <code>api.github.com/meta</code> is GitHub's own artifact, needs no login, is JSON, 115 IPv4 ranges (GitHub republishes the list; the preset carries the snapshot from admission day); the probe host <code>github.com</code> resolves inside them and its certificate answers on those edges.</p>
+<p>Because it is not a CDN, it sits in a group by purpose:</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>group</th>
+<th>what is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cdn</code></td>
+<td>the eight CDNs above</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td>github</td>
+</tr>
+<tr>
+<td><code>cloud</code></td>
+<td>nothing yet (an empty group says so)</td>
+</tr>
+</tbody>
+</table></div><p><code>spinip check code</code> runs one target instead of nine.</p>
 <h3 id="imperva-a-waf-that-is-also-an-anycast-pool" tabindex="-1">Imperva — a WAF that is also an anycast pool</h3>
 <p>Imperva is not a classic CDN; it is a WAF proxy fronting customer origins. What matters for admission: their integration API publishes the ranges without a login, as clean JSON — and the pools are shared, so an edge terminates TLS for any Imperva-customer SNI. It enters at the per-customer promise tier, like Bunny and Gcore: a healthy edge for one customer may still decline another.</p>
 <h3 id="cachefly-the-www-trap" tabindex="-1">CacheFly — the www trap</h3>
@@ -295,6 +319,7 @@
     <p class="panelhead">On this page</p>
       <a class="item anchor" href="#four-gates-official-no-login-machine-readable-verified">Four gates: official, no login, machine-readable, verified</a>
       <a class="item anchor" href="#the-eight-that-passed-and-where-each-list-comes-from">The eight that passed, and where each list comes from</a>
+      <a class="item anchor sub" href="#the-ninth-is-not-a-cdn-github">The ninth is not a CDN: GitHub</a>
       <a class="item anchor sub" href="#imperva-a-waf-that-is-also-an-anycast-pool">Imperva — a WAF that is also an anycast pool</a>
       <a class="item anchor sub" href="#cachefly-the-www-trap">CacheFly — the www trap</a>
       <a class="item anchor sub" href="#azure-front-door-the-feed-that-is-not-called-an-ip-list">Azure Front Door — the feed that is not called an IP list</a>

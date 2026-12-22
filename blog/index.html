@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="SpinIP — the same file downloads 6.8× faster: bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (measured)" />
+<meta property="og:image:alt" content="SpinIP — the same file downloads 4.3× faster: bandwidth 3.1 → 13.3 Mb/s, handshakes 413 ms → 109 ms (measured)" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://spinip.github.io/assets/og.png" />
 
@@ -74,7 +74,7 @@
           "headline": "Your traffic crosses an ocean for no reason — switch ranges, 244 ms → 12 ms",
           "description": "The CDN has a datacenter in your city and your packets still arrive from another continent. Ask every address the provider announces and pin the range that stays local.",
           "datePublished": "2026-12-20",
-          "dateModified": "2026-12-20",
+          "dateModified": "2026-12-22",
           "url": "https://spinip.github.io/blog/2026-12-20-traffic-follows-billing/",
           "author": {
             "@id": "https://spinip.github.io/#app"
@@ -84,9 +84,9 @@
           "@type": "BlogPosting",
           "@id": "https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/#post",
           "headline": "On a metered link, rank every edge for 3.5 MB — whatever your link speed",
-          "description": "Starlink, hotspots, per-GB plans: a full edge ranking costs a constant few MB on the wire. The numbers that decide your case are measured at full fidelity.",
+          "description": "Starlink, hotspots, per-GB plans: a full edge ranking costs 3.5 MB on the wire. The numbers that decide your case are measured at full fidelity.",
           "datePublished": "2026-12-20",
-          "dateModified": "2026-12-21",
+          "dateModified": "2026-12-22",
           "url": "https://spinip.github.io/blog/2026-12-20-metered-links-few-mb/",
           "author": {
             "@id": "https://spinip.github.io/#app"
@@ -98,7 +98,7 @@
           "headline": "Slow: you or them? One command, ten seconds — 1800 ms default vs 15 ms siblings",
           "description": "One rack, one dependency, the status page green. SpinIP labels every candidate that stopped — tcp, tls or http — and each layer points at a different next step.",
           "datePublished": "2026-12-20",
-          "dateModified": "2026-12-21",
+          "dateModified": "2026-12-22",
           "url": "https://spinip.github.io/blog/2026-12-20-attribute-by-layer/",
           "author": {
             "@id": "https://spinip.github.io/#app"
@@ -132,9 +132,9 @@
           "@type": "BlogPosting",
           "@id": "https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/#post",
           "headline": "Why we built a metered mode, a provider filter and layer attribution",
-          "description": "Three features, three real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out.",
+          "description": "Three features, four real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out.",
           "datePublished": "2026-12-20",
-          "dateModified": "2026-12-20",
+          "dateModified": "2026-12-22",
           "url": "https://spinip.github.io/blog/2026-12-20-designing-for-one-machine/",
           "author": {
             "@id": "https://spinip.github.io/#app"
@@ -158,7 +158,7 @@
           "headline": "What a pin can and cannot break — and the rule that keeps it safe",
           "description": "Pinning rewrites /etc/hosts, so it deserves a straight answer about risk. Here is where the guarantee comes from, what a pin spends on it, and the rule that keeps the spend near zero.",
           "datePublished": "2026-12-20",
-          "dateModified": "2026-12-20",
+          "dateModified": "2026-12-22",
           "url": "https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/",
           "author": {
             "@id": "https://spinip.github.io/#app"
@@ -170,7 +170,7 @@
           "headline": "Nine providers, one admission bar — why eight CDNs and GitHub cleared it",
           "description": "SpinIP writes winners into /etc/hosts, so the candidate list has to come from the provider itself. Four hard checks decide who gets in — eight CDNs and GitHub cleared them, and the ledger says, for everyone who did not, exactly why.",
           "datePublished": "2026-12-20",
-          "dateModified": "2026-12-21",
+          "dateModified": "2026-12-22",
           "url": "https://spinip.github.io/blog/2026-12-20-how-spinip-picks-cdn-presets/",
           "author": {
             "@id": "https://spinip.github.io/#app"
@@ -182,7 +182,7 @@
           "headline": "Why you can trust the addresses we scan — four gates, and three providers that failed them",
           "description": "spinip writes winners into /etc/hosts, so the candidate list is the whole trust story. Four gates decide who gets in, three well-known providers failed them this week, and nothing is ever copied from a third-party list.",
           "datePublished": "2026-12-21",
-          "dateModified": "2026-12-21",
+          "dateModified": "2026-12-22",
           "url": "https://spinip.github.io/blog/2026-12-21-what-gets-in-and-what-stays-out/",
           "author": {
             "@id": "https://spinip.github.io/#app"
@@ -264,7 +264,7 @@
 <article class="prose">
   <h1>Blog</h1>
   <p class="meta">11 posts · Speed-pin the fastest edge IPs to your /etc/hosts.</p>
-  <p class="groupname">Field guides</p>
+  <p class="groupname" id="group-guides">Field guides</p>
   <ul class="postlist">
     <li>
       <div class="post">
@@ -283,7 +283,7 @@
     <li>
       <div class="post">
         <h2><a href="/blog/2026-12-20-metered-links-few-mb/">On a metered link, rank every edge for 3.5 MB — whatever your link speed</a></h2>
-        <p>Starlink, hotspots, per-GB plans: a full edge ranking costs a constant few MB on the wire. The numbers that decide your case are measured at full fidelity.</p>
+        <p>Starlink, hotspots, per-GB plans: a full edge ranking costs 3.5 MB on the wire. The numbers that decide your case are measured at full fidelity.</p>
         <span class="chip">2026-12-20</span>
       </div>
     </li>
@@ -309,12 +309,12 @@
       </div>
     </li>
   </ul>
-  <p class="groupname">Design &amp; ship notes</p>
+  <p class="groupname" id="group-notes">Design &amp; ship notes</p>
   <ul class="postlist">
     <li>
       <div class="post">
         <h2><a href="/blog/2026-12-20-designing-for-one-machine/">Why we built a metered mode, a provider filter and layer attribution</a></h2>
-        <p>Three features, three real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out.</p>
+        <p>Three features, four real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out.</p>
         <span class="chip">2026-12-20</span>
       </div>
     </li>

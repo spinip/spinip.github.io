@@ -38,7 +38,7 @@ cloudfront  108.158.5.173    aws.amazon.com
 bunny       23.251.127.66    bunny.net
 ```
 
-Each row is the hostname that was benchmarked. Not a similar domain, not a guess — the one the TLS handshakes carried. Config drift after the scan is caught the same way: revalidation re-handshakes the cached best with the same SNI, and the day it stops answering, the next ranked IP is promoted.
+Each row is the hostname that was benchmarked. Not a similar domain, not a guess — the one the TLS handshakes carried. Config drift after the scan is caught the same way: revalidation re-handshakes the cached best with the same SNI, and the day it stops answering, the next candidates are **re-measured for bandwidth** and the fastest of them is promoted.
 
 ## The one place it could bite — and it is not a move SpinIP makes
 

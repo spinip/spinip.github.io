@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="SpinIP — the same file downloads 6.8× faster: bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (measured)" />
+<meta property="og:image:alt" content="SpinIP — the same file downloads 4.3× faster: bandwidth 3.1 → 13.3 Mb/s, handshakes 413 ms → 109 ms (measured)" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://spinip.github.io/assets/og.png" />
 
@@ -51,7 +51,7 @@
       "headline": "What a pin can and cannot break — and the rule that keeps it safe",
       "description": "Pinning rewrites /etc/hosts, so it deserves a straight answer about risk. Here is where the guarantee comes from, what a pin spends on it, and the rule that keeps the spend near zero.",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-22",
       "inLanguage": "en",
       "url": "https://spinip.github.io/blog/2026-12-20-pin-what-you-measured/",
       "author": {
@@ -190,7 +190,7 @@
 <span class="line"><span>cloudfront  108.158.5.173    aws.amazon.com</span></span>
 <span class="line"><span>bunny       23.251.127.66    bunny.net</span></span>
 <span class="line"><span></span></span></code></pre>
-<p>Each row is the hostname that was benchmarked. Not a similar domain, not a guess — the one the TLS handshakes carried. Config drift after the scan is caught the same way: revalidation re-handshakes the cached best with the same SNI, and the day it stops answering, the next ranked IP is promoted.</p>
+<p>Each row is the hostname that was benchmarked. Not a similar domain, not a guess — the one the TLS handshakes carried. Config drift after the scan is caught the same way: revalidation re-handshakes the cached best with the same SNI, and the day it stops answering, the next candidates are <strong>re-measured for bandwidth</strong> and the fastest of them is promoted.</p>
 <h2 id="the-one-place-it-could-bite-and-it-is-not-a-move-spinip-makes" tabindex="-1">The one place it could bite — and it is not a move SpinIP makes</h2>
 <p>Some providers are per-customer: a healthy edge for one customer may decline another. That only matters if you take a ranked IP and point a <em>different</em> domain at it by hand.</p>
 <div class="tablewrap"><table><thead>

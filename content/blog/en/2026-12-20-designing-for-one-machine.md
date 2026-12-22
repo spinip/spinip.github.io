@@ -1,6 +1,6 @@
 ---
 title: "Why we built a metered mode, a provider filter and layer attribution"
-desc: "Three features, three real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out."
+desc: "Three features, four real networks. The reasoning is on record before the code, so you can check the implementation against it — and see what we left out."
 date: 2026-12-20
 group: notes
 order: 7
@@ -15,7 +15,7 @@ value: "设计写在代码之前，可逐条核对"
 Every CDN scheduler optimizes an average; a single machine lives on one path. This batch was built for four networks that live in that gap:
 
 1. [Your CDN is fast for everyone but you](/blog/2026-12-20-your-path-not-the-average/) — multi-CDN steering seen from one chair.
-2. [Your packets cross an ocean for no reason](/blog/2026-12-20-traffic-follows-billing/) — settlement detours and the locally-peered sibling range.
+2. [Your packets cross an ocean for no reason](/blog/2026-12-20-traffic-follows-billing/) — routing detours and the locally-peered sibling range.
 3. [Metered links](/blog/2026-12-20-metered-links-few-mb/) — a full ranking for a constant few MB.
 4. [Attribution by layer](/blog/2026-12-20-attribute-by-layer/) — one degraded point of presence, triaged in seconds.
 
@@ -37,16 +37,16 @@ Each failure is labelled with the layer that observed it and a reason that layer
 
 A promise about traffic is written in online bytes — what a metered user pays for — not in payload arithmetic. The help text says "a few MB on the wire" because that is what the interface counters measured.
 
-## Statuses ride on every row
+## Statuses travel with every row
 
 The status line was already parsed while reading headers; it now gets printed, so a throughput column that reads low carries its own explanation.
 
-## What we deliberately left out
+## What we deliberately left out — and what we added later
 
 - **BGP-prefix-uniform sampling** — research, measurable but not rushed.
 - **OS metered-connection auto-detection** — needs per-OS plumbing; a flag is honest enough for now.
 - **Rescans triggered by egress-IP change** — service-mode work.
-- **Curated download-domain presets** — every domain must be individually verified for CDN ownership and switchability first. An unverified preset would be a promise without evidence.
+- **Curated download-domain presets** — **we shipped this later**: the built-in library (`spinip site`) holds 8 hosts, each verified to return a body. Unverified domains still get no preset — a promise without evidence is not a preset.
 
 ## FAQ
 

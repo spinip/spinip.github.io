@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="SpinIP — the same file downloads 6.8× faster: bandwidth 0.7 → 5.0 Mb/s, handshakes 339 ms → 197 ms (measured)" />
+<meta property="og:image:alt" content="SpinIP — the same file downloads 4.3× faster: bandwidth 3.1 → 13.3 Mb/s, handshakes 413 ms → 109 ms (measured)" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://spinip.github.io/assets/og-zh.png" />
 
@@ -51,7 +51,7 @@
       "headline": "钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则",
       "description": "钉住要写 /etc/hosts，所以它值得一个不绕弯的风险回答。可访问性的保证从哪里来，钉住花掉了什么，以及让花费接近于零的构造规则。",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-22",
       "inLanguage": "zh",
       "url": "https://spinip.github.io/zh/blog/2026-12-20-pin-what-you-measured/",
       "author": {
@@ -149,7 +149,7 @@
     <a class="item lvl2" href="/zh/blog/2026-12-20-attribute-by-layer/">慢的是你，还是他们？一条命令，十秒见分晓 —— 默认答案 1800ms，兄弟候选 15ms</a>
     <a class="item lvl2" href="/zh/blog/2026-12-20-faster-game-downloads/">游戏更新跑满带宽 —— 这几个下载域名，一条命令直接测</a>
     <a class="item lvl2" href="/zh/blog/2026-12-20-faster-model-downloads/">模型下载跑满带宽 —— Hugging Face 的下载域名，一条命令直接测</a>
-    <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>设计与结算</span></button>
+    <button class="item group" data-group="notes" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>设计与交付笔记</span></button>
     <a class="item lvl2" href="/zh/blog/2026-12-20-designing-for-one-machine/">为什么做了计量模式、厂商过滤和分层归因</a>
     <a class="item lvl2" href="/zh/blog/2026-12-20-what-the-meters-said/">交付那天，计量表说了什么 —— 承诺 2MB，实测 3.5MB</a>
     <a class="item lvl2 current" href="/zh/blog/2026-12-20-pin-what-you-measured/">钉住会弄坏什么、不会弄坏什么 —— 以及让它安全的那条规则</a>
@@ -190,7 +190,7 @@
 <span class="line"><span>cloudfront  108.158.5.173    aws.amazon.com</span></span>
 <span class="line"><span>bunny       23.251.127.66    bunny.net</span></span>
 <span class="line"><span></span></span></code></pre>
-<p>每一行都是被测量的那个 hostname。不是相近的域名，不是猜的——就是 TLS 握手里带的那一个。扫描之后的配置漂移，用同样的办法兜住：revalidate 会用同样的 SNI 重新握手缓存里的最佳项；它哪天不应答了，下一个排名的 IP 就被提上来。</p>
+<p>每一行都是被测量的那个 hostname。不是相近的域名，不是猜的——就是 TLS 握手里带的那一个。扫描之后的配置漂移，用同样的办法兜住：revalidate 会用同样的 SNI 重新握手缓存里的最佳项；它哪天不应答了，后面几个候选会被<strong>重新测一遍带宽</strong>，按实测值把最快的那个提上来。</p>
 <h2 id="唯一可能出事的地方而那不是-spinip-会做的动作" tabindex="-1">唯一可能出事的地方，而那不是 SpinIP 会做的动作</h2>
 <p>有些厂商是按客户的：某个客户健康的边缘，可能对另一个客户不应答。这只在你手动把排名里的 IP 指向<em>另一个</em>域名时才有意义。</p>
 <div class="tablewrap"><table><thead>
@@ -203,7 +203,7 @@
 <tbody>
 <tr>
 <td>SNI 通用</td>
-<td>Cloudflare、Fastly、CloudFront</td>
+<td>Cloudflare、Fastly、CloudFront、CacheFly</td>
 <td>正常运行下安全——每个边缘都带着所有客户的 zone，证书也在</td>
 </tr>
 <tr>
@@ -214,7 +214,7 @@
 </tbody>
 </table></div><p>这不是假设。就在一个 Azure Front Door 边缘（<code>150.171.110.103</code>）上，带 SNI <code>cdnportal.azurefd.net</code> 的握手被拒，而 <code>dinitelemetry.azurefd.net</code> 在同一个 IP 上应答；过一阵再测，两个都应答。同一个边缘、同一家公司、同一个产品，不同的按客户配置，随时间传播。把域名指向缺它配置的边缘，意味着那一个站点要等握手，直到你清理掉或换另一个排名的 IP。别的都不受影响。</p>
 <h2 id="钉你自己的域名规则已经定好" tabindex="-1">钉你自己的域名：规则已经定好</h2>
-<p>&quot;钉自己的域名&quot;在路线图上，规则写在案上：</p>
+<p>&quot;钉自己的域名&quot;<strong>还没上线</strong>，规则先定在案上：</p>
 <ol>
 <li><strong>资格来自用域名自己的 SNI 去测量。</strong> 钉你测过的那个——<code>spinip test your.domain</code> 现在就是这么工作的。</li>
 <li><strong>握手加上字节不等于&quot;在服务&quot;。</strong> 有些 CDN 用自己的错误页回答未知域名——Fastly 的未知域名页、Cloudflare 的 530。资格要求三态结论：证书覆盖该域名<em>并且</em>应答不是 CDN 自己的错误页。</li>
