@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>网络慢？换IP速度飙10倍。 — SpinIP</title>
-<meta name="description" content="解析器只给了你其中一台地址，而它恰好是慢的那台。SpinIP 把候选池真下一遍，一键优选最快IP 钉住 —— 实测带宽最高飙 10 倍。" />
+<meta name="description" content="解析器只给了你其中一台地址，而它恰好是慢的那台。SpinIP 把候选池真下一遍，一键优选最快IP 钉住 —— 实测带宽最高飙 11.5 倍。" />
 <link rel="canonical" href="https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="author" content="SpinIP" />
@@ -15,7 +15,7 @@
 <meta property="og:locale:alternate" content="en_US" />
 <meta property="og:url" content="https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/" />
 <meta property="og:title" content="网络慢？换IP速度飙10倍。 — SpinIP" />
-<meta property="og:description" content="解析器只给了你其中一台地址，而它恰好是慢的那台。SpinIP 把候选池真下一遍，一键优选最快IP 钉住 —— 实测带宽最高飙 10 倍。" />
+<meta property="og:description" content="解析器只给了你其中一台地址，而它恰好是慢的那台。SpinIP 把候选池真下一遍，一键优选最快IP 钉住 —— 实测带宽最高飙 11.5 倍。" />
 <meta property="og:image" content="https://spinip.github.io/assets/og-zh.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -26,7 +26,7 @@
 
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="网络慢？换IP速度飙10倍。 — SpinIP" />
-<meta name="twitter:description" content="解析器只给了你其中一台地址，而它恰好是慢的那台。SpinIP 把候选池真下一遍，一键优选最快IP 钉住 —— 实测带宽最高飙 10 倍。" />
+<meta name="twitter:description" content="解析器只给了你其中一台地址，而它恰好是慢的那台。SpinIP 把候选池真下一遍，一键优选最快IP 钉住 —— 实测带宽最高飙 11.5 倍。" />
 
 <link rel="icon" href="https://spinip.github.io/assets/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://spinip.github.io/sitemap.xml" />
@@ -49,9 +49,9 @@
       "@type": "BlogPosting",
       "@id": "https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/#post",
       "headline": "网络慢？换IP速度飙10倍。",
-      "description": "解析器只给了你其中一台地址，而它恰好是慢的那台。SpinIP 把候选池真下一遍，一键优选最快IP 钉住 —— 实测带宽最高飙 10 倍。",
+      "description": "解析器只给了你其中一台地址，而它恰好是慢的那台。SpinIP 把候选池真下一遍，一键优选最快IP 钉住 —— 实测带宽最高飙 11.5 倍。",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-25",
       "inLanguage": "zh",
       "url": "https://spinip.github.io/zh/blog/2026-12-20-your-path-not-the-average/",
       "author": {
@@ -209,7 +209,7 @@
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>bunny — top 15 edge IPs</span></span>
 <span class="line"><span>  ⚡ pinned vs dns default · tls 9× faster (18 vs 171 ms) · bandwidth 11.5× more (40.4 vs 3.5 Mb/s)</span></span>
 <span class="line"><span></span></span></code></pre>
-<p><strong>3.5 → 40.4 Mb/s</strong>——这就是标题里那个 10 倍的出处。倍数取决于 DNS 给了你哪台、那一分钟的网络什么样；spinip 只对自己的路径说话。</p>
+<p><strong>3.5 → 40.4 Mb/s</strong>——这就是标题里那个 11.5 倍的出处。倍数取决于 DNS 给了你哪台、那一分钟的网络什么样；spinip 只对自己的路径说话。</p>
 <p>同一份构建，在 GitHub Actions 的 runner（Azure centralus）上量到的是 jsDelivr 带路径那一条：带宽 <strong>257.5 → 321.7 Mb/s（1.25×）</strong>。</p>
 <p>倍率比家宽那次小得多，因为那台 runner 的 DNS 本来就指向一台不慢的边缘——<strong>DNS 给的答案已经够好时，钉住能拿到的就只是那点差别</strong>。换一条网络，数字就换一套；这正是重点：你量的是你自己的路径。</p>
 <h2 id="只想用某一家-cdn它照样得跑赢才算" tabindex="-1">只想用某一家 CDN？它照样得跑赢才算</h2>

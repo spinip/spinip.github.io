@@ -1,6 +1,6 @@
 ---
 title: "网络慢？换IP速度飙10倍。"
-desc: "解析器只给了你其中一台地址，而它恰好是慢的那台。SpinIP 把候选池真下一遍，一键优选最快IP 钉住 —— 实测带宽最高飙 10 倍。"
+desc: "解析器只给了你其中一台地址，而它恰好是慢的那台。SpinIP 把候选池真下一遍，一键优选最快IP 钉住 —— 实测带宽最高飙 11.5 倍。"
 date: 2026-12-20
 group: guides
 order: 1
@@ -9,7 +9,7 @@ persona: |
   高级：运维 / 折腾党，想知道它到底走哪台边缘
 goal: "让读者现在就跑一次 spinip test，把最快的那台钉住"
 audience_now: "下载慢的人"
-value: "同一个下载，带宽最高飙 10 倍"
+value: "同一个下载，带宽最高飙 11.5 倍"
 ---
 
 同一个网站，朋友秒开，你这边转圈。SpinIP 把这个域名实际有的边缘全测一遍，把最快的那台钉给这台机器。
@@ -60,7 +60,7 @@ bunny — top 15 edge IPs
   ⚡ pinned vs dns default · tls 9× faster (18 vs 171 ms) · bandwidth 11.5× more (40.4 vs 3.5 Mb/s)
 ```
 
-**3.5 → 40.4 Mb/s**——这就是标题里那个 10 倍的出处。倍数取决于 DNS 给了你哪台、那一分钟的网络什么样；spinip 只对自己的路径说话。
+**3.5 → 40.4 Mb/s**——这就是标题里那个 11.5 倍的出处。倍数取决于 DNS 给了你哪台、那一分钟的网络什么样；spinip 只对自己的路径说话。
 
 同一份构建，在 GitHub Actions 的 runner（Azure centralus）上量到的是 jsDelivr 带路径那一条：带宽 **257.5 → 321.7 Mb/s（1.25×）**。
 

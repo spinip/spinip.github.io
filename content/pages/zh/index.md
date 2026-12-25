@@ -1,6 +1,6 @@
 ---
 title: "网络慢？换IP速度飙10倍。"
-desc: "一键优选最快IP：在你自己的机器上把每个候选真下一遍，把最快的那台钉进 /etc/hosts。实测带宽最高飙 10 倍。零驻留，单个静态二进制。"
+desc: "一键优选最快IP：在你自己的机器上把每个候选真下一遍，把最快的那台钉进 /etc/hosts。实测带宽最高飙 11.5 倍。零驻留，单个小体积二进制。"
 ---
 
 <div class="hero">
@@ -28,7 +28,8 @@ spinip clean                  # 全部交还给 DNS
 ```
 
 - **默认零驻留** —— 跑一次就退出；`service start` 才会向系统登记一个每 6 小时重测的计划，那时才有一个常驻进程。
-- **单个静态二进制** —— strip 后约 1–2 MB（ReleaseFast）：macOS、Linux、Windows，amd64 与 arm64。
+- **单个小体积二进制** —— strip 后 macOS 1.1 MB、Linux 1.5 MB（ReleaseFast）：
+  macOS、Linux、Windows，amd64 与 arm64。Linux 那份是静态链接，不依赖任何 libc。
 - **三种来源，一个接口** —— 官方 CDN 网段、全球 DoH 应答，或你自己写在 `spinip.json` 里的清单。
 
 ## 为什么你量到的数字就是你能留住的数字
@@ -50,6 +51,23 @@ spinip clean                  # 全部交还给 DNS
 ```
 
 `apply` 是增量的：钉住仍然健康的 runner，每个厂商只花一次握手，不写 hosts，所以提权那一步在真有变化之前都是空转。
+
+## 同一份代码，从你自己的程序里调
+
+spinip 是个 CLI，但它背后的测量是一个带 C ABI 的库 —— 于是 SQLite、DuckDB，
+或者你自己的程序都能驱动它：
+
+```sh
+sqlite3 :memory: ".load ./spinip.so" \
+  "create virtual table e using spinip_edges;
+   select rank, ip, round(mbps, 2), colo from e where host = 'cdn.jsdelivr.net';"
+
+duckdb --unsigned -c ".load ./spinip.duckdb_extension" \
+  "select rank, ip, round(mbps, 2), colo from spinip_edges('cdn.jsdelivr.net');"
+```
+
+库在进程内跑的是 CLI 自己那条路，所以一条查询与一行终端输出，对数字的说法
+永远一致。
 
 ## FAQ
 
@@ -75,7 +93,7 @@ DNS 替你挑的边缘，可能正好是你网络上的慢的那个。钉住是�
 
 ### 这个倍数换台机器还成立吗？
 
-**10 倍**那一跑是 bunny：带宽 **3.5 → 40.4 Mb/s**、握手 **171 ms → 18.5 ms**（11.5 倍带宽、9 倍延迟），在 GitHub Actions 的 runner 上量到的。家宽那次是 4.3 倍，jsDelivr 那次 1.25 倍——**倍数取决于 DNS 给了你哪台、那一分钟的网络什么样**。spinip 只对自己的路径说话，不承诺倍数。
+**11.5 倍**那一跑是 bunny：带宽 **3.5 → 40.4 Mb/s**、握手 **171 ms → 18.5 ms**（11.5 倍带宽、9 倍延迟），在 GitHub Actions 的 runner 上量到的。家宽那次是 4.3 倍，jsDelivr 那次 1.25 倍——**倍数取决于 DNS 给了你哪台、那一分钟的网络什么样**。spinip 只对自己的路径说话，不承诺倍数。
 
 ### 测一次要下多少东西？会不会被限流？
 

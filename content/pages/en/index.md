@@ -1,10 +1,10 @@
 ---
-title: "Slow network? Swap the IP — 10× faster."
-desc: "One command picks the fastest IP: spinip really downloads from every candidate on your own machine and pins the winner into /etc/hosts. Measured up to 10× faster. Zero daemon, one static binary."
+title: "Slow network? Swap the IP — 11.5× faster."
+desc: "One command picks the fastest IP: spinip really downloads from every candidate on your own machine and pins the winner into /etc/hosts. Measured up to 11.5× faster. Zero daemon, one small binary."
 ---
 
 <div class="hero">
-  <h1>Slow network? Swap the IP — 10× faster.<br /><span class="accent">One command picks the fastest IP</span></h1>
+  <h1>Slow network? Swap the IP — 11.5× faster.<br /><span class="accent">One command picks the fastest IP</span></h1>
   <div class="installbox">
     <code>curl -fsSL https://spinip.github.io/install.sh | sh</code>
     <button class="copy" data-copy="curl -fsSL https://spinip.github.io/install.sh | sh" data-copied="Copied">Copy</button>
@@ -28,7 +28,9 @@ spinip clean                  # hand everything back to DNS
 ```
 
 - **Zero daemon** — runs once and exits; nothing stays resident.
-- **One static binary** — about 1–2 MB after stripping (ReleaseFast): macOS, Linux and Windows on amd64 and arm64.
+- **One small binary** — 1.1 MB on macOS, 1.5 MB on Linux, after stripping
+  (ReleaseFast): macOS, Linux and Windows on amd64 and arm64. The Linux build
+  is statically linked, so it needs no libc at all.
 - **Three sources, one interface** — official CDN ranges, global DoH answers, or your own list in `spinip.json`.
 
 ## Why the number you get is the number you keep
@@ -50,6 +52,23 @@ Your DNS default is measured alongside, in the same mode, as the baseline to bea
 ```
 
 `apply` is incremental: a runner whose pins still verify costs one handshake per provider and no hosts write, so the privileged step stays a no-op until something actually changes.
+
+## The same code, from your own program
+
+spinip is a CLI, but the measurement behind it is a library with a C ABI — so
+SQLite, DuckDB, or your own program can drive it:
+
+```sh
+sqlite3 :memory: ".load ./spinip.so" \
+  "create virtual table e using spinip_edges;
+   select rank, ip, round(mbps, 2), colo from e where host = 'cdn.jsdelivr.net';"
+
+duckdb --unsigned -c ".load ./spinip.duckdb_extension" \
+  "select rank, ip, round(mbps, 2), colo from spinip_edges('cdn.jsdelivr.net');"
+```
+
+The library runs the CLI's own code path in-process, so a query and a terminal
+line never disagree about the numbers.
 
 ## FAQ
 
@@ -75,7 +94,7 @@ It also only covers **your path to the edge**: a slow origin, or a slow edge-to-
 
 ### Does the multiplier hold on another machine?
 
-The **10×** run was bunny: bandwidth **3.5 → 40.4 Mb/s**, handshakes **171 ms → 18.5 ms** (11.5× bandwidth, 9× latency), measured on a GitHub Actions runner. The home link gave 4.3×, jsDelivr gave 1.25× — **the multiplier depends on which address DNS handed you and what the network was doing that minute**. spinip speaks for your path, not for a multiplier.
+The **11.5×** run was bunny: bandwidth **3.5 → 40.4 Mb/s**, handshakes **171 ms → 18.5 ms** (9× latency), measured on a GitHub Actions runner. The home link gave 4.3×, jsDelivr gave 1.25× — **the multiplier depends on which address DNS handed you and what the network was doing that minute**. spinip speaks for your path, not for a multiplier.
 
 ### How much does a scan download? Will I get rate-limited?
 

@@ -1,6 +1,6 @@
 ---
-title: "Slow network? Swap the IP — 10× faster."
-desc: "You were handed one address out of many, and it is the slow one. SpinIP really downloads from every candidate on your own machine and pins the fastest — measured up to 10× faster."
+title: "Slow network? Swap the IP — 11.5× faster."
+desc: "You were handed one address out of many, and it is the slow one. SpinIP really downloads from every candidate on your own machine and pins the fastest — measured up to 11.5× faster."
 date: 2026-12-20
 group: guides
 order: 1
@@ -9,7 +9,7 @@ persona: |
   高级：运维 / 折腾党，想知道它到底走哪台边缘
 goal: "让读者现在就跑一次 spinip test，把最快的那台钉住"
 audience_now: "下载慢的人"
-value: "同一个下载，带宽最高飙 10 倍"
+value: "同一个下载，带宽最高飙 11.5 倍"
 ---
 
 Some sites load instantly for your friends and crawl for you. SpinIP shows you every edge that domain actually has, measures them from your machine with real traffic, and pins the fastest one.
@@ -60,7 +60,7 @@ bunny — top 15 edge IPs
   ⚡ pinned vs dns default · tls 9× faster (18 vs 171 ms) · bandwidth 11.5× more (40.4 vs 3.5 Mb/s)
 ```
 
-**3.5 → 40.4 Mb/s** — that is where the 10× in the title comes from. The multiplier depends on which address DNS handed you and on what the network was doing that minute; spinip speaks for your path, not for a number.
+**3.5 → 40.4 Mb/s** — that is where the 11.5× in the title comes from. The multiplier depends on which address DNS handed you and on what the network was doing that minute; spinip speaks for your path, not for a number.
 
 The same build, measured on a GitHub Actions runner (Azure centralus), gave jsDelivr with a path: bandwidth **257.5 → 321.7 Mb/s (1.25×)**.
 
