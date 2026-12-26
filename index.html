@@ -217,6 +217,16 @@ nothing else could be measured either.</p>
 <p>The <strong>11.5×</strong> run was bunny: bandwidth <strong>3.5 → 40.4 Mb/s</strong>, handshakes <strong>171 ms → 18.5 ms</strong> (9× latency), measured on a GitHub Actions runner. The home link gave 4.3×, jsDelivr gave 1.25× — <strong>the multiplier depends on which address DNS handed you and what the network was doing that minute</strong>. spinip speaks for your path, not for a multiplier.</p>
 <h3 id="how-much-does-a-scan-download-will-i-get-rate-limited" tabindex="-1">How much does a scan download? Will I get rate-limited?</h3>
 <p>Every candidate is downloaded for real (a few MB) — that is the only way to measure throughput, and it means the edge may see a burst. On a metered link use <code>--lite</code>: every download stops at 64 KiB, and a whole scan stays within about 3.5 MB.</p>
+<h3 id="the-measured-edge-is-slower-than-my-dns-default-does-spinip-pin-it-anyway" tabindex="-1">The measured edge is slower than my DNS default — does spinip pin it anyway?</h3>
+<p>No. A pin trades the resolver's guarantee for measured speed, so it is only
+made when the measured edge is actually faster. When it is not — or when the
+winner cannot serve a download at all — spinip leaves <code>/etc/hosts</code> alone and
+says so:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>frontdoor — top 7 edge IPs</span></span>
+<span class="line"><span>  the dns default is faster (11.3 vs 10.3 Mb/s) · nothing pinned</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>Some runs will find an edge that beats the default and some will not; that
+is the measurement talking, not a verdict on the provider.</p>
 <h3 id="where-do-i-read-the-field-guides" tabindex="-1">Where do I read the field guides?</h3>
 <p>The left sidebar carries every article: six field guides — multi-CDN steering seen from one machine, settlement detours, metered links, failure attribution by layer, faster game downloads, faster model downloads — plus the design and ship notes behind them.</p>
 
@@ -239,6 +249,7 @@ nothing else could be measured either.</p>
       <a class="item anchor sub" href="#why-does-the-best-row-have-no-bandwidth-while-an-alternative-does">Why does the best row have no bandwidth while an alternative does?</a>
       <a class="item anchor sub" href="#does-the-multiplier-hold-on-another-machine">Does the multiplier hold on another machine?</a>
       <a class="item anchor sub" href="#how-much-does-a-scan-download-will-i-get-rate-limited">How much does a scan download? Will I get rate-limited?</a>
+      <a class="item anchor sub" href="#the-measured-edge-is-slower-than-my-dns-default-does-spinip-pin-it-anyway">The measured edge is slower than my DNS default — does spinip pin it anyway?</a>
       <a class="item anchor sub" href="#where-do-i-read-the-field-guides">Where do I read the field guides?</a>
   </div>
 </aside>

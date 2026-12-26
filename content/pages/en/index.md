@@ -126,6 +126,21 @@ The **11.5×** run was bunny: bandwidth **3.5 → 40.4 Mb/s**, handshakes **171 
 
 Every candidate is downloaded for real (a few MB) — that is the only way to measure throughput, and it means the edge may see a burst. On a metered link use `--lite`: every download stops at 64 KiB, and a whole scan stays within about 3.5 MB.
 
+### The measured edge is slower than my DNS default — does spinip pin it anyway?
+
+No. A pin trades the resolver's guarantee for measured speed, so it is only
+made when the measured edge is actually faster. When it is not — or when the
+winner cannot serve a download at all — spinip leaves `/etc/hosts` alone and
+says so:
+
+```
+frontdoor — top 7 edge IPs
+  the dns default is faster (11.3 vs 10.3 Mb/s) · nothing pinned
+```
+
+Some runs will find an edge that beats the default and some will not; that
+is the measurement talking, not a verdict on the provider.
+
 ### Where do I read the field guides?
 
 The left sidebar carries every article: six field guides — multi-CDN steering seen from one machine, settlement detours, metered links, failure attribution by layer, faster game downloads, faster model downloads — plus the design and ship notes behind them.
