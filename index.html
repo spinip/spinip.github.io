@@ -193,6 +193,26 @@ line never disagree about the numbers.</p>
 <p>The edge DNS picks for you can be the slow one from your network. A pin trades that DNS guarantee for measured speed — and <code>spinip clean</code> gives the guarantee back, any time.</p>
 <p>Two things to be clear about: <strong>a download already in flight is not interrupted</strong> (reconnects use the pinned edge), and <strong>you probably should not pin your own API hostname</strong> — pinning one edge gives up anycast failover; <code>spinip test &lt;domain&gt;</code> is enough to see who serves it.</p>
 <p>It also only covers <strong>your path to the edge</strong>: a slow origin, or a slow edge-to-origin fetch, is outside what it measures.</p>
+<h3 id="some-edges-give-no-bandwidth-at-all-why-does-the-column-read-unknown" tabindex="-1">Some edges give no bandwidth at all — why does the column read <code>unknown</code>?</h3>
+<p>Because there was nothing to download. A measurement is a real download from
+the edge: the TLS handshake can succeed and then the edge answers 403, a
+redirect, or a 200 with no body — so there is no throughput to report, which
+is not the same as a throughput of zero. That is why the cell reads
+<code>unknown</code> rather than <code>0.0</code>.</p>
+<p>Two of the nine presets are like this in practice: <strong>imperva</strong> (it is a WAF —
+it refuses bodies to anything that looks like a crawler) and <strong>cachefly</strong> (its
+edges answer 200 with an empty body). The other seven measure a bandwidth fine.</p>
+<p>For those two, the ranking speaks about <strong>handshake latency</strong> — which edge
+answers fastest, not which downloads fastest. Give a preset a fixed download
+path and the edge may serve that one instead; GitHub is the case where it
+worked (<code>/spinip/spinip</code>), and the paths live next to the presets, so they
+are easy to change.</p>
+<h3 id="why-does-the-best-row-have-no-bandwidth-while-an-alternative-does" tabindex="-1">Why does the best row have no bandwidth while an alternative does?</h3>
+<p>The re-verification measures again, and that round may find no edge serving a
+body. The alternative's number is from the <strong>earlier</strong> scan — it is the cached
+value, and it is still a fact about that edge at that time. So the honest
+reading is: the edge that used to be fastest did not answer this time, and
+nothing else could be measured either.</p>
 <h3 id="does-the-multiplier-hold-on-another-machine" tabindex="-1">Does the multiplier hold on another machine?</h3>
 <p>The <strong>11.5×</strong> run was bunny: bandwidth <strong>3.5 → 40.4 Mb/s</strong>, handshakes <strong>171 ms → 18.5 ms</strong> (9× latency), measured on a GitHub Actions runner. The home link gave 4.3×, jsDelivr gave 1.25× — <strong>the multiplier depends on which address DNS handed you and what the network was doing that minute</strong>. spinip speaks for your path, not for a multiplier.</p>
 <h3 id="how-much-does-a-scan-download-will-i-get-rate-limited" tabindex="-1">How much does a scan download? Will I get rate-limited?</h3>
@@ -215,6 +235,8 @@ line never disagree about the numbers.</p>
       <a class="item anchor sub" href="#is-anything-left-running">Is anything left running?</a>
       <a class="item anchor sub" href="#which-providers-can-it-benchmark">Which providers can it benchmark?</a>
       <a class="item anchor sub" href="#what-does-a-pin-change">What does a pin change?</a>
+      <a class="item anchor sub" href="#some-edges-give-no-bandwidth-at-all-why-does-the-column-read-unknown">Some edges give no bandwidth at all — why does the column read unknown?</a>
+      <a class="item anchor sub" href="#why-does-the-best-row-have-no-bandwidth-while-an-alternative-does">Why does the best row have no bandwidth while an alternative does?</a>
       <a class="item anchor sub" href="#does-the-multiplier-hold-on-another-machine">Does the multiplier hold on another machine?</a>
       <a class="item anchor sub" href="#how-much-does-a-scan-download-will-i-get-rate-limited">How much does a scan download? Will I get rate-limited?</a>
       <a class="item anchor sub" href="#where-do-i-read-the-field-guides">Where do I read the field guides?</a>

@@ -192,6 +192,19 @@ macOS、Linux、Windows，amd64 与 arm64。Linux 那份是静态链接，不依
 <p>DNS 替你挑的边缘，可能正好是你网络上的慢的那个。钉住是拿这份 DNS 保证换实测速度——而 <code>spinip clean</code> 随时把保证还回来。</p>
 <p>两点要说清：<strong>已经在下的下载不会被打断</strong>，重连才走钉住的那台；<strong>自己的 API 域名建议别钉</strong>——钉一个边缘等于放弃 anycast 的故障转移，那种场景用 <code>spinip test &lt;域名&gt;</code> 看归属就够。</p>
 <p>它也只管<strong>你到边缘这一段</strong>：源站本身慢、边缘回源慢，都不在它的测量范围里。</p>
+<h3 id="有的边缘一点带宽都给不了-那一栏为什么写-unknown" tabindex="-1">有的边缘一点带宽都给不了 —— 那一栏为什么写 <code>unknown</code>？</h3>
+<p>因为<strong>没有东西可下</strong>。测速是对边缘的真下载：TLS 握手可以成功，然后边缘回 403、
+一个跳转、或者一个没有正文的 200 —— 于是没有吞吐可报，这与吞吐为零不是一回事。
+所以那一格写 <code>unknown</code>，不写 <code>0.0</code>。</p>
+<p>实践中九家预设有两家属这一类：<strong>imperva</strong>（它本身是 WAF —— 对像爬虫的东西
+不给正文）与 <strong>cachefly</strong>（边缘回 200 但正文是空的）。其余七家都能测出带宽。</p>
+<p>这两家的排名说的是<strong>握手延迟</strong> —— 哪台边缘答得快，不是哪台下载快。给预设配
+一条固定的下载路径，边缘也许会给那一条；GitHub 就是配成功的（<code>/spinip/spinip</code>），
+路径就写在预设旁边，好改。</p>
+<h3 id="为什么-best-那行没有带宽alt-那行却有" tabindex="-1">为什么 best 那行没有带宽，alt 那行却有？</h3>
+<p>复验时会<strong>重新量一遍</strong>，那一轮可能没有任何边缘给正文。alt 上的数字来自<strong>上一次</strong>
+扫描 —— 它是缓存里的值，而且它仍然是那一刻那条边缘的事实。所以诚实的读法是：
+原来最快的那条这次没答应，而别的也没量出来。</p>
 <h3 id="这个倍数换台机器还成立吗" tabindex="-1">这个倍数换台机器还成立吗？</h3>
 <p><strong>11.5 倍</strong>那一跑是 bunny：带宽 <strong>3.5 → 40.4 Mb/s</strong>、握手 <strong>171 ms → 18.5 ms</strong>（11.5 倍带宽、9 倍延迟），在 GitHub Actions 的 runner 上量到的。家宽那次是 4.3 倍，jsDelivr 那次 1.25 倍——<strong>倍数取决于 DNS 给了你哪台、那一分钟的网络什么样</strong>。spinip 只对自己的路径说话，不承诺倍数。</p>
 <h3 id="测一次要下多少东西会不会被限流" tabindex="-1">测一次要下多少东西？会不会被限流？</h3>
@@ -214,6 +227,8 @@ macOS、Linux、Windows，amd64 与 arm64。Linux 那份是静态链接，不依
       <a class="item anchor sub" href="#会有东西留在后台吗">会有东西留在后台吗？</a>
       <a class="item anchor sub" href="#能测哪些厂商">能测哪些厂商？</a>
       <a class="item anchor sub" href="#钉住改变了什么">钉住改变了什么？</a>
+      <a class="item anchor sub" href="#有的边缘一点带宽都给不了-那一栏为什么写-unknown">有的边缘一点带宽都给不了 —— 那一栏为什么写 unknown？</a>
+      <a class="item anchor sub" href="#为什么-best-那行没有带宽alt-那行却有">为什么 best 那行没有带宽，alt 那行却有？</a>
       <a class="item anchor sub" href="#这个倍数换台机器还成立吗">这个倍数换台机器还成立吗？</a>
       <a class="item anchor sub" href="#测一次要下多少东西会不会被限流">测一次要下多少东西？会不会被限流？</a>
       <a class="item anchor sub" href="#场景指南在哪读">场景指南在哪读？</a>

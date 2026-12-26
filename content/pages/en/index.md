@@ -92,6 +92,32 @@ Two things to be clear about: **a download already in flight is not interrupted*
 
 It also only covers **your path to the edge**: a slow origin, or a slow edge-to-origin fetch, is outside what it measures.
 
+### Some edges give no bandwidth at all — why does the column read `unknown`?
+
+Because there was nothing to download. A measurement is a real download from
+the edge: the TLS handshake can succeed and then the edge answers 403, a
+redirect, or a 200 with no body — so there is no throughput to report, which
+is not the same as a throughput of zero. That is why the cell reads
+`unknown` rather than `0.0`.
+
+Two of the nine presets are like this in practice: **imperva** (it is a WAF —
+it refuses bodies to anything that looks like a crawler) and **cachefly** (its
+edges answer 200 with an empty body). The other seven measure a bandwidth fine.
+
+For those two, the ranking speaks about **handshake latency** — which edge
+answers fastest, not which downloads fastest. Give a preset a fixed download
+path and the edge may serve that one instead; GitHub is the case where it
+worked (`/spinip/spinip`), and the paths live next to the presets, so they
+are easy to change.
+
+### Why does the best row have no bandwidth while an alternative does?
+
+The re-verification measures again, and that round may find no edge serving a
+body. The alternative's number is from the **earlier** scan — it is the cached
+value, and it is still a fact about that edge at that time. So the honest
+reading is: the edge that used to be fastest did not answer this time, and
+nothing else could be measured either.
+
 ### Does the multiplier hold on another machine?
 
 The **11.5×** run was bunny: bandwidth **3.5 → 40.4 Mb/s**, handshakes **171 ms → 18.5 ms** (9× latency), measured on a GitHub Actions runner. The home link gave 4.3×, jsDelivr gave 1.25× — **the multiplier depends on which address DNS handed you and what the network was doing that minute**. spinip speaks for your path, not for a multiplier.
