@@ -21,9 +21,10 @@ desc: "一键优选最快IP：在你自己的机器上把每个候选真下一�
 
 ```bash
 spinip                        # 当前数据：各预设的缓存排名，瞬时回放
-spinip check                  # 实测候选并给出赢家 —— 只读
+spinip check                  # 实测某个 CDN 的候选并给出赢家 —— 只读
 spinip test cdn.jsdelivr.net  # 用 DoH 测速任意站点
-sudo spinip apply             # 把赢家钉进 /etc/hosts —— 唯一一次 sudo
+sudo spinip apply github.com # 把这个主机名钉到它最快的边缘 —— 唯一一次 sudo
+sudo spinip apply             # 重测已钉住的主机名，刷新它们的钉
 spinip clean                  # 全部交还给 DNS
 ```
 
@@ -31,6 +32,7 @@ spinip clean                  # 全部交还给 DNS
 - **单个小体积二进制** —— strip 后 macOS 1.1 MB、Linux 1.5 MB（ReleaseFast）：
   macOS、Linux、Windows，amd64 与 arm64。Linux 那份是静态链接，不依赖任何 libc。
 - **三种来源，一个接口** —— 官方 CDN 网段、全球 DoH 应答，或你自己写在 `spinip.json` 里的清单。
+- **钉的是主机名** —— hosts 的一行只说一个名字，所以 `spinip apply github.com` 把边缘写给 `github.com`。CDN 自己的站点（`speed.cloudflare.com`）不是钉的目标：钉它加速不了你访问的任何东西。
 
 ## 为什么你量到的数字就是你能留住的数字
 
@@ -50,7 +52,7 @@ spinip clean                  # 全部交还给 DNS
 - run: sudo spinip apply || true
 ```
 
-`apply` 是增量的：钉住仍然健康的 runner，每个厂商只花一次握手，不写 hosts，所以提权那一步在真有变化之前都是空转。
+不带名字的 `apply` 会重测这台 runner 已经钉住的主机名，并刷新它们的钉 —— 候选池是解析器给的地址加上真正服务这个域名的 CDN 边缘，所以钉住的那台退化时会被换掉。它是增量的：钉住仍然健康的 runner，每个主机名只花一次握手，不写 hosts，所以提权那一步在真有变化之前都是空转。
 
 ## 同一份代码，从你自己的程序里调
 
@@ -82,6 +84,16 @@ duckdb --unsigned -c ".load ./spinip.duckdb_extension" \
 ### 能测哪些厂商？
 
 九个预设：八家 CDN（Cloudflare、Fastly、CloudFront、Bunny、Gcore、Imperva、CacheFly、Azure Front Door）加 GitHub，全部来自官方免鉴权的源。别的站点可以按域名测。[每家是怎么通过准入的 →](/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/)
+
+### 钉的是哪个名字？
+
+是你点名的那个：`spinip apply github.com` 去比那些真正服务 `github.com` 的边缘
+—— 解析器自己给的地址，加上真正承载它的那些 CDN 的边缘，归属用这个主机名自己的
+SNI 探出来 —— 把赢家写给 `github.com`。
+
+早先的版本钉的是 CDN 自己的站点（`speed.cloudflare.com`、`www.fastly.com`、
+`bunny.net`）。hosts 的一行只说一个名字，而这些名字是测速站和公司站点：钉它们
+一点正常流量都加速不了。`spinip check <provider>` 仍然量 CDN —— 只是不再写 hosts。
 
 ### 钉住改变了什么？
 

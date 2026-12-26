@@ -143,9 +143,10 @@
 </div>
 <h2 id="这条命令跑完你手里有什么" tabindex="-1">这条命令跑完，你手里有什么</h2>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#6A737D">                        # 当前数据：各预设的缓存排名，瞬时回放</span></span>
-<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">                  # 实测候选并给出赢家 —— 只读</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">                  # 实测某个 CDN 的候选并给出赢家 —— 只读</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#6A737D">  # 用 DoH 测速任意站点</span></span>
-<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">             # 把赢家钉进 /etc/hosts —— 唯一一次 sudo</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> github.com</span><span style="color:#6A737D"> # 把这个主机名钉到它最快的边缘 —— 唯一一次 sudo</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">             # 重测已钉住的主机名，刷新它们的钉</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">                  # 全部交还给 DNS</span></span>
 <span class="line"></span></code></pre>
 <ul>
@@ -153,6 +154,7 @@
 <li><strong>单个小体积二进制</strong> —— strip 后 macOS 1.1 MB、Linux 1.5 MB（ReleaseFast）：
 macOS、Linux、Windows，amd64 与 arm64。Linux 那份是静态链接，不依赖任何 libc。</li>
 <li><strong>三种来源，一个接口</strong> —— 官方 CDN 网段、全球 DoH 应答，或你自己写在 <code>spinip.json</code> 里的清单。</li>
+<li><strong>钉的是主机名</strong> —— hosts 的一行只说一个名字，所以 <code>spinip apply github.com</code> 把边缘写给 <code>github.com</code>。CDN 自己的站点（<code>speed.cloudflare.com</code>）不是钉的目标：钉它加速不了你访问的任何东西。</li>
 </ul>
 <h2 id="为什么你量到的数字就是你能留住的数字" tabindex="-1">为什么你量到的数字就是你能留住的数字</h2>
 <ol>
@@ -168,7 +170,7 @@ macOS、Linux、Windows，amd64 与 arm64。Linux 那份是静态链接，不依
 <span class="line"><span style="color:#6A737D"># 容器里的 npm install 吃不到（Docker 另行生成并挂载 hosts）</span></span>
 <span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span></span>
 <span class="line"></span></code></pre>
-<p><code>apply</code> 是增量的：钉住仍然健康的 runner，每个厂商只花一次握手，不写 hosts，所以提权那一步在真有变化之前都是空转。</p>
+<p>不带名字的 <code>apply</code> 会重测这台 runner 已经钉住的主机名，并刷新它们的钉 —— 候选池是解析器给的地址加上真正服务这个域名的 CDN 边缘，所以钉住的那台退化时会被换掉。它是增量的：钉住仍然健康的 runner，每个主机名只花一次握手，不写 hosts，所以提权那一步在真有变化之前都是空转。</p>
 <h2 id="同一份代码从你自己的程序里调" tabindex="-1">同一份代码，从你自己的程序里调</h2>
 <p>spinip 是个 CLI，但它背后的测量是一个带 C ABI 的库 —— 于是 SQLite、DuckDB，
 或者你自己的程序都能驱动它：</p>
@@ -188,6 +190,13 @@ macOS、Linux、Windows，amd64 与 arm64。Linux 那份是静态链接，不依
 <p>默认不会：SpinIP 跑一次就退出。<code>service</code> 动词存在但<strong>默认不启用</strong>——<code>service start</code> 才会向 launchd / systemd / schtasks 登记一个每 6 小时重测的计划，那时才有一个常驻进程。</p>
 <h3 id="能测哪些厂商" tabindex="-1">能测哪些厂商？</h3>
 <p>九个预设：八家 CDN（Cloudflare、Fastly、CloudFront、Bunny、Gcore、Imperva、CacheFly、Azure Front Door）加 GitHub，全部来自官方免鉴权的源。别的站点可以按域名测。<a href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">每家是怎么通过准入的 →</a></p>
+<h3 id="钉的是哪个名字" tabindex="-1">钉的是哪个名字？</h3>
+<p>是你点名的那个：<code>spinip apply github.com</code> 去比那些真正服务 <code>github.com</code> 的边缘
+—— 解析器自己给的地址，加上真正承载它的那些 CDN 的边缘，归属用这个主机名自己的
+SNI 探出来 —— 把赢家写给 <code>github.com</code>。</p>
+<p>早先的版本钉的是 CDN 自己的站点（<code>speed.cloudflare.com</code>、<code>www.fastly.com</code>、
+<code>bunny.net</code>）。hosts 的一行只说一个名字，而这些名字是测速站和公司站点：钉它们
+一点正常流量都加速不了。<code>spinip check &lt;provider&gt;</code> 仍然量 CDN —— 只是不再写 hosts。</p>
 <h3 id="钉住改变了什么" tabindex="-1">钉住改变了什么？</h3>
 <p>DNS 替你挑的边缘，可能正好是你网络上的慢的那个。钉住是拿这份 DNS 保证换实测速度——而 <code>spinip clean</code> 随时把保证还回来。</p>
 <p>两点要说清：<strong>已经在下的下载不会被打断</strong>，重连才走钉住的那台；<strong>自己的 API 域名建议别钉</strong>——钉一个边缘等于放弃 anycast 的故障转移，那种场景用 <code>spinip test &lt;域名&gt;</code> 看归属就够。</p>
@@ -234,6 +243,7 @@ macOS、Linux、Windows，amd64 与 arm64。Linux 那份是静态链接，不依
       <a class="item anchor sub" href="#需要-root-吗">需要 root 吗？</a>
       <a class="item anchor sub" href="#会有东西留在后台吗">会有东西留在后台吗？</a>
       <a class="item anchor sub" href="#能测哪些厂商">能测哪些厂商？</a>
+      <a class="item anchor sub" href="#钉的是哪个名字">钉的是哪个名字？</a>
       <a class="item anchor sub" href="#钉住改变了什么">钉住改变了什么？</a>
       <a class="item anchor sub" href="#有的边缘一点带宽都给不了-那一栏为什么写-unknown">有的边缘一点带宽都给不了 —— 那一栏为什么写 unknown？</a>
       <a class="item anchor sub" href="#为什么-best-那行没有带宽alt-那行却有">为什么 best 那行没有带宽，alt 那行却有？</a>

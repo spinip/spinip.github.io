@@ -143,9 +143,10 @@
 </div>
 <h2 id="what-you-have-when-the-command-finishes" tabindex="-1">What you have when the command finishes</h2>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#6A737D">                        # the current data: cached rankings per preset, instantly</span></span>
-<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">                  # measure the candidates and show the winners — reads only</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">                  # measure a provider's candidates and show the winners — reads only</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#6A737D">  # speedtest any site over DoH</span></span>
-<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">             # pin the winners into /etc/hosts — the only sudo step</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> github.com</span><span style="color:#6A737D"> # pin that hostname to its fastest edge — the only sudo step</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">             # re-measure the hostnames already pinned, refresh their pins</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">                  # hand everything back to DNS</span></span>
 <span class="line"></span></code></pre>
 <ul>
@@ -154,6 +155,7 @@
 (ReleaseFast): macOS, Linux and Windows on amd64 and arm64. The Linux build
 is statically linked, so it needs no libc at all.</li>
 <li><strong>Three sources, one interface</strong> — official CDN ranges, global DoH answers, or your own list in <code>spinip.json</code>.</li>
+<li><strong>The pin names a host</strong> — a hosts entry speaks about one name, so <code>spinip apply github.com</code> writes the edge against <code>github.com</code>. A provider's own site (<code>speed.cloudflare.com</code>) is not a pin target: pinning it would speed up nothing you visit.</li>
 </ul>
 <h2 id="why-the-number-you-get-is-the-number-you-keep" tabindex="-1">Why the number you get is the number you keep</h2>
 <ol>
@@ -169,7 +171,7 @@ is statically linked, so it needs no libc at all.</li>
 <span class="line"><span style="color:#6A737D"># a container's npm install does not (Docker generates its own)</span></span>
 <span class="line"><span style="color:#E1E4E8">- </span><span style="color:#85E89D">run</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">sudo spinip apply || true</span></span>
 <span class="line"></span></code></pre>
-<p><code>apply</code> is incremental: a runner whose pins still verify costs one handshake per provider and no hosts write, so the privileged step stays a no-op until something actually changes.</p>
+<p><code>apply</code> with no name re-measures the hostnames this runner has already pinned and refreshes their pins — the candidate pool is the resolver's answer plus the edges of the providers that carry that host, so a pinned edge that degraded gets replaced. It is incremental: a runner whose pins still verify costs one handshake per host and no hosts write, so the privileged step stays a no-op until something actually changes.</p>
 <h2 id="the-same-code-from-your-own-program" tabindex="-1">The same code, from your own program</h2>
 <p>spinip is a CLI, but the measurement behind it is a library with a C ABI — so
 SQLite, DuckDB, or your own program can drive it:</p>
@@ -189,6 +191,15 @@ line never disagree about the numbers.</p>
 <p>Not by default: SpinIP runs once and exits. The <code>service</code> verb exists but is <strong>off unless you turn it on</strong> — <code>service start</code> registers a six-hourly re-check with launchd / systemd / schtasks, and only then is something resident.</p>
 <h3 id="which-providers-can-it-benchmark" tabindex="-1">Which providers can it benchmark?</h3>
 <p>Nine presets: eight CDNs (Cloudflare, Fastly, CloudFront, Bunny, Gcore, Imperva, CacheFly, Azure Front Door) plus GitHub, all from official unauthenticated feeds. Any other site can be tested by domain. <a href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">How each one was admitted →</a></p>
+<h3 id="which-name-does-it-pin" tabindex="-1">Which name does it pin?</h3>
+<p>The one you name: <code>spinip apply github.com</code> races the edges that actually
+serve <code>github.com</code> — the resolver's own answer plus the edges of the
+providers that carry it, membership probed with that host's own SNI — and
+writes the winner against <code>github.com</code>.</p>
+<p>Earlier versions pinned the provider's own site instead
+(<code>speed.cloudflare.com</code>, <code>www.fastly.com</code>, <code>bunny.net</code>). A hosts entry
+speaks about exactly one name, and those names are benchmarks and company
+sites: pinning them accelerated nothing anybody visits. <code>spinip check &lt;provider&gt;</code> still measures a provider — it just never writes.</p>
 <h3 id="what-does-a-pin-change" tabindex="-1">What does a pin change?</h3>
 <p>The edge DNS picks for you can be the slow one from your network. A pin trades that DNS guarantee for measured speed — and <code>spinip clean</code> gives the guarantee back, any time.</p>
 <p>Two things to be clear about: <strong>a download already in flight is not interrupted</strong> (reconnects use the pinned edge), and <strong>you probably should not pin your own API hostname</strong> — pinning one edge gives up anycast failover; <code>spinip test &lt;domain&gt;</code> is enough to see who serves it.</p>
@@ -244,6 +255,7 @@ is the measurement talking, not a verdict on the provider.</p>
       <a class="item anchor sub" href="#does-it-need-root">Does it need root?</a>
       <a class="item anchor sub" href="#is-anything-left-running">Is anything left running?</a>
       <a class="item anchor sub" href="#which-providers-can-it-benchmark">Which providers can it benchmark?</a>
+      <a class="item anchor sub" href="#which-name-does-it-pin">Which name does it pin?</a>
       <a class="item anchor sub" href="#what-does-a-pin-change">What does a pin change?</a>
       <a class="item anchor sub" href="#some-edges-give-no-bandwidth-at-all-why-does-the-column-read-unknown">Some edges give no bandwidth at all — why does the column read unknown?</a>
       <a class="item anchor sub" href="#why-does-the-best-row-have-no-bandwidth-while-an-alternative-does">Why does the best row have no bandwidth while an alternative does?</a>

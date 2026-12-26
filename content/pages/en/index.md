@@ -21,9 +21,10 @@ desc: "One command picks the fastest IP: spinip really downloads from every cand
 
 ```bash
 spinip                        # the current data: cached rankings per preset, instantly
-spinip check                  # measure the candidates and show the winners — reads only
+spinip check                  # measure a provider's candidates and show the winners — reads only
 spinip test cdn.jsdelivr.net  # speedtest any site over DoH
-sudo spinip apply             # pin the winners into /etc/hosts — the only sudo step
+sudo spinip apply github.com # pin that hostname to its fastest edge — the only sudo step
+sudo spinip apply             # re-measure the hostnames already pinned, refresh their pins
 spinip clean                  # hand everything back to DNS
 ```
 
@@ -32,6 +33,7 @@ spinip clean                  # hand everything back to DNS
   (ReleaseFast): macOS, Linux and Windows on amd64 and arm64. The Linux build
   is statically linked, so it needs no libc at all.
 - **Three sources, one interface** — official CDN ranges, global DoH answers, or your own list in `spinip.json`.
+- **The pin names a host** — a hosts entry speaks about one name, so `spinip apply github.com` writes the edge against `github.com`. A provider's own site (`speed.cloudflare.com`) is not a pin target: pinning it would speed up nothing you visit.
 
 ## Why the number you get is the number you keep
 
@@ -51,7 +53,7 @@ Your DNS default is measured alongside, in the same mode, as the baseline to bea
 - run: sudo spinip apply || true
 ```
 
-`apply` is incremental: a runner whose pins still verify costs one handshake per provider and no hosts write, so the privileged step stays a no-op until something actually changes.
+`apply` with no name re-measures the hostnames this runner has already pinned and refreshes their pins — the candidate pool is the resolver's answer plus the edges of the providers that carry that host, so a pinned edge that degraded gets replaced. It is incremental: a runner whose pins still verify costs one handshake per host and no hosts write, so the privileged step stays a no-op until something actually changes.
 
 ## The same code, from your own program
 
@@ -83,6 +85,19 @@ Not by default: SpinIP runs once and exits. The `service` verb exists but is **o
 ### Which providers can it benchmark?
 
 Nine presets: eight CDNs (Cloudflare, Fastly, CloudFront, Bunny, Gcore, Imperva, CacheFly, Azure Front Door) plus GitHub, all from official unauthenticated feeds. Any other site can be tested by domain. [How each one was admitted →](/blog/2026-12-20-how-spinip-picks-cdn-presets/)
+
+### Which name does it pin?
+
+The one you name: `spinip apply github.com` races the edges that actually
+serve `github.com` — the resolver's own answer plus the edges of the
+providers that carry it, membership probed with that host's own SNI — and
+writes the winner against `github.com`.
+
+Earlier versions pinned the provider's own site instead
+(`speed.cloudflare.com`, `www.fastly.com`, `bunny.net`). A hosts entry
+speaks about exactly one name, and those names are benchmarks and company
+sites: pinning them accelerated nothing anybody visits. `spinip check
+<provider>` still measures a provider — it just never writes.
 
 ### What does a pin change?
 
