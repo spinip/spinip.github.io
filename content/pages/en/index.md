@@ -25,7 +25,7 @@ spinip check                  # measure a provider's candidates and show the win
 spinip test cdn.jsdelivr.net  # speedtest any site over DoH
 sudo spinip apply github.com # pin that hostname to its fastest edge — the only sudo step
 sudo spinip apply --site example.com  # pin a domain and the names its pages load from the same edge network
-sudo spinip apply             # re-measure the hostnames already pinned, refresh their pins
+sudo spinip apply             # pin the whole built-in service set — every name each service is reached by
 spinip clean                  # hand everything back to DNS
 ```
 
@@ -100,6 +100,26 @@ answer returns the same 166 993 bytes. Fastly and Azure Front Door behave
 the same way. GitHub does not — `objects.githubusercontent.com` through
 `github.com`'s address answers 404, a different pool with different
 content — so those names are pinned on their own.
+
+### Which names does it pin?
+
+The built-in set is a list of services, and each service is pinned name by
+name — a hosts entry speaks about one name:
+
+| service | the names it is reached by |
+|---|---|
+| github | `github.com`, `objects.githubusercontent.com`, `codeload.github.com` |
+| hf | `huggingface.co`, `transfer.xethub.hf.co`, `cdn-lfs-us-1.hf.co` |
+| jsdelivr | `cdn.jsdelivr.net` |
+| cdnjs | `cdnjs.cloudflare.com` |
+| steam | `steamcdn-a.akamaihd.net` |
+| epic | `download.epicgames.com` |
+| riot | `riotgames.com` |
+
+Each name is measured on its own, so a name with a faster edge of its own
+gets it — a service's other door is not forced onto the first door's edge,
+which can be much slower for it. `spinip site` prints the list; naming one
+(`spinip apply hf`) pins only that service.
 
 ### Which name does it pin?
 

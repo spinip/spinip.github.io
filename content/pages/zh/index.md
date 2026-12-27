@@ -25,7 +25,7 @@ spinip check                  # 实测某个 CDN 的候选并给出赢家 ——
 spinip test cdn.jsdelivr.net  # 用 DoH 测速任意站点
 sudo spinip apply github.com # 把这个主机名钉到它最快的边缘 —— 唯一一次 sudo
 sudo spinip apply --site example.com  # 把这个域名，以及它页面加载的、同一张边缘网服务的那些名字，一并钉住
-sudo spinip apply             # 重测已钉住的主机名，刷新它们的钉
+sudo spinip apply             # 钉内置的一整套服务 —— 每个服务被访问到的每个名字
 spinip clean                  # 全部交还给 DNS
 ```
 
@@ -96,6 +96,25 @@ Cloudflare 域名：`cdnjs.cloudflare.com` 走一个连它 DNS 答案里都没�
 回来的是同样那 166 993 字节。Fastly 与 Azure Front Door 同样。GitHub 不行 ——
 `objects.githubusercontent.com` 走 `github.com` 的地址回来是 404（不同的池、
 不同的内容）⇒ 那些名字各自钉。
+
+### 钉的是哪些名字？
+
+内置集合是一份服务列表，每个服务一个名字一个名字地钉 —— hosts 的一行只说一个
+名字：
+
+| 服务 | 被访问到的名字 |
+|---|---|
+| github | `github.com`、`objects.githubusercontent.com`、`codeload.github.com` |
+| hf | `huggingface.co`、`transfer.xethub.hf.co`、`cdn-lfs-us-1.hf.co` |
+| jsdelivr | `cdn.jsdelivr.net` |
+| cdnjs | `cdnjs.cloudflare.com` |
+| steam | `steamcdn-a.akamaihd.net` |
+| epic | `download.epicgames.com` |
+| riot | `riotgames.com` |
+
+每个名字各自量，所以哪个名字自己有更快的边缘就拿哪个 —— 一个服务的另一扇门
+不会被强行按到第一扇门的那台边缘上（对那个名字可能慢得多）。`spinip site`
+打出这份列表；点名一个（`spinip apply hf`）就只钉那一个服务。
 
 ### 钉的是哪个名字？
 

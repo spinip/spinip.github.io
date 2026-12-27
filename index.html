@@ -147,7 +147,7 @@
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#6A737D">  # speedtest any site over DoH</span></span>
 <span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> github.com</span><span style="color:#6A737D"> # pin that hostname to its fastest edge — the only sudo step</span></span>
 <span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#79B8FF"> --site</span><span style="color:#9ECBFF"> example.com</span><span style="color:#6A737D">  # pin a domain and the names its pages load from the same edge network</span></span>
-<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">             # re-measure the hostnames already pinned, refresh their pins</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">             # pin the whole built-in service set — every name each service is reached by</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">                  # hand everything back to DNS</span></span>
 <span class="line"></span></code></pre>
 <ul>
@@ -204,6 +204,49 @@ answer returns the same 166 993 bytes. Fastly and Azure Front Door behave
 the same way. GitHub does not — <code>objects.githubusercontent.com</code> through
 <code>github.com</code>'s address answers 404, a different pool with different
 content — so those names are pinned on their own.</p>
+<h3 id="which-names-does-it-pin" tabindex="-1">Which names does it pin?</h3>
+<p>The built-in set is a list of services, and each service is pinned name by
+name — a hosts entry speaks about one name:</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>service</th>
+<th>the names it is reached by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>github</td>
+<td><code>github.com</code>, <code>objects.githubusercontent.com</code>, <code>codeload.github.com</code></td>
+</tr>
+<tr>
+<td>hf</td>
+<td><code>huggingface.co</code>, <code>transfer.xethub.hf.co</code>, <code>cdn-lfs-us-1.hf.co</code></td>
+</tr>
+<tr>
+<td>jsdelivr</td>
+<td><code>cdn.jsdelivr.net</code></td>
+</tr>
+<tr>
+<td>cdnjs</td>
+<td><code>cdnjs.cloudflare.com</code></td>
+</tr>
+<tr>
+<td>steam</td>
+<td><code>steamcdn-a.akamaihd.net</code></td>
+</tr>
+<tr>
+<td>epic</td>
+<td><code>download.epicgames.com</code></td>
+</tr>
+<tr>
+<td>riot</td>
+<td><code>riotgames.com</code></td>
+</tr>
+</tbody>
+</table></div><p>Each name is measured on its own, so a name with a faster edge of its own
+gets it — a service's other door is not forced onto the first door's edge,
+which can be much slower for it. <code>spinip site</code> prints the list; naming one
+(<code>spinip apply hf</code>) pins only that service.</p>
 <h3 id="which-name-does-it-pin" tabindex="-1">Which name does it pin?</h3>
 <p>The one you name: <code>spinip apply github.com</code> races the edges that actually
 serve <code>github.com</code> — the resolver's own answer plus the edges of the
@@ -276,6 +319,7 @@ is the measurement talking, not a verdict on the provider.</p>
       <a class="item anchor sub" href="#is-anything-left-running">Is anything left running?</a>
       <a class="item anchor sub" href="#which-providers-can-it-benchmark">Which providers can it benchmark?</a>
       <a class="item anchor sub" href="#can-one-address-serve-all-my-cloudflare-hostnames">Can one address serve all my Cloudflare hostnames?</a>
+      <a class="item anchor sub" href="#which-names-does-it-pin">Which names does it pin?</a>
       <a class="item anchor sub" href="#which-name-does-it-pin">Which name does it pin?</a>
       <a class="item anchor sub" href="#what-does-a-pin-change">What does a pin change?</a>
       <a class="item anchor sub" href="#some-edges-give-no-bandwidth-at-all-why-does-the-column-read-unknown">Some edges give no bandwidth at all — why does the column read unknown?</a>
