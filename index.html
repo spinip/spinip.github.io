@@ -229,12 +229,19 @@ nothing else could be measured either.</p>
 <h3 id="how-much-does-a-scan-download-will-i-get-rate-limited" tabindex="-1">How much does a scan download? Will I get rate-limited?</h3>
 <p>Every candidate is downloaded for real (a few MB) — that is the only way to measure throughput, and it means the edge may see a burst. On a metered link use <code>--lite</code>: every download stops at 64 KiB, and a whole scan stays within about 3.5 MB.</p>
 <h3 id="the-measured-edge-is-slower-than-my-dns-default-does-spinip-pin-it-anyway" tabindex="-1">The measured edge is slower than my DNS default — does spinip pin it anyway?</h3>
-<p>No. A pin trades the resolver's guarantee for measured speed, so it is only
-made when the measured edge is actually faster. When it is not — or when the
-winner cannot serve a download at all — spinip leaves <code>/etc/hosts</code> alone and
-says so:</p>
+<p>It depends on which axis is slower, and the tool says which one it used.</p>
+<p>A pin trades the resolver's guarantee for measured speed, so it is only made
+when the pin makes the transfer faster. A handshake is paid on every
+request; a bandwidth only matters once there are bytes to move — so the two
+are added up over a <strong>one-megabyte reference transfer</strong>. An edge that
+answers 154 ms later but downloads 7× faster still delivers a megabyte
+sooner (1.09 s against 6.13 s), so it is pinned; an edge that is slower on
+both axes is not, and spinip says so:</p>
 <pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>frontdoor — top 7 edge IPs</span></span>
-<span class="line"><span>  the dns default is faster (11.3 vs 10.3 Mb/s) · nothing pinned</span></span>
+<span class="line"><span>  the dns default is faster (11.3 vs 10.3 Mb/s)</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>The verdict line shows the whole trade every time:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span>⚡ best vs dns default · tls 2.2× slower (288 vs 134 ms) · bandwidth 7.4× more (10.5 vs 1.4 Mb/s) · a 1 MB transfer takes 1.09 s vs 6.13 s</span></span>
 <span class="line"><span></span></span></code></pre>
 <p>Some runs will find an edge that beats the default and some will not; that
 is the measurement talking, not a verdict on the provider.</p>
