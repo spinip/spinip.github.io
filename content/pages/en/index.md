@@ -24,6 +24,7 @@ spinip                        # the current data: cached rankings per preset, in
 spinip check                  # measure a provider's candidates and show the winners — reads only
 spinip test cdn.jsdelivr.net  # speedtest any site over DoH
 sudo spinip apply github.com # pin that hostname to its fastest edge — the only sudo step
+sudo spinip apply --site example.com  # pin a domain and the names its pages load from the same edge network
 sudo spinip apply             # re-measure the hostnames already pinned, refresh their pins
 spinip clean                  # hand everything back to DNS
 ```
@@ -33,6 +34,7 @@ spinip clean                  # hand everything back to DNS
   (ReleaseFast): macOS, Linux and Windows on amd64 and arm64. The Linux build
   is statically linked, so it needs no libc at all.
 - **Three sources, one interface** — official CDN ranges, global DoH answers, or your own list in `spinip.json`.
+- **It measures real content** — each provider is measured on a file on its own edge (Cloudflare's byte generator, the PyPI index, a script on CloudFront, Bunny's demo asset), not on the vendor's homepage. Imperva is a WAF and hands no body to a crawler, so its bandwidth stays `unknown` — and it says so.
 - **The pin names a host** — a hosts entry speaks about one name, so `spinip apply github.com` writes the edge against `github.com`. A provider's own site (`speed.cloudflare.com`) is not a pin target: pinning it would speed up nothing you visit.
 
 ## Why the number you get is the number you keep
@@ -85,6 +87,19 @@ Not by default: SpinIP runs once and exits. The `service` verb exists but is **o
 ### Which providers can it benchmark?
 
 Nine presets: eight CDNs (Cloudflare, Fastly, CloudFront, Bunny, Gcore, Imperva, CacheFly, Azure Front Door) plus GitHub, all from official unauthenticated feeds. Any other site can be tested by domain. [How each one was admitted →](/blog/2026-12-20-how-spinip-picks-cdn-presets/)
+
+### Can one address serve all my Cloudflare hostnames?
+
+Yes — and that is what makes a site fast rather than one of its pages. A
+hosts entry speaks about one name, so `spinip apply --site example.com`
+reads the page, takes the hostnames it points at, and keeps the ones the
+same edge network serves; then each of those names is pinned to its
+fastest edge. One Cloudflare edge carries every Cloudflare hostname:
+`cdnjs.cloudflare.com` through an address that is not even in its DNS
+answer returns the same 166 993 bytes. Fastly and Azure Front Door behave
+the same way. GitHub does not — `objects.githubusercontent.com` through
+`github.com`'s address answers 404, a different pool with different
+content — so those names are pinned on their own.
 
 ### Which name does it pin?
 

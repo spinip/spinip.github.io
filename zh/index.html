@@ -146,6 +146,7 @@
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">                  # 实测某个 CDN 的候选并给出赢家 —— 只读</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#6A737D">  # 用 DoH 测速任意站点</span></span>
 <span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> github.com</span><span style="color:#6A737D"> # 把这个主机名钉到它最快的边缘 —— 唯一一次 sudo</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#79B8FF"> --site</span><span style="color:#9ECBFF"> example.com</span><span style="color:#6A737D">  # 把这个域名，以及它页面加载的、同一张边缘网服务的那些名字，一并钉住</span></span>
 <span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">             # 重测已钉住的主机名，刷新它们的钉</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">                  # 全部交还给 DNS</span></span>
 <span class="line"></span></code></pre>
@@ -154,6 +155,7 @@
 <li><strong>单个小体积二进制</strong> —— strip 后 macOS 1.1 MB、Linux 1.5 MB（ReleaseFast）：
 macOS、Linux、Windows，amd64 与 arm64。Linux 那份是静态链接，不依赖任何 libc。</li>
 <li><strong>三种来源，一个接口</strong> —— 官方 CDN 网段、全球 DoH 应答，或你自己写在 <code>spinip.json</code> 里的清单。</li>
+<li><strong>量的是真实内容</strong> —— 每一家都量自己边缘上的一个文件（Cloudflare 的字节生成器、PyPI 的索引、CloudFront 上的脚本、Bunny 的演示文件），而不是厂商的首页。Imperva 是 WAF，对爬虫不给正文 ⇒ 它的带宽仍是 <code>unknown</code> —— 并如实说。</li>
 <li><strong>钉的是主机名</strong> —— hosts 的一行只说一个名字，所以 <code>spinip apply github.com</code> 把边缘写给 <code>github.com</code>。CDN 自己的站点（<code>speed.cloudflare.com</code>）不是钉的目标：钉它加速不了你访问的任何东西。</li>
 </ul>
 <h2 id="为什么你量到的数字就是你能留住的数字" tabindex="-1">为什么你量到的数字就是你能留住的数字</h2>
@@ -190,6 +192,14 @@ macOS、Linux、Windows，amd64 与 arm64。Linux 那份是静态链接，不依
 <p>默认不会：SpinIP 跑一次就退出。<code>service</code> 动词存在但<strong>默认不启用</strong>——<code>service start</code> 才会向 launchd / systemd / schtasks 登记一个每 6 小时重测的计划，那时才有一个常驻进程。</p>
 <h3 id="能测哪些厂商" tabindex="-1">能测哪些厂商？</h3>
 <p>九个预设：八家 CDN（Cloudflare、Fastly、CloudFront、Bunny、Gcore、Imperva、CacheFly、Azure Front Door）加 GitHub，全部来自官方免鉴权的源。别的站点可以按域名测。<a href="/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/">每家是怎么通过准入的 →</a></p>
+<h3 id="一台地址能服务我所有-cloudflare-的域名吗" tabindex="-1">一台地址能服务我所有 Cloudflare 的域名吗？</h3>
+<p>能 —— 这才是「整个站快」与「一页快」的区别。hosts 的一行只说一个名字，所以
+<code>spinip apply --site example.com</code> 会读页面、取出它指向的主机名、留下同一张边缘
+网服务的那些，然后每个名字各自钉到最快的边缘。一台 Cloudflare 边缘承载它所有
+Cloudflare 域名：<code>cdnjs.cloudflare.com</code> 走一个连它 DNS 答案里都没有的地址，
+回来的是同样那 166 993 字节。Fastly 与 Azure Front Door 同样。GitHub 不行 ——
+<code>objects.githubusercontent.com</code> 走 <code>github.com</code> 的地址回来是 404（不同的池、
+不同的内容）⇒ 那些名字各自钉。</p>
 <h3 id="钉的是哪个名字" tabindex="-1">钉的是哪个名字？</h3>
 <p>是你点名的那个：<code>spinip apply github.com</code> 去比那些真正服务 <code>github.com</code> 的边缘
 —— 解析器自己给的地址，加上真正承载它的那些 CDN 的边缘，归属用这个主机名自己的
@@ -248,6 +258,7 @@ SNI 探出来 —— 把赢家写给 <code>github.com</code>。</p>
       <a class="item anchor sub" href="#需要-root-吗">需要 root 吗？</a>
       <a class="item anchor sub" href="#会有东西留在后台吗">会有东西留在后台吗？</a>
       <a class="item anchor sub" href="#能测哪些厂商">能测哪些厂商？</a>
+      <a class="item anchor sub" href="#一台地址能服务我所有-cloudflare-的域名吗">一台地址能服务我所有 Cloudflare 的域名吗？</a>
       <a class="item anchor sub" href="#钉的是哪个名字">钉的是哪个名字？</a>
       <a class="item anchor sub" href="#钉住改变了什么">钉住改变了什么？</a>
       <a class="item anchor sub" href="#有的边缘一点带宽都给不了-那一栏为什么写-unknown">有的边缘一点带宽都给不了 —— 那一栏为什么写 unknown？</a>

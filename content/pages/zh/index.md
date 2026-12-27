@@ -24,6 +24,7 @@ spinip                        # 当前数据：各预设的缓存排名，瞬时
 spinip check                  # 实测某个 CDN 的候选并给出赢家 —— 只读
 spinip test cdn.jsdelivr.net  # 用 DoH 测速任意站点
 sudo spinip apply github.com # 把这个主机名钉到它最快的边缘 —— 唯一一次 sudo
+sudo spinip apply --site example.com  # 把这个域名，以及它页面加载的、同一张边缘网服务的那些名字，一并钉住
 sudo spinip apply             # 重测已钉住的主机名，刷新它们的钉
 spinip clean                  # 全部交还给 DNS
 ```
@@ -32,6 +33,7 @@ spinip clean                  # 全部交还给 DNS
 - **单个小体积二进制** —— strip 后 macOS 1.1 MB、Linux 1.5 MB（ReleaseFast）：
   macOS、Linux、Windows，amd64 与 arm64。Linux 那份是静态链接，不依赖任何 libc。
 - **三种来源，一个接口** —— 官方 CDN 网段、全球 DoH 应答，或你自己写在 `spinip.json` 里的清单。
+- **量的是真实内容** —— 每一家都量自己边缘上的一个文件（Cloudflare 的字节生成器、PyPI 的索引、CloudFront 上的脚本、Bunny 的演示文件），而不是厂商的首页。Imperva 是 WAF，对爬虫不给正文 ⇒ 它的带宽仍是 `unknown` —— 并如实说。
 - **钉的是主机名** —— hosts 的一行只说一个名字，所以 `spinip apply github.com` 把边缘写给 `github.com`。CDN 自己的站点（`speed.cloudflare.com`）不是钉的目标：钉它加速不了你访问的任何东西。
 
 ## 为什么你量到的数字就是你能留住的数字
@@ -84,6 +86,16 @@ duckdb --unsigned -c ".load ./spinip.duckdb_extension" \
 ### 能测哪些厂商？
 
 九个预设：八家 CDN（Cloudflare、Fastly、CloudFront、Bunny、Gcore、Imperva、CacheFly、Azure Front Door）加 GitHub，全部来自官方免鉴权的源。别的站点可以按域名测。[每家是怎么通过准入的 →](/zh/blog/2026-12-20-how-spinip-picks-cdn-presets/)
+
+### 一台地址能服务我所有 Cloudflare 的域名吗？
+
+能 —— 这才是「整个站快」与「一页快」的区别。hosts 的一行只说一个名字，所以
+`spinip apply --site example.com` 会读页面、取出它指向的主机名、留下同一张边缘
+网服务的那些，然后每个名字各自钉到最快的边缘。一台 Cloudflare 边缘承载它所有
+Cloudflare 域名：`cdnjs.cloudflare.com` 走一个连它 DNS 答案里都没有的地址，
+回来的是同样那 166 993 字节。Fastly 与 Azure Front Door 同样。GitHub 不行 ——
+`objects.githubusercontent.com` 走 `github.com` 的地址回来是 404（不同的池、
+不同的内容）⇒ 那些名字各自钉。
 
 ### 钉的是哪个名字？
 
