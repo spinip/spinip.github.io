@@ -24,8 +24,9 @@ spinip                        # 当前数据：各预设的缓存排名，瞬时
 spinip check                  # 实测某个 CDN 的候选并给出赢家 —— 只读
 spinip test cdn.jsdelivr.net  # 用 DoH 测速任意站点
 sudo spinip apply github.com # 把这个主机名钉到它最快的边缘 —— 唯一一次 sudo
+sudo spinip apply cloudflare # 一台边缘，钉给这家 provider 回答的每个名字
 sudo spinip apply --site example.com  # 把这个域名，以及它页面加载的、同一张边缘网服务的那些名字，一并钉住
-sudo spinip apply             # 钉内置的一整套服务 —— 每个服务被访问到的每个名字
+sudo spinip apply             # 整套：底表的每个名字、每个服务的每个名字、你原先钉过的
 spinip clean                  # 全部交还给 DNS
 ```
 
@@ -96,6 +97,24 @@ Cloudflare 域名：`cdnjs.cloudflare.com` 走一个连它 DNS 答案里都没�
 回来的是同样那 166 993 字节。Fastly 与 Azure Front Door 同样。GitHub 不行 ——
 `objects.githubusercontent.com` 走 `github.com` 的地址回来是 404（不同的池、
 不同的内容）⇒ 那些名字各自钉。
+
+### `spinip apply cloudflare` 做了什么？
+
+它给 Cloudflare 量一台边缘 —— 从你这条网络看最快的那台 —— 然后钉给 Cloudflare
+回答的每个名字。那正是那些 CF 优选 IP 工具的形状：一台地址，一堆名字。
+
+差别在于多了一步它们跳过的检查：每个名字都拿它自己的 SNI 去握手，逐个问那台
+边缘认不认得这个名字 —— 不认的不钉；而只有当这台边缘赢过解析器本来会给的那个
+地址时才钉。你点名的域名（`spinip apply github.com`）走的是另一条路：自己的
+DNS 答案、自己的比赛。
+
+### 名字清单从哪来？
+
+来自仓里的一张表（`src/domains.tsv`）：一行一个名字、一个 tab、归它的
+provider —— 每一行都是解析这个域名再把地址读回来归的类（那些热门域名里，答案
+落在某家 provider 公布网段内的那些）。
+
+`spinip domains` 打出这张表；自己的表换上去：`spinip --domains <file> apply`。
 
 ### 钉的是哪些名字？
 

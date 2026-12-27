@@ -146,8 +146,9 @@
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">                  # measure a provider's candidates and show the winners — reads only</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#6A737D">  # speedtest any site over DoH</span></span>
 <span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> github.com</span><span style="color:#6A737D"> # pin that hostname to its fastest edge — the only sudo step</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#6A737D"> # one edge for every name that provider answers for</span></span>
 <span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#79B8FF"> --site</span><span style="color:#9ECBFF"> example.com</span><span style="color:#6A737D">  # pin a domain and the names its pages load from the same edge network</span></span>
-<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">             # pin the whole built-in service set — every name each service is reached by</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">             # the whole set: every name in the domain table, every service, every pin you had</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">                  # hand everything back to DNS</span></span>
 <span class="line"></span></code></pre>
 <ul>
@@ -191,6 +192,13 @@ line never disagree about the numbers.</p>
 <p>Only the write. <code>spinip</code>, <code>check</code> and <code>test</code> are read-only and never escalate; <code>apply</code> is the single privileged step, it touches only its own marker blocks, and <code>clean</code> removes only those.</p>
 <h3 id="is-anything-left-running" tabindex="-1">Is anything left running?</h3>
 <p>Not by default: SpinIP runs once and exits. The <code>service</code> verb exists but is <strong>off unless you turn it on</strong> — <code>service start</code> registers a six-hourly re-check with launchd / systemd / schtasks, and only then is something resident.</p>
+<h3 id="where-does-the-list-of-names-come-from" tabindex="-1">Where does the list of names come from?</h3>
+<p>From a table in the repository (<code>src/domains.tsv</code>): one name, a tab, and
+the provider whose edges answer for it. Every line was measured by
+resolving the name and reading the address back — the popular domains
+whose answers fall inside a provider's published ranges.</p>
+<p><code>spinip domains</code> prints the table. A custom one replaces it:
+<code>spinip --domains &lt;file&gt; apply</code>.</p>
 <h3 id="which-providers-can-it-benchmark" tabindex="-1">Which providers can it benchmark?</h3>
 <p>Nine presets: eight CDNs (Cloudflare, Fastly, CloudFront, Bunny, Gcore, Imperva, CacheFly, Azure Front Door) plus GitHub, all from official unauthenticated feeds. Any other site can be tested by domain. <a href="/blog/2026-12-20-how-spinip-picks-cdn-presets/">How each one was admitted →</a></p>
 <h3 id="can-one-address-serve-all-my-cloudflare-hostnames" tabindex="-1">Can one address serve all my Cloudflare hostnames?</h3>
@@ -204,6 +212,16 @@ answer returns the same 166 993 bytes. Fastly and Azure Front Door behave
 the same way. GitHub does not — <code>objects.githubusercontent.com</code> through
 <code>github.com</code>'s address answers 404, a different pool with different
 content — so those names are pinned on their own.</p>
+<h3 id="what-does-spinip-apply-cloudflare-do" tabindex="-1">What does <code>spinip apply cloudflare</code> do?</h3>
+<p>It measures one edge for Cloudflare — the fastest from your network — and
+pins it for every name Cloudflare answers for. That is the shape the
+Cloudflare IP tools use: one address, a list of names.</p>
+<p>The difference is a check they skip. Every name is verified against that
+edge, one by one, with a handshake carrying the name's own SNI — an edge
+that does not answer for the name is not pinned to it, and a name is only
+pinned when that edge beats the address the resolver would have handed
+out. A name you spell out (<code>spinip apply github.com</code>) is measured on its
+own instead: its own DNS answer, its own race.</p>
 <h3 id="which-names-does-it-pin" tabindex="-1">Which names does it pin?</h3>
 <p>The built-in set is a list of services, and each service is pinned name by
 name — a hosts entry speaks about one name:</p>
@@ -317,8 +335,10 @@ is the measurement talking, not a verdict on the provider.</p>
       <a class="item anchor" href="#faq">FAQ</a>
       <a class="item anchor sub" href="#does-it-need-root">Does it need root?</a>
       <a class="item anchor sub" href="#is-anything-left-running">Is anything left running?</a>
+      <a class="item anchor sub" href="#where-does-the-list-of-names-come-from">Where does the list of names come from?</a>
       <a class="item anchor sub" href="#which-providers-can-it-benchmark">Which providers can it benchmark?</a>
       <a class="item anchor sub" href="#can-one-address-serve-all-my-cloudflare-hostnames">Can one address serve all my Cloudflare hostnames?</a>
+      <a class="item anchor sub" href="#what-does-spinip-apply-cloudflare-do">What does spinip apply cloudflare do?</a>
       <a class="item anchor sub" href="#which-names-does-it-pin">Which names does it pin?</a>
       <a class="item anchor sub" href="#which-name-does-it-pin">Which name does it pin?</a>
       <a class="item anchor sub" href="#what-does-a-pin-change">What does a pin change?</a>

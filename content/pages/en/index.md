@@ -24,8 +24,9 @@ spinip                        # the current data: cached rankings per preset, in
 spinip check                  # measure a provider's candidates and show the winners — reads only
 spinip test cdn.jsdelivr.net  # speedtest any site over DoH
 sudo spinip apply github.com # pin that hostname to its fastest edge — the only sudo step
+sudo spinip apply cloudflare # one edge for every name that provider answers for
 sudo spinip apply --site example.com  # pin a domain and the names its pages load from the same edge network
-sudo spinip apply             # pin the whole built-in service set — every name each service is reached by
+sudo spinip apply             # the whole set: every name in the domain table, every service, every pin you had
 spinip clean                  # hand everything back to DNS
 ```
 
@@ -84,6 +85,16 @@ Only the write. `spinip`, `check` and `test` are read-only and never escalate; `
 
 Not by default: SpinIP runs once and exits. The `service` verb exists but is **off unless you turn it on** — `service start` registers a six-hourly re-check with launchd / systemd / schtasks, and only then is something resident.
 
+### Where does the list of names come from?
+
+From a table in the repository (`src/domains.tsv`): one name, a tab, and
+the provider whose edges answer for it. Every line was measured by
+resolving the name and reading the address back — the popular domains
+whose answers fall inside a provider's published ranges.
+
+`spinip domains` prints the table. A custom one replaces it:
+`spinip --domains <file> apply`.
+
 ### Which providers can it benchmark?
 
 Nine presets: eight CDNs (Cloudflare, Fastly, CloudFront, Bunny, Gcore, Imperva, CacheFly, Azure Front Door) plus GitHub, all from official unauthenticated feeds. Any other site can be tested by domain. [How each one was admitted →](/blog/2026-12-20-how-spinip-picks-cdn-presets/)
@@ -100,6 +111,19 @@ answer returns the same 166 993 bytes. Fastly and Azure Front Door behave
 the same way. GitHub does not — `objects.githubusercontent.com` through
 `github.com`'s address answers 404, a different pool with different
 content — so those names are pinned on their own.
+
+### What does `spinip apply cloudflare` do?
+
+It measures one edge for Cloudflare — the fastest from your network — and
+pins it for every name Cloudflare answers for. That is the shape the
+Cloudflare IP tools use: one address, a list of names.
+
+The difference is a check they skip. Every name is verified against that
+edge, one by one, with a handshake carrying the name's own SNI — an edge
+that does not answer for the name is not pinned to it, and a name is only
+pinned when that edge beats the address the resolver would have handed
+out. A name you spell out (`spinip apply github.com`) is measured on its
+own instead: its own DNS answer, its own race.
 
 ### Which names does it pin?
 

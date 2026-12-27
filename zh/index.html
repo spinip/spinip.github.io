@@ -146,8 +146,9 @@
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">                  # 实测某个 CDN 的候选并给出赢家 —— 只读</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#6A737D">  # 用 DoH 测速任意站点</span></span>
 <span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> github.com</span><span style="color:#6A737D"> # 把这个主机名钉到它最快的边缘 —— 唯一一次 sudo</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#6A737D"> # 一台边缘，钉给这家 provider 回答的每个名字</span></span>
 <span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#79B8FF"> --site</span><span style="color:#9ECBFF"> example.com</span><span style="color:#6A737D">  # 把这个域名，以及它页面加载的、同一张边缘网服务的那些名字，一并钉住</span></span>
-<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">             # 钉内置的一整套服务 —— 每个服务被访问到的每个名字</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">             # 整套：底表的每个名字、每个服务的每个名字、你原先钉过的</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">                  # 全部交还给 DNS</span></span>
 <span class="line"></span></code></pre>
 <ul>
@@ -200,6 +201,18 @@ Cloudflare 域名：<code>cdnjs.cloudflare.com</code> 走一个连它 DNS 答案
 回来的是同样那 166 993 字节。Fastly 与 Azure Front Door 同样。GitHub 不行 ——
 <code>objects.githubusercontent.com</code> 走 <code>github.com</code> 的地址回来是 404（不同的池、
 不同的内容）⇒ 那些名字各自钉。</p>
+<h3 id="spinip-apply-cloudflare-做了什么" tabindex="-1"><code>spinip apply cloudflare</code> 做了什么？</h3>
+<p>它给 Cloudflare 量一台边缘 —— 从你这条网络看最快的那台 —— 然后钉给 Cloudflare
+回答的每个名字。那正是那些 CF 优选 IP 工具的形状：一台地址，一堆名字。</p>
+<p>差别在于多了一步它们跳过的检查：每个名字都拿它自己的 SNI 去握手，逐个问那台
+边缘认不认得这个名字 —— 不认的不钉；而只有当这台边缘赢过解析器本来会给的那个
+地址时才钉。你点名的域名（<code>spinip apply github.com</code>）走的是另一条路：自己的
+DNS 答案、自己的比赛。</p>
+<h3 id="名字清单从哪来" tabindex="-1">名字清单从哪来？</h3>
+<p>来自仓里的一张表（<code>src/domains.tsv</code>）：一行一个名字、一个 tab、归它的
+provider —— 每一行都是解析这个域名再把地址读回来归的类（那些热门域名里，答案
+落在某家 provider 公布网段内的那些）。</p>
+<p><code>spinip domains</code> 打出这张表；自己的表换上去：<code>spinip --domains &lt;file&gt; apply</code>。</p>
 <h3 id="钉的是哪些名字" tabindex="-1">钉的是哪些名字？</h3>
 <p>内置集合是一份服务列表，每个服务一个名字一个名字地钉 —— hosts 的一行只说一个
 名字：</p>
@@ -301,6 +314,8 @@ SNI 探出来 —— 把赢家写给 <code>github.com</code>。</p>
       <a class="item anchor sub" href="#会有东西留在后台吗">会有东西留在后台吗？</a>
       <a class="item anchor sub" href="#能测哪些厂商">能测哪些厂商？</a>
       <a class="item anchor sub" href="#一台地址能服务我所有-cloudflare-的域名吗">一台地址能服务我所有 Cloudflare 的域名吗？</a>
+      <a class="item anchor sub" href="#spinip-apply-cloudflare-做了什么">spinip apply cloudflare 做了什么？</a>
+      <a class="item anchor sub" href="#名字清单从哪来">名字清单从哪来？</a>
       <a class="item anchor sub" href="#钉的是哪些名字">钉的是哪些名字？</a>
       <a class="item anchor sub" href="#钉的是哪个名字">钉的是哪个名字？</a>
       <a class="item anchor sub" href="#钉住改变了什么">钉住改变了什么？</a>
