@@ -142,14 +142,19 @@
   </div>
 </div>
 <h2 id="what-you-have-when-the-command-finishes" tabindex="-1">What you have when the command finishes</h2>
-<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#6A737D">                        # the current data: cached rankings per preset, instantly</span></span>
-<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">                  # measure a provider's candidates and show the winners — reads only</span></span>
-<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#6A737D">  # speedtest any site over DoH</span></span>
-<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> github.com</span><span style="color:#6A737D"> # pin that hostname to its fastest edge — the only sudo step</span></span>
-<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#6A737D"> # one edge for every name that provider answers for</span></span>
-<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#79B8FF"> --site</span><span style="color:#9ECBFF"> example.com</span><span style="color:#6A737D">  # pin a domain and the names its pages load from the same edge network</span></span>
-<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">             # the whole set: every name in the domain table, every service, every pin you had</span></span>
-<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">                  # hand everything back to DNS</span></span>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># the ladder: start where you are, each step up covers more names</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> speedtest</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#6A737D">  # how fast is this one site, from here?</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#6A737D">       # pin that one name to its fastest edge</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> hf</span><span style="color:#6A737D">                     # pin every name that service is reached by</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#6A737D">             # one edge for every name that provider answers for</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">                        # the whole set: every name in the domain table, every service</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># the rest</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> domains</span><span style="color:#6A737D">              # what can be accelerated, and by whom</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">                # measure the providers' edges — reads only</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> host</span><span style="color:#6A737D">                 # what spinip has pinned</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">                # hand everything back to DNS</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> service</span><span style="color:#9ECBFF"> start</span><span style="color:#6A737D">        # keep the pins fresh every 6 h</span></span>
 <span class="line"></span></code></pre>
 <ul>
 <li><strong>Zero daemon</strong> — runs once and exits; nothing stays resident.</li>
@@ -212,6 +217,47 @@ answer returns the same 166 993 bytes. Fastly and Azure Front Door behave
 the same way. GitHub does not — <code>objects.githubusercontent.com</code> through
 <code>github.com</code>'s address answers 404, a different pool with different
 content — so those names are pinned on their own.</p>
+<h3 id="which-names-should-i-pin" tabindex="-1">Which names should I pin?</h3>
+<p>Start where you are. Each step up covers more names and takes longer:</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>command</th>
+<th>what it covers</th>
+<th>what it costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spinip speedtest &lt;domain&gt;</code></td>
+<td>one site, measured, nothing written</td>
+<td>~10 s</td>
+</tr>
+<tr>
+<td><code>spinip apply &lt;domain&gt;</code></td>
+<td>that one name, measured on its own</td>
+<td>~10 s</td>
+</tr>
+<tr>
+<td><code>spinip apply &lt;service&gt;</code></td>
+<td>every name of a service — <code>hf</code>, <code>github</code>, <code>jsdelivr</code>, <code>cdnjs</code>, <code>steam</code>, <code>epic</code>, <code>riot</code></td>
+<td>~30 s</td>
+</tr>
+<tr>
+<td><code>spinip apply &lt;provider&gt;</code></td>
+<td>every name the domain table gives that provider</td>
+<td>~1 min</td>
+</tr>
+<tr>
+<td><code>spinip apply</code></td>
+<td>the whole table, every service, and whatever you had pinned</td>
+<td>~5 min</td>
+</tr>
+</tbody>
+</table></div><p>And the list of names <em>you</em> actually use is yours to write:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"accelerate"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"github.com"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"cdn.jsdelivr.net"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"mycompany.com"</span><span style="color:#E1E4E8">] }</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#79B8FF"> --config</span><span style="color:#9ECBFF"> spinip.json</span><span style="color:#9ECBFF"> apply</span></span>
+<span class="line"></span></code></pre>
 <h3 id="what-does-spinip-apply-cloudflare-do" tabindex="-1">What does <code>spinip apply cloudflare</code> do?</h3>
 <p>It measures one edge for Cloudflare — the fastest from your network — and
 pins it for every name Cloudflare answers for. That is the shape the
@@ -338,6 +384,7 @@ is the measurement talking, not a verdict on the provider.</p>
       <a class="item anchor sub" href="#where-does-the-list-of-names-come-from">Where does the list of names come from?</a>
       <a class="item anchor sub" href="#which-providers-can-it-benchmark">Which providers can it benchmark?</a>
       <a class="item anchor sub" href="#can-one-address-serve-all-my-cloudflare-hostnames">Can one address serve all my Cloudflare hostnames?</a>
+      <a class="item anchor sub" href="#which-names-should-i-pin">Which names should I pin?</a>
       <a class="item anchor sub" href="#what-does-spinip-apply-cloudflare-do">What does spinip apply cloudflare do?</a>
       <a class="item anchor sub" href="#which-names-does-it-pin">Which names does it pin?</a>
       <a class="item anchor sub" href="#which-name-does-it-pin">Which name does it pin?</a>

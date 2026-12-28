@@ -20,14 +20,19 @@ desc: "One command picks the fastest IP: spinip really downloads from every cand
 ## What you have when the command finishes
 
 ```bash
-spinip                        # the current data: cached rankings per preset, instantly
-spinip check                  # measure a provider's candidates and show the winners — reads only
-spinip test cdn.jsdelivr.net  # speedtest any site over DoH
-sudo spinip apply github.com # pin that hostname to its fastest edge — the only sudo step
-sudo spinip apply cloudflare # one edge for every name that provider answers for
-sudo spinip apply --site example.com  # pin a domain and the names its pages load from the same edge network
-sudo spinip apply             # the whole set: every name in the domain table, every service, every pin you had
-spinip clean                  # hand everything back to DNS
+# the ladder: start where you are, each step up covers more names
+spinip speedtest cdn.jsdelivr.net  # how fast is this one site, from here?
+spinip apply cdn.jsdelivr.net       # pin that one name to its fastest edge
+spinip apply hf                     # pin every name that service is reached by
+spinip apply cloudflare             # one edge for every name that provider answers for
+spinip apply                        # the whole set: every name in the domain table, every service
+
+# the rest
+spinip domains              # what can be accelerated, and by whom
+spinip check                # measure the providers' edges — reads only
+spinip host                 # what spinip has pinned
+spinip clean                # hand everything back to DNS
+spinip service start        # keep the pins fresh every 6 h
 ```
 
 - **Zero daemon** — runs once and exits; nothing stays resident.
@@ -111,6 +116,28 @@ answer returns the same 166 993 bytes. Fastly and Azure Front Door behave
 the same way. GitHub does not — `objects.githubusercontent.com` through
 `github.com`'s address answers 404, a different pool with different
 content — so those names are pinned on their own.
+
+### Which names should I pin?
+
+Start where you are. Each step up covers more names and takes longer:
+
+| command | what it covers | what it costs |
+|---|---|---|
+| `spinip speedtest <domain>` | one site, measured, nothing written | ~10 s |
+| `spinip apply <domain>` | that one name, measured on its own | ~10 s |
+| `spinip apply <service>` | every name of a service — `hf`, `github`, `jsdelivr`, `cdnjs`, `steam`, `epic`, `riot` | ~30 s |
+| `spinip apply <provider>` | every name the domain table gives that provider | ~1 min |
+| `spinip apply` | the whole table, every service, and whatever you had pinned | ~5 min |
+
+And the list of names *you* actually use is yours to write:
+
+```json
+{ "accelerate": ["github.com", "cdn.jsdelivr.net", "mycompany.com"] }
+```
+
+```sh
+spinip --config spinip.json apply
+```
 
 ### What does `spinip apply cloudflare` do?
 

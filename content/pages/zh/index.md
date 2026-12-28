@@ -20,14 +20,19 @@ desc: "一键优选最快IP：在你自己的机器上把每个候选真下一�
 ## 这条命令跑完，你手里有什么
 
 ```bash
-spinip                        # 当前数据：各预设的缓存排名，瞬时回放
-spinip check                  # 实测某个 CDN 的候选并给出赢家 —— 只读
-spinip test cdn.jsdelivr.net  # 用 DoH 测速任意站点
-sudo spinip apply github.com # 把这个主机名钉到它最快的边缘 —— 唯一一次 sudo
-sudo spinip apply cloudflare # 一台边缘，钉给这家 provider 回答的每个名字
-sudo spinip apply --site example.com  # 把这个域名，以及它页面加载的、同一张边缘网服务的那些名字，一并钉住
-sudo spinip apply             # 整套：底表的每个名字、每个服务的每个名字、你原先钉过的
-spinip clean                  # 全部交还给 DNS
+# 阶梯：从你所在的那一级开始，往上每一级覆盖更多名字
+spinip speedtest cdn.jsdelivr.net  # 这个站点，从我这里有多快？
+spinip apply cdn.jsdelivr.net       # 把这一个名字钉到它最快的边缘
+spinip apply hf                     # 把这个服务被访问到的每个名字钉住
+spinip apply cloudflare             # 一台边缘，钉给这家 provider 回答的每个名字
+spinip apply                        # 整套：底表的每个名字、每个服务、你原先钉过的
+
+# 其余的
+spinip domains              # 有哪些可以加速，归谁
+spinip check                # 实测各家 CDN 的边缘 —— 只读
+spinip host                 # 现在钉着什么
+spinip clean                # 全部交还给 DNS
+spinip service start        # 每 6 小时刷新一次
 ```
 
 - **默认零驻留** —— 跑一次就退出；`service start` 才会向系统登记一个每 6 小时重测的计划，那时才有一个常驻进程。
@@ -97,6 +102,28 @@ Cloudflare 域名：`cdnjs.cloudflare.com` 走一个连它 DNS 答案里都没�
 回来的是同样那 166 993 字节。Fastly 与 Azure Front Door 同样。GitHub 不行 ——
 `objects.githubusercontent.com` 走 `github.com` 的地址回来是 404（不同的池、
 不同的内容）⇒ 那些名字各自钉。
+
+### 我该钉哪些名字？
+
+从你所在的那一级开始。往上每一级覆盖更多名字，也更慢：
+
+| 命令 | 覆盖什么 | 代价 |
+|---|---|---|
+| `spinip speedtest <域名>` | 一个站点，只量不写 | ~10 秒 |
+| `spinip apply <域名>` | 那一个名字，单独量 | ~10 秒 |
+| `spinip apply <服务>` | 一个服务的每个名字 —— `hf`、`github`、`jsdelivr`、`cdnjs`、`steam`、`epic`、`riot` | ~30 秒 |
+| `spinip apply <provider>` | 底表里归这家 provider 的每个名字 | ~1 分钟 |
+| `spinip apply` | 底表、每个服务、加上你原先钉过的 | ~5 分钟 |
+
+而**你真正在用的那些名字**是你自己写的：
+
+```json
+{ "accelerate": ["github.com", "cdn.jsdelivr.net", "mycompany.com"] }
+```
+
+```sh
+spinip --config spinip.json apply
+```
 
 ### `spinip apply cloudflare` 做了什么？
 

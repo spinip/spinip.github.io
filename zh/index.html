@@ -142,14 +142,19 @@
   </div>
 </div>
 <h2 id="这条命令跑完你手里有什么" tabindex="-1">这条命令跑完，你手里有什么</h2>
-<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#6A737D">                        # 当前数据：各预设的缓存排名，瞬时回放</span></span>
-<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">                  # 实测某个 CDN 的候选并给出赢家 —— 只读</span></span>
-<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> test</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#6A737D">  # 用 DoH 测速任意站点</span></span>
-<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> github.com</span><span style="color:#6A737D"> # 把这个主机名钉到它最快的边缘 —— 唯一一次 sudo</span></span>
-<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#6A737D"> # 一台边缘，钉给这家 provider 回答的每个名字</span></span>
-<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#79B8FF"> --site</span><span style="color:#9ECBFF"> example.com</span><span style="color:#6A737D">  # 把这个域名，以及它页面加载的、同一张边缘网服务的那些名字，一并钉住</span></span>
-<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">             # 整套：底表的每个名字、每个服务的每个名字、你原先钉过的</span></span>
-<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">                  # 全部交还给 DNS</span></span>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6A737D"># 阶梯：从你所在的那一级开始，往上每一级覆盖更多名字</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> speedtest</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#6A737D">  # 这个站点，从我这里有多快？</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> cdn.jsdelivr.net</span><span style="color:#6A737D">       # 把这一个名字钉到它最快的边缘</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> hf</span><span style="color:#6A737D">                     # 把这个服务被访问到的每个名字钉住</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#9ECBFF"> cloudflare</span><span style="color:#6A737D">             # 一台边缘，钉给这家 provider 回答的每个名字</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> apply</span><span style="color:#6A737D">                        # 整套：底表的每个名字、每个服务、你原先钉过的</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># 其余的</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> domains</span><span style="color:#6A737D">              # 有哪些可以加速，归谁</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> check</span><span style="color:#6A737D">                # 实测各家 CDN 的边缘 —— 只读</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> host</span><span style="color:#6A737D">                 # 现在钉着什么</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">                # 全部交还给 DNS</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> service</span><span style="color:#9ECBFF"> start</span><span style="color:#6A737D">        # 每 6 小时刷新一次</span></span>
 <span class="line"></span></code></pre>
 <ul>
 <li><strong>默认零驻留</strong> —— 跑一次就退出；<code>service start</code> 才会向系统登记一个每 6 小时重测的计划，那时才有一个常驻进程。</li>
@@ -201,6 +206,47 @@ Cloudflare 域名：<code>cdnjs.cloudflare.com</code> 走一个连它 DNS 答案
 回来的是同样那 166 993 字节。Fastly 与 Azure Front Door 同样。GitHub 不行 ——
 <code>objects.githubusercontent.com</code> 走 <code>github.com</code> 的地址回来是 404（不同的池、
 不同的内容）⇒ 那些名字各自钉。</p>
+<h3 id="我该钉哪些名字" tabindex="-1">我该钉哪些名字？</h3>
+<p>从你所在的那一级开始。往上每一级覆盖更多名字，也更慢：</p>
+<div class="tablewrap"><table><thead>
+<tr>
+<th>命令</th>
+<th>覆盖什么</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spinip speedtest &lt;域名&gt;</code></td>
+<td>一个站点，只量不写</td>
+<td>~10 秒</td>
+</tr>
+<tr>
+<td><code>spinip apply &lt;域名&gt;</code></td>
+<td>那一个名字，单独量</td>
+<td>~10 秒</td>
+</tr>
+<tr>
+<td><code>spinip apply &lt;服务&gt;</code></td>
+<td>一个服务的每个名字 —— <code>hf</code>、<code>github</code>、<code>jsdelivr</code>、<code>cdnjs</code>、<code>steam</code>、<code>epic</code>、<code>riot</code></td>
+<td>~30 秒</td>
+</tr>
+<tr>
+<td><code>spinip apply &lt;provider&gt;</code></td>
+<td>底表里归这家 provider 的每个名字</td>
+<td>~1 分钟</td>
+</tr>
+<tr>
+<td><code>spinip apply</code></td>
+<td>底表、每个服务、加上你原先钉过的</td>
+<td>~5 分钟</td>
+</tr>
+</tbody>
+</table></div><p>而<strong>你真正在用的那些名字</strong>是你自己写的：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"accelerate"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"github.com"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"cdn.jsdelivr.net"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"mycompany.com"</span><span style="color:#E1E4E8">] }</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#79B8FF"> --config</span><span style="color:#9ECBFF"> spinip.json</span><span style="color:#9ECBFF"> apply</span></span>
+<span class="line"></span></code></pre>
 <h3 id="spinip-apply-cloudflare-做了什么" tabindex="-1"><code>spinip apply cloudflare</code> 做了什么？</h3>
 <p>它给 Cloudflare 量一台边缘 —— 从你这条网络看最快的那台 —— 然后钉给 Cloudflare
 回答的每个名字。那正是那些 CF 优选 IP 工具的形状：一台地址，一堆名字。</p>
@@ -314,6 +360,7 @@ SNI 探出来 —— 把赢家写给 <code>github.com</code>。</p>
       <a class="item anchor sub" href="#会有东西留在后台吗">会有东西留在后台吗？</a>
       <a class="item anchor sub" href="#能测哪些厂商">能测哪些厂商？</a>
       <a class="item anchor sub" href="#一台地址能服务我所有-cloudflare-的域名吗">一台地址能服务我所有 Cloudflare 的域名吗？</a>
+      <a class="item anchor sub" href="#我该钉哪些名字">我该钉哪些名字？</a>
       <a class="item anchor sub" href="#spinip-apply-cloudflare-做了什么">spinip apply cloudflare 做了什么？</a>
       <a class="item anchor sub" href="#名字清单从哪来">名字清单从哪来？</a>
       <a class="item anchor sub" href="#钉的是哪些名字">钉的是哪些名字？</a>
