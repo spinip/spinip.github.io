@@ -33,6 +33,8 @@ spinip check                # measure the providers' edges — reads only
 spinip host                 # what spinip has pinned
 spinip clean                # hand everything back to DNS
 spinip service start        # keep the pins fresh every 6 h
+spinip plan github          # measure, write nothing: show the block it would write
+spinip install plan.hosts   # put a block generated earlier in place, one command
 ```
 
 - **Zero daemon** — runs once and exits; nothing stays resident.
@@ -116,6 +118,18 @@ answer returns the same 166 993 bytes. Fastly and Azure Front Door behave
 the same way. GitHub does not — `objects.githubusercontent.com` through
 `github.com`'s address answers 404, a different pool with different
 content — so those names are pinned on their own.
+
+### Can I see what it would write before it writes it?
+
+Yes — `spinip plan` measures exactly what `spinip apply` measures and
+writes nothing. The block can be printed, saved, read, edited, and
+installed later with one command that measures nothing again:
+
+```sh
+spinip plan github                # print the block it would write
+spinip plan --out ~/spinip.hosts  # save it
+sudo spinip install ~/spinip.hosts # put it in place
+```
 
 ### Which names should I pin?
 

@@ -155,6 +155,8 @@
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> host</span><span style="color:#6A737D">                 # 现在钉着什么</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">                # 全部交还给 DNS</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> service</span><span style="color:#9ECBFF"> start</span><span style="color:#6A737D">        # 每 6 小时刷新一次</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> plan</span><span style="color:#9ECBFF"> github</span><span style="color:#6A737D">          # 只量不写：看看会写出什么块</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> plan.hosts</span><span style="color:#6A737D">   # 把先前生成的块装进去，一条命令</span></span>
 <span class="line"></span></code></pre>
 <ul>
 <li><strong>默认零驻留</strong> —— 跑一次就退出；<code>service start</code> 才会向系统登记一个每 6 小时重测的计划，那时才有一个常驻进程。</li>
@@ -206,6 +208,13 @@ Cloudflare 域名：<code>cdnjs.cloudflare.com</code> 走一个连它 DNS 答案
 回来的是同样那 166 993 字节。Fastly 与 Azure Front Door 同样。GitHub 不行 ——
 <code>objects.githubusercontent.com</code> 走 <code>github.com</code> 的地址回来是 404（不同的池、
 不同的内容）⇒ 那些名字各自钉。</p>
+<h3 id="能不能先看看它会写什么再决定写不写" tabindex="-1">能不能先看看它会写什么，再决定写不写？</h3>
+<p>能 —— <code>spinip plan</code> 量的东西与 <code>spinip apply</code> 完全一样，但一个字都不写。那个块
+可以打印、存下、读完、改过，再一条命令装上去（不再量一遍）：</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> plan</span><span style="color:#9ECBFF"> github</span><span style="color:#6A737D">                # 看看会写的块</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> plan</span><span style="color:#79B8FF"> --out</span><span style="color:#9ECBFF"> ~/spinip.hosts</span><span style="color:#6A737D">  # 存下来</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> ~/spinip.hosts</span><span style="color:#6A737D"> # 装上去</span></span>
+<span class="line"></span></code></pre>
 <h3 id="我该钉哪些名字" tabindex="-1">我该钉哪些名字？</h3>
 <p>从你所在的那一级开始。往上每一级覆盖更多名字，也更慢：</p>
 <div class="tablewrap"><table><thead>
@@ -360,6 +369,7 @@ SNI 探出来 —— 把赢家写给 <code>github.com</code>。</p>
       <a class="item anchor sub" href="#会有东西留在后台吗">会有东西留在后台吗？</a>
       <a class="item anchor sub" href="#能测哪些厂商">能测哪些厂商？</a>
       <a class="item anchor sub" href="#一台地址能服务我所有-cloudflare-的域名吗">一台地址能服务我所有 Cloudflare 的域名吗？</a>
+      <a class="item anchor sub" href="#能不能先看看它会写什么再决定写不写">能不能先看看它会写什么，再决定写不写？</a>
       <a class="item anchor sub" href="#我该钉哪些名字">我该钉哪些名字？</a>
       <a class="item anchor sub" href="#spinip-apply-cloudflare-做了什么">spinip apply cloudflare 做了什么？</a>
       <a class="item anchor sub" href="#名字清单从哪来">名字清单从哪来？</a>

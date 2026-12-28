@@ -33,6 +33,8 @@ spinip check                # 实测各家 CDN 的边缘 —— 只读
 spinip host                 # 现在钉着什么
 spinip clean                # 全部交还给 DNS
 spinip service start        # 每 6 小时刷新一次
+spinip plan github          # 只量不写：看看会写出什么块
+spinip install plan.hosts   # 把先前生成的块装进去，一条命令
 ```
 
 - **默认零驻留** —— 跑一次就退出；`service start` 才会向系统登记一个每 6 小时重测的计划，那时才有一个常驻进程。
@@ -102,6 +104,17 @@ Cloudflare 域名：`cdnjs.cloudflare.com` 走一个连它 DNS 答案里都没�
 回来的是同样那 166 993 字节。Fastly 与 Azure Front Door 同样。GitHub 不行 ——
 `objects.githubusercontent.com` 走 `github.com` 的地址回来是 404（不同的池、
 不同的内容）⇒ 那些名字各自钉。
+
+### 能不能先看看它会写什么，再决定写不写？
+
+能 —— `spinip plan` 量的东西与 `spinip apply` 完全一样，但一个字都不写。那个块
+可以打印、存下、读完、改过，再一条命令装上去（不再量一遍）：
+
+```sh
+spinip plan github                # 看看会写的块
+spinip plan --out ~/spinip.hosts  # 存下来
+sudo spinip install ~/spinip.hosts # 装上去
+```
 
 ### 我该钉哪些名字？
 

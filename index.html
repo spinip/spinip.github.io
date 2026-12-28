@@ -155,6 +155,8 @@
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> host</span><span style="color:#6A737D">                 # what spinip has pinned</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> clean</span><span style="color:#6A737D">                # hand everything back to DNS</span></span>
 <span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> service</span><span style="color:#9ECBFF"> start</span><span style="color:#6A737D">        # keep the pins fresh every 6 h</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> plan</span><span style="color:#9ECBFF"> github</span><span style="color:#6A737D">          # measure, write nothing: show the block it would write</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> plan.hosts</span><span style="color:#6A737D">   # put a block generated earlier in place, one command</span></span>
 <span class="line"></span></code></pre>
 <ul>
 <li><strong>Zero daemon</strong> — runs once and exits; nothing stays resident.</li>
@@ -217,6 +219,14 @@ answer returns the same 166 993 bytes. Fastly and Azure Front Door behave
 the same way. GitHub does not — <code>objects.githubusercontent.com</code> through
 <code>github.com</code>'s address answers 404, a different pool with different
 content — so those names are pinned on their own.</p>
+<h3 id="can-i-see-what-it-would-write-before-it-writes-it" tabindex="-1">Can I see what it would write before it writes it?</h3>
+<p>Yes — <code>spinip plan</code> measures exactly what <code>spinip apply</code> measures and
+writes nothing. The block can be printed, saved, read, edited, and
+installed later with one command that measures nothing again:</p>
+<pre class="shiki github-dark" style="background-color:#24292e;color:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> plan</span><span style="color:#9ECBFF"> github</span><span style="color:#6A737D">                # print the block it would write</span></span>
+<span class="line"><span style="color:#B392F0">spinip</span><span style="color:#9ECBFF"> plan</span><span style="color:#79B8FF"> --out</span><span style="color:#9ECBFF"> ~/spinip.hosts</span><span style="color:#6A737D">  # save it</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> spinip</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> ~/spinip.hosts</span><span style="color:#6A737D"> # put it in place</span></span>
+<span class="line"></span></code></pre>
 <h3 id="which-names-should-i-pin" tabindex="-1">Which names should I pin?</h3>
 <p>Start where you are. Each step up covers more names and takes longer:</p>
 <div class="tablewrap"><table><thead>
@@ -384,6 +394,7 @@ is the measurement talking, not a verdict on the provider.</p>
       <a class="item anchor sub" href="#where-does-the-list-of-names-come-from">Where does the list of names come from?</a>
       <a class="item anchor sub" href="#which-providers-can-it-benchmark">Which providers can it benchmark?</a>
       <a class="item anchor sub" href="#can-one-address-serve-all-my-cloudflare-hostnames">Can one address serve all my Cloudflare hostnames?</a>
+      <a class="item anchor sub" href="#can-i-see-what-it-would-write-before-it-writes-it">Can I see what it would write before it writes it?</a>
       <a class="item anchor sub" href="#which-names-should-i-pin">Which names should I pin?</a>
       <a class="item anchor sub" href="#what-does-spinip-apply-cloudflare-do">What does spinip apply cloudflare do?</a>
       <a class="item anchor sub" href="#which-names-does-it-pin">Which names does it pin?</a>
