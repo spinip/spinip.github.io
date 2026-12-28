@@ -33,8 +33,8 @@ spinip check                # measure the providers' edges — reads only
 spinip host                 # what spinip has pinned
 spinip clean                # hand everything back to DNS
 spinip service start        # keep the pins fresh every 6 h
-spinip plan github          # measure, write nothing: show the block it would write
-spinip install plan.hosts   # put a block generated earlier in place, one command
+spinip plan github          # measure, write the block to a file: /etc/hosts untouched
+spinip install              # put that file in place, one command
 ```
 
 - **Zero daemon** — runs once and exits; nothing stays resident.
@@ -126,10 +126,12 @@ writes nothing. The block can be printed, saved, read, edited, and
 installed later with one command that measures nothing again:
 
 ```sh
-spinip plan github                # print the block it would write
-spinip plan --out ~/spinip.hosts  # save it
-sudo spinip install ~/spinip.hosts # put it in place
+spinip plan github   # write the block it would make, to the default file
+sudo spinip install  # put that file in place — one command
 ```
+
+The plan waits in `~/.local/cache/spinip/hosts.txt`, beside the scan
+cache. `--out <path>` puts it elsewhere.
 
 ### Which names should I pin?
 

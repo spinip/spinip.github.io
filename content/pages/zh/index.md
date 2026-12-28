@@ -33,8 +33,8 @@ spinip check                # 实测各家 CDN 的边缘 —— 只读
 spinip host                 # 现在钉着什么
 spinip clean                # 全部交还给 DNS
 spinip service start        # 每 6 小时刷新一次
-spinip plan github          # 只量不写：看看会写出什么块
-spinip install plan.hosts   # 把先前生成的块装进去，一条命令
+spinip plan github          # 只量，把块写成文件：/etc/hosts 不动
+spinip install              # 把那个文件装进去，一条命令
 ```
 
 - **默认零驻留** —— 跑一次就退出；`service start` 才会向系统登记一个每 6 小时重测的计划，那时才有一个常驻进程。
@@ -111,10 +111,12 @@ Cloudflare 域名：`cdnjs.cloudflare.com` 走一个连它 DNS 答案里都没�
 可以打印、存下、读完、改过，再一条命令装上去（不再量一遍）：
 
 ```sh
-spinip plan github                # 看看会写的块
-spinip plan --out ~/spinip.hosts  # 存下来
-sudo spinip install ~/spinip.hosts # 装上去
+spinip plan github   # 把它会写的块写成文件
+sudo spinip install  # 把那个文件装上去 —— 一条命令
 ```
+
+那个块放在 `~/.local/cache/spinip/hosts.txt`（扫描缓存旁边）。`--out <path>`
+可以换地方。
 
 ### 我该钉哪些名字？
 
